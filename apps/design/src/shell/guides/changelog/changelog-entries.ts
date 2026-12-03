@@ -10,6 +10,15 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-04-peers-0-10",
+    date: "2026-12-04",
+    title: "Blocks, Loop, Marketing and json-render accept components 0.10",
+    packages: ["blocks 0.10.2", "loop 0.8.2", "marketing 0.1.2", "json-render 0.4.2"],
+    changes: [
+      "The components peer range moves to ^0.10.0, so an app on components 0.10 gets one copy and no peer warnings.",
+    ],
+  },
+  {
     id: "2026-12-04-morph",
     date: "2026-12-04",
     title: "Keys that grow in place: Quantity Stepper, Create Group and more",
