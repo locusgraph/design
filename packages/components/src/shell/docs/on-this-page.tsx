@@ -15,6 +15,7 @@ type OnThisPageProps = ScrollRootOptions & {
   variant?: "list" | "rail";
   placement?: RailPlacement;
   contentId?: string;
+  showReadingTime?: boolean;
 };
 
 function useScrollToHashSection(sectionIds: string[], pinSection: (id: string) => void) {
@@ -76,6 +77,7 @@ function OnThisPage({
   variant = "list",
   placement = "left",
   contentId,
+  showReadingTime,
   scrollContainerId,
   activeLine,
 }: OnThisPageProps) {
@@ -87,6 +89,7 @@ function OnThisPage({
         title={title}
         placement={placement}
         contentId={contentId}
+        showReadingTime={showReadingTime}
         {...rootOptions}
       />
     );

@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { cn } from "../../../cn";
 import { jumpToSection } from "./jump-to-section";
+import { RailCaption } from "./rail-caption";
 import type { ScrollRootOptions } from "./scroll-root";
 import { useSectionProgress } from "./use-section-progress";
 
@@ -14,6 +16,7 @@ type SectionRailProps = ScrollRootOptions & {
   title: string;
   placement: RailPlacement;
   contentId?: string;
+  showReadingTime?: boolean;
 };
 
 type SegmentState = "done" | "active" | "upcoming";
@@ -32,14 +35,18 @@ function segmentFill(state: SegmentState, progress: number) {
   return state === "active" ? progress : 0;
 }
 
-function SectionRail({ sections, title, placement, contentId, ...rootOptions }: SectionRailProps) {
+function SectionRail({
+  sections,
+  title,
+  placement,
+  contentId,
+  showReadingTime = true,
+  ...rootOptions
+}: SectionRailProps) {
   const sectionIds = sections.map((section) => section.id);
-  const { activeIndex, progress, visible } = useSectionProgress(
-    sectionIds,
-    contentId,
-    placement === "inline",
-    rootOptions
-  );
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const { activeIndex, progress, visible, minutesLeft, totalMinutes, readFraction } =
+    useSectionProgress(sectionIds, contentId, placement === "inline", rootOptions);
   const isFixed = placement !== "inline";
 
   return (
@@ -71,9 +78,13 @@ function SectionRail({ sections, title, placement, contentId, ...rootOptions }: 
                 aria-current={state === "active" ? "location" : undefined}
                 data-state={state}
                 onClick={(event) => jumpToSection(event, section.id, rootOptions)}
-                className="-mx-[8px] flex px-[8px] locus-focus-ring"
+                onPointerEnter={() => setPreviewIndex(index)}
+                onPointerLeave={() => setPreviewIndex(null)}
+                onFocus={() => setPreviewIndex(index)}
+                onBlur={() => setPreviewIndex(null)}
+                className="group/pill -mx-[8px] flex px-[8px] locus-focus-ring"
               >
-                <span className="relative block h-[18px] w-[4px] overflow-hidden rounded-pill bg-foreground/15">
+                <span className="relative block h-[18px] w-[4px] overflow-hidden rounded-pill bg-foreground/15 transition-[scale,background-color] duration-150 ease-out group-hover/pill:scale-x-150 group-hover/pill:bg-foreground/30 group-focus-visible/pill:scale-x-150 group-active/pill:scale-y-90 motion-reduce:scale-100">
                   <span
                     className={cn(
                       "absolute inset-0 origin-top [transition:scale_120ms_linear,background-color_200ms_ease-out]",
@@ -87,21 +98,15 @@ function SectionRail({ sections, title, placement, contentId, ...rootOptions }: 
           );
         })}
       </ol>
-      <div aria-hidden className="relative h-[52px] min-w-0 flex-1 overflow-hidden">
-        {sections.map((section, index) => (
-          <p
-            key={section.id}
-            className={cn(
-              "absolute inset-0 text-xs leading-snug text-foreground transition-[opacity,translate] duration-200 ease-[ease-out] motion-reduce:translate-y-0",
-              index === activeIndex ? "opacity-100" : "opacity-0",
-              index < activeIndex && "-translate-y-[4px]",
-              index > activeIndex && "translate-y-[4px]"
-            )}
-          >
-            {section.title}
-          </p>
-        ))}
-      </div>
+      <RailCaption
+        sections={sections}
+        shownIndex={previewIndex ?? activeIndex}
+        isPreview={previewIndex !== null && previewIndex !== activeIndex}
+        minutesLeft={minutesLeft}
+        totalMinutes={totalMinutes}
+        readFraction={readFraction}
+        showReadingTime={showReadingTime}
+      />
     </nav>
   );
 }
