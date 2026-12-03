@@ -29,7 +29,7 @@ import { NotFoundPage } from "./shell/not-found-page";
 import { DemoPage } from "./shell/page/demo-page";
 import { usePageDocs } from "./shell/page/page-docs";
 import { RouteAnnouncer } from "./shell/route-announcer";
-import { useDocumentTheme } from "./shell/theme";
+import { colorSchemeOf, useDocumentTheme } from "./shell/theme/document-theme";
 import { readShellSettings, useLocation } from "./url-state";
 
 const brand = {
@@ -66,8 +66,13 @@ export function App() {
   const { path, params } = useLocation();
   const settings = readShellSettings(params);
   const [searchOpen, setSearchOpen] = useState(false);
-  const openSearch = useCallback(() => setSearchOpen(true), []);
-  useSearchShortcut(openSearch);
+  const [searchQuery, setSearchQuery] = useState("");
+  const openSearch = useCallback((query = "") => {
+    setSearchQuery(query);
+    setSearchOpen(true);
+  }, []);
+  const openEmptySearch = useCallback(() => openSearch(), [openSearch]);
+  useSearchShortcut(openEmptySearch);
   useDocumentTheme(settings.theme);
   const isDemoPage = findDemoIndexEntry(path) !== undefined;
   const loadedEntry = useDemoEntry(path);
@@ -145,7 +150,7 @@ export function App() {
         ) : guidePage ? (
           <guidePage.Page />
         ) : isThemingPage ? (
-          <ThemingPage mode={settings.theme} />
+          <ThemingPage mode={colorSchemeOf(settings.theme)} />
         ) : isGenerativePage ? (
           <GenerativeUiPage />
         ) : entry && docs ? (
@@ -153,14 +158,14 @@ export function App() {
         ) : isDemoPage ? (
           <div aria-busy="true" className="min-h-svh" />
         ) : !isKnownPage ? (
-          <NotFoundPage path={path} onSearch={openSearch} />
+          <NotFoundPage path={path} onSearch={openEmptySearch} />
         ) : (
           <HomePage library={library} />
         )}
       </DocsShell>
       <RouteAnnouncer path={path} title={pageTitle} />
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
-      <Toaster theme={settings.theme} />
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} initialQuery={searchQuery} />
+      <Toaster theme={colorSchemeOf(settings.theme)} />
     </>
   );
 }

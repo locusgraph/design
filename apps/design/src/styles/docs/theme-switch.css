@@ -1,0 +1,92 @@
+:root {
+  --docs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme-switching] *:not(.theme-toggle, .theme-toggle *),
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+:root[data-theme-switching]::view-transition-old(root),
+:root[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-switching]::view-transition-new(root) {
+  z-index: 1;
+}
+
+:root[data-theme-switching]::view-transition {
+  background: var(--locus-background, #09090b);
+}
+
+.theme-toggle {
+  transition-property: color, background-color, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--docs-ease-out);
+}
+
+.theme-toggle:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover:not(:disabled) .theme-toggle-glyphs {
+
+      transform: rotate(-12deg);
+    }
+}
+
+.theme-toggle-glyphs {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 200ms var(--docs-ease-out);
+}
+
+.theme-toggle-glyphs > svg {
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+  transition:
+    transform 260ms var(--docs-ease-out),
+    opacity 180ms var(--docs-ease-out),
+    filter 180ms var(--docs-ease-out);
+}
+
+.theme-toggle-moon {
+  translate: 0.5px 0.5px;
+}
+
+.theme-toggle-glyphs > svg {
+  opacity: 0;
+  filter: blur(2px);
+  transform: rotate(90deg) scale(0.6);
+}
+
+.theme-toggle[data-theme-state="light"] .theme-toggle-sun,
+.theme-toggle[data-theme-state="dark"] .theme-toggle-moon,
+.theme-toggle[data-theme-state="reading"] .theme-toggle-book {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+    .theme-toggle-glyphs {
+      transition-property: color, background-color, box-shadow;
+    }
+  .theme-toggle:active:not(:disabled),
+    .theme-toggle:hover .theme-toggle-glyphs {
+      transform: none !important;
+    }
+  .theme-toggle-glyphs > svg {
+      transition: opacity 150ms ease;
+      transform: none !important;
+      filter: none !important;
+    }
+}

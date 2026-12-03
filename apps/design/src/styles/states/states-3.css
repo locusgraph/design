@@ -1,0 +1,70 @@
+@media (prefers-reduced-motion: reduce) {
+  .done-host[data-done] .done-check,
+    [data-slot="checkbox-indicator"] > svg {
+      animation-name: state-fade;
+    }
+  :is(
+        [data-slot="radio-group-indicator"],
+        [data-slot="select-item-indicator"] > svg,
+        [data-slot="combobox-item-indicator"] > svg,
+        [data-slot="step-icon"],
+        [aria-pressed="true"] > svg,
+        [data-slot="button"][aria-label="Copied"] > svg
+      ),
+    :is([data-slot="toggle"], [data-slot="toggle-group-item"])[data-state="on"] > svg {
+      animation-name: state-fade;
+    }
+  :is([data-slot="input"], [data-slot="textarea"], [data-slot="input-group-control"], [data-slot="select-trigger"])[aria-invalid="true"]:focus,
+    [data-slot="step"][data-status="failed"] [data-slot="step-icon"] {
+      animation: none;
+    }
+  [data-slot="switch"]:active [data-slot="switch-thumb"] {
+      width: 16px;
+      margin-left: 0;
+    }
+  [data-slot="slider-thumb"]:active {
+      scale: 1;
+    }
+}
+
+:is([data-slot="kbd"], [data-slot$="-shortcut"], .morph-search-hint, .search-pill-kbd) {
+  transition:
+    background-color 300ms var(--ease-out),
+    color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+[data-slot="kbd-group"][data-pressed] [data-slot="kbd"],
+:is([data-slot="kbd"], .morph-search-hint)[data-pressed] {
+  background-color: var(--emil-focus);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--emil-focus);
+  transform: scale(0.92);
+  transition-duration: 0ms;
+}
+
+[data-slot$="-shortcut"][data-pressed] {
+  color: var(--emil-focus);
+  transition-duration: 0ms;
+}
+
+.search-pill {
+  transition:
+    box-shadow 300ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.search-pill:has(.search-pill-kbd[data-pressed]) {
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--emil-focus) 45%, transparent),
+    var(--emil-shadow-border-small);
+  transition-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="kbd"], .morph-search-hint)[data-pressed],
+    [data-slot="kbd-group"][data-pressed] [data-slot="kbd"] {
+      transform: none;
+    }
+}

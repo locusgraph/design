@@ -8,12 +8,13 @@ import {
   isFrameRenderMessage,
 } from "../shell/preview/frame-messages";
 import { previewBackgroundClass } from "../shell/preview/preview-toolbar";
-import { useDocumentTheme } from "../shell/theme";
-import type { Theme } from "../url-state";
+import { colorSchemeOf, useDocumentTheme } from "../shell/theme/document-theme";
+import { type Theme, themes } from "../url-state";
 import { useReportFrameHeight } from "./use-frame-height";
 
 const themeFromUrl: Theme =
-  new URLSearchParams(window.location.search).get("theme") === "light" ? "light" : "dark";
+  themes.find((theme) => theme === new URLSearchParams(window.location.search).get("theme")) ??
+  "dark";
 
 function useRenderMessage() {
   const [message, setMessage] = useState<FrameRenderMessage | null>(null);
@@ -52,7 +53,7 @@ export function FrameApp() {
       >
         {entry?.demo.playground(message?.values as never)}
       </div>
-      <Toaster theme={theme} position="bottom-right" />
+      <Toaster theme={colorSchemeOf(theme)} position="bottom-right" />
     </main>
   );
 }

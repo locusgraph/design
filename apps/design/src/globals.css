@@ -5,6 +5,9 @@
 @import "@locusgraph/brand/sources.css";
 @import "@locusgraph/loop/sources.css";
 @import "@locusgraph/marketing/sources.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/literata/opsz.css";
+@import "./styles/index.css";
 
 body {
   background: var(--locus-background);

@@ -84,7 +84,7 @@ export function PreviewFrame({ message, viewport, height, expectedHeight }: Prev
         ref={frame}
         title="Component preview"
         src={`/frame.html?theme=${initialTheme}`}
-        style={{ height: frameHeight, colorScheme: message.theme }}
+        style={{ height: frameHeight, colorScheme: message.theme === "dark" ? "dark" : "light" }}
         className={cn(
           "border-0 transition-[width,opacity] duration-200",
           !measured && "opacity-0",

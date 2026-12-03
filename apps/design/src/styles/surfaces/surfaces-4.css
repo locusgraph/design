@@ -1,0 +1,82 @@
+.search-pill-icon,
+.search-pill-kbd,
+.search-pill-label {
+  transition:
+    transform 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .search-pill:hover {
+      box-shadow: var(--emil-shadow-border-medium);
+    }
+  .search-pill:hover .search-pill-icon {
+      transform: rotate(-12deg) scale(1.08);
+      color: var(--locus-foreground);
+    }
+  .search-pill:hover .search-pill-label {
+      transform: translateX(2px);
+    }
+  .search-pill:hover .search-pill-kbd {
+      color: var(--locus-foreground);
+    }
+  .search-pill:hover::after {
+      opacity: 1;
+      transform: translateX(260%) skewX(-12deg);
+      transition:
+        transform 700ms var(--ease-out),
+        opacity 200ms ease;
+    }
+  .morph-search[data-open="false"]:hover .morph-search-bar {
+      clip-path: inset(0 0 0 calc(100% - var(--morph-size) - 6px) round calc(var(--morph-size) / 2));
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+    }
+  .dark .morph-search[data-open="false"]:hover .morph-search-bar {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    }
+  .morph-search[data-open="false"]:hover {
+      filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.04)) drop-shadow(0 6px 8px rgb(0 0 0 / 0.06));
+    }
+  .morph-search[data-open="false"]:hover .morph-search-trigger {
+      transform: translateX(-3px);
+    }
+  .morph-search[data-open="false"]:hover .morph-search-trigger > svg {
+      transform: rotate(-12deg) scale(1.08);
+    }
+  .morph-search[data-open="false"]:hover .morph-search-bar::after {
+      opacity: 1;
+      transform: translateX(160%) skewX(-12deg);
+      transition:
+        transform 700ms var(--ease-out),
+        opacity 200ms ease;
+    }
+}
+
+.morph-search-bar::after {
+  left: auto;
+  right: 0;
+  width: 28px;
+  transform: translateX(-260%) skewX(-12deg);
+}
+
+.morph-search-trigger > svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+.morph-search {
+  transition: filter 200ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.search-pill, .morph-search-bar)::after {
+      display: none;
+    }
+  .search-pill:hover :is(.search-pill-icon, .search-pill-label),
+    .morph-search[data-open="false"]:hover :is(.morph-search-trigger, .morph-search-trigger > svg) {
+      transform: none;
+    }
+  .morph-search[data-open="false"]:hover .morph-search-bar {
+      clip-path: inset(0 0 0 calc(100% - var(--morph-size)) round calc(var(--morph-size) / 2));
+    }
+}
