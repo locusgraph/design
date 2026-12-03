@@ -8,6 +8,19 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-04-motion",
+    date: "2026-12-04",
+    title: "Activity Timeline, the On This Page rail and motion that feels right",
+    packages: ["tokens 0.7.0", "components 0.9.0"],
+    changes: [
+      "New Activity Timeline: days side by side with today centred on the right, sessions that open in place to show the pages they touched, kept highlights and a preview.",
+      "On This Page has a rail variant with a pill preview on hover, reading time left and a ticking clock, and works inside a scroll container.",
+      "Tokens add a strong ease-out, an in-out and a drawer curve; overlays, menus and selects open on ease-out, and Select opens from its trigger.",
+      "Buttons scale on press, follow-up tooltips open instantly, sheets are faster and exits ease out.",
+      "ButtonGroupText and the accordion label have their own data-slot, so they can be styled.",
+    ],
+  },
+  {
     id: "2026-11-13-marketing",
     date: "2026-11-13",
     title: "Marketing blocks for landing pages",
