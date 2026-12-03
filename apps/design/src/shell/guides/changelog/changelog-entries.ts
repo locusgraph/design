@@ -8,6 +8,15 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-04-peers",
+    date: "2026-12-04",
+    title: "Blocks, Loop, Marketing and json-render accept components 0.9",
+    packages: ["blocks 0.10.1", "loop 0.8.1", "marketing 0.1.1", "json-render 0.4.1"],
+    changes: [
+      "The components peer range moves to ^0.9.0, so an app on components 0.9 gets one copy and no peer warnings.",
+    ],
+  },
+  {
     id: "2026-12-04-motion",
     date: "2026-12-04",
     title: "Activity Timeline, the On This Page rail and motion that feels right",
