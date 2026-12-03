@@ -16,7 +16,7 @@ function ComponentGrid({ entries }: { entries: DemoIndexEntry[] }) {
         <PlaygroundLink
           key={entry.path}
           href={`/${entry.path}`}
-          className="text-base text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground hover:underline"
+          className="text-base text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground line-link"
         >
           {entry.title}
         </PlaygroundLink>

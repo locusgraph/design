@@ -157,8 +157,4 @@
   [data-slot="accordion-content"]:is([data-state="open"], [data-state="closed"]) {
       animation: none;
     }
-  [data-slot="accordion-trigger"],
-    [data-slot="accordion-trigger"]:hover {
-      text-underline-offset: 4px;
-    }
 }

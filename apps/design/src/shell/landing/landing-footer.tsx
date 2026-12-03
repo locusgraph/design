@@ -37,7 +37,7 @@ const footerColumns: { title: string; links: FooterLink[] }[] = [
 ];
 
 const linkClass =
-  "w-fit text-sm text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground hover:underline";
+  "w-fit text-sm text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground line-link";
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
   return link.external ? (

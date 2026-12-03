@@ -51,7 +51,7 @@ export function LandingHero() {
           </div>
           <PlaygroundLink
             href="/installation#copy-with-shadcn"
-            className="text-sm font-medium text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground hover:underline"
+            className="text-sm font-medium text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground line-link"
           >
             Registry →
           </PlaygroundLink>

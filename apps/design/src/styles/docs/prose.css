@@ -25,16 +25,7 @@
 }
 
 .locus-typeset-docs a {
-  @apply text-foreground underline underline-offset-[3px];
-  text-decoration-color: var(--docs-link-underline);
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .locus-typeset-docs a:hover {
-      text-decoration-color: currentColor;
-    }
+  @apply text-foreground;
 }
 
 .locus-typeset-docs :not(pre) > code {

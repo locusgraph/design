@@ -114,7 +114,7 @@ body:has([data-slot="dialog-content"] [cmdk-root]) [data-slot="dialog-overlay"] 
 }
 
 [data-slot="accordion-trigger"] {
-  transition-property: color, text-decoration-color;
+  transition-property: color;
 }
 
 [data-slot="progress-indicator"] {

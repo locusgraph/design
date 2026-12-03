@@ -60,7 +60,7 @@ export function LoopPreview() {
           <button
             type="button"
             onClick={() => setDecision(undefined)}
-            className="self-start font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            className="self-start font-mono text-xs text-muted-foreground underline-offset-4 hover:text-foreground line-link"
           >
             Reset demo
           </button>

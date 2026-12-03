@@ -59,13 +59,8 @@
   [data-slot="tabs-trigger"][data-state="inactive"]:not(:disabled):hover {
       color: var(--locus-foreground);
     }
-  [data-slot="nav-tab"]:not([aria-current="page"]):hover::after {
-      opacity: 0.18;
-    }
   [data-slot="accordion-trigger"]:not(:disabled):hover {
       color: var(--locus-foreground);
-      text-decoration-color: color-mix(in oklch, currentColor 32%, transparent);
-      text-underline-offset: 4px;
     }
   [data-slot="accordion-trigger"]:not(:disabled):hover > svg {
       color: var(--locus-foreground);
@@ -97,20 +92,10 @@
   transition-duration: 150ms;
 }
 
-[data-slot="nav-tab"]::after {
-  transition: opacity var(--hover-ink);
-}
-
 [data-slot="accordion-trigger"] {
   color: var(--emil-ink-2);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: transparent;
-  text-underline-offset: 8px;
-  transition:
-    color 200ms var(--ease-out),
-    text-decoration-color 200ms var(--ease-out),
-    text-underline-offset 240ms var(--ease-out);
+  text-decoration-line: none;
+  transition: color 200ms var(--ease-out);
 }
 
 [data-slot="accordion-trigger"][data-state="open"] {
