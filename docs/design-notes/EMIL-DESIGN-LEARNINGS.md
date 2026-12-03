@@ -364,7 +364,7 @@ Dropdown Menu, Select, Combobox, Context Menu, Menubar and Navigation Menu, with
 | Tip | Change |
 | --- | --- |
 | Don't start from scale(0) | All start at 95%. Navigation Menu's panel started at 90%; now 95% like the rest |
-| Origin-aware | The 8 px slide that ran on top of the scale is gone, so a menu grows out of its trigger instead of drifting toward it. Navigation Menu used `origin-top-center`, which isn't a Tailwind v4 class, so it scaled from its centre; now `origin-top`. Its panel-to-panel slide drops from 13rem to 2rem |
+| Origin-aware | Select now opens as a dropdown by default (`position="popper"`, 6 px below the trigger, aligned to its start), so it grows out of the trigger like every other menu. Radix only gives Select a transform origin in popper mode; the old item-aligned default covered the trigger and scaled from its own centre. `position="item-aligned"` is still available. The 8 px slide that ran on top of the scale is gone, so a menu grows out of its trigger instead of drifting toward it. Navigation Menu used `origin-top-center`, which isn't a Tailwind v4 class, so it scaled from its centre; now `origin-top`. Its panel-to-panel slide drops from 13rem to 2rem |
 | Right easing, keep it fast | Open 150 ms, close 100 ms, both on the strong ease-out (from the token). Menubar menus had no exit at all and now close the same way. Combobox stays at 100 ms |
 | Scale on press | Select, Menubar and Navigation Menu triggers scale to 0.97 while pressed, like buttons (Dropdown and Context Menu triggers are already Buttons) |
 | Fewer hover animations | Navigation Menu links dropped `transition-all`: the highlight lands at once, as menu items already did |

@@ -16,7 +16,7 @@ import { formatProp } from "../../../registry/control-values";
 import { defineDemo, select, text, toggle } from "../../../registry/define-demo";
 
 const sizes = ["default", "sm"] as const;
-const positions = ["item-aligned", "popper"] as const;
+const positions = ["popper", "item-aligned"] as const;
 
 const roles = [
   { value: "owner", label: "Owner" },
@@ -52,7 +52,7 @@ function Groups() {
       <SelectTrigger className="w-56">
         <SelectValue placeholder="Choose a plan" />
       </SelectTrigger>
-      <SelectContent position="popper">
+      <SelectContent>
         <SelectGroup>
           <SelectLabel>Monthly</SelectLabel>
           <SelectItem value="starter-monthly">Starter, $19/mo</SelectItem>
@@ -116,7 +116,7 @@ export default defineDemo({
     </Select>
   ),
   code: ({ size, position, placeholder, disabled }) =>
-    `<Select${formatProp("disabled", disabled, false)}>\n  <SelectTrigger${formatProp("size", size, "default")} className="w-48" aria-label="Role">\n    <SelectValue placeholder="${placeholder}" />\n  </SelectTrigger>\n  <SelectContent${formatProp("position", position, "item-aligned")}>\n    <SelectItem value="owner">Owner</SelectItem>\n    <SelectItem value="admin">Admin</SelectItem>\n    <SelectItem value="member">Member</SelectItem>\n    <SelectItem value="billing">Billing</SelectItem>\n  </SelectContent>\n</Select>`,
+    `<Select${formatProp("disabled", disabled, false)}>\n  <SelectTrigger${formatProp("size", size, "default")} className="w-48" aria-label="Role">\n    <SelectValue placeholder="${placeholder}" />\n  </SelectTrigger>\n  <SelectContent${formatProp("position", position, "popper")}>\n    <SelectItem value="owner">Owner</SelectItem>\n    <SelectItem value="admin">Admin</SelectItem>\n    <SelectItem value="member">Member</SelectItem>\n    <SelectItem value="billing">Billing</SelectItem>\n  </SelectContent>\n</Select>`,
   props: [
     { name: "value / onValueChange", type: "controlled selected value" },
     { name: "defaultValue", type: "string" },
@@ -124,8 +124,8 @@ export default defineDemo({
     { name: "SelectTrigger.size", type: "default | sm", defaultValue: "default" },
     {
       name: "SelectContent.position",
-      type: "item-aligned | popper",
-      defaultValue: "item-aligned",
+      type: "popper | item-aligned",
+      defaultValue: "popper",
     },
     { name: "SelectItem.disabled", type: "boolean", defaultValue: "false" },
   ],
