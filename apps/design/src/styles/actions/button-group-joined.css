@@ -51,3 +51,7 @@
     box-shadow: none;
   }
 }
+
+[data-slot="quantity-stepper"] [data-slot="button"][data-tone="destructive"] {
+  color: var(--locus-destructive);
+}

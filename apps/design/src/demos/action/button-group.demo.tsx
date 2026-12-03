@@ -1,3 +1,4 @@
+import { QuantityStepper } from "@locusgraph/components";
 import { formatProp } from "../../registry/control-values";
 import { defineDemo, select } from "../../registry/define-demo";
 import {
@@ -8,6 +9,10 @@ import {
   WithInputExample,
 } from "./button-group/group-examples";
 import { PagerExample } from "./button-group/pager-example";
+
+function QuantityExample() {
+  return <QuantityStepper price={24} />;
+}
 
 const orientations = ["horizontal", "vertical"] as const;
 
@@ -122,6 +127,12 @@ export default defineDemo({
         "Arrows lean the way they go. The page number rolls in from that side, and a hairline along the bottom fills to show how far through you are. The ends disable instead of wrapping.",
       component: PagerExample,
       code: pagerCode,
+    },
+    QuantityStepper: {
+      description:
+        "A button that opens into a group: Add to bag becomes remove, count, add and checkout. It has its own page with every state.",
+      component: QuantityExample,
+      code: "<QuantityStepper price={24} />",
     },
   },
   composition: {

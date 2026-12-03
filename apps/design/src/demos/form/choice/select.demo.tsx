@@ -14,9 +14,11 @@ import {
 } from "@locusgraph/components";
 import { formatProp } from "../../../registry/control-values";
 import { defineDemo, select, text, toggle } from "../../../registry/define-demo";
+import { PillExample, PillPlaceholderExample, PillStatesExample } from "./select/pill-examples";
 
 const sizes = ["default", "sm"] as const;
-const positions = ["popper", "item-aligned"] as const;
+const positions = ["item-aligned", "popper"] as const;
+const variants = ["default", "pill"] as const;
 
 const roles = [
   { value: "owner", label: "Owner" },
@@ -94,16 +96,23 @@ function Invalid() {
 export default defineDemo({
   title: "Select",
   description:
-    "A button that opens a list of options to pick one from. Use it for roles, plans and regions.",
+    "A button that opens a list of options to pick one from. The list grows out of the trigger with the chosen option sitting where the trigger was, and the rest fade in one after another. The pill variant is for toolbars: sort, filter, view.",
   controls: {
+    variant: select(variants),
     size: select(sizes),
+    label: text(""),
     position: select(positions),
     placeholder: text("Select a role"),
     disabled: toggle(),
   },
-  playground: ({ size, position, placeholder, disabled }) => (
-    <Select disabled={disabled}>
-      <SelectTrigger size={size} className="w-48" aria-label="Role">
+  playground: ({ variant, size, label, position, placeholder, disabled }) => (
+    <Select key={variant} variant={variant} disabled={disabled}>
+      <SelectTrigger
+        size={size}
+        label={label || undefined}
+        className={variant === "pill" ? undefined : "w-48"}
+        aria-label="Role"
+      >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent position={position}>
@@ -115,21 +124,39 @@ export default defineDemo({
       </SelectContent>
     </Select>
   ),
-  code: ({ size, position, placeholder, disabled }) =>
-    `<Select${formatProp("disabled", disabled, false)}>\n  <SelectTrigger${formatProp("size", size, "default")} className="w-48" aria-label="Role">\n    <SelectValue placeholder="${placeholder}" />\n  </SelectTrigger>\n  <SelectContent${formatProp("position", position, "popper")}>\n    <SelectItem value="owner">Owner</SelectItem>\n    <SelectItem value="admin">Admin</SelectItem>\n    <SelectItem value="member">Member</SelectItem>\n    <SelectItem value="billing">Billing</SelectItem>\n  </SelectContent>\n</Select>`,
+  code: ({ variant, size, label, position, placeholder, disabled }) =>
+    `<Select${formatProp("variant", variant, "default")}${formatProp("disabled", disabled, false)}>\n  <SelectTrigger${formatProp("size", size, "default")}${label ? ` label="${label}"` : ""}${variant === "pill" ? "" : ` className="w-48"`} aria-label="Role">\n    <SelectValue placeholder="${placeholder}" />\n  </SelectTrigger>\n  <SelectContent${formatProp("position", position, "item-aligned")}>\n    <SelectItem value="owner">Owner</SelectItem>\n    <SelectItem value="admin">Admin</SelectItem>\n    <SelectItem value="member">Member</SelectItem>\n    <SelectItem value="billing">Billing</SelectItem>\n  </SelectContent>\n</Select>`,
   props: [
     { name: "value / onValueChange", type: "controlled selected value" },
     { name: "defaultValue", type: "string" },
     { name: "disabled", type: "boolean", defaultValue: "false" },
+    { name: "variant", type: "default | pill", defaultValue: "default" },
     { name: "SelectTrigger.size", type: "default | sm", defaultValue: "default" },
+    { name: "SelectTrigger.label", type: "ReactNode" },
     {
       name: "SelectContent.position",
-      type: "popper | item-aligned",
-      defaultValue: "popper",
+      type: "item-aligned | popper",
+      defaultValue: "item-aligned",
     },
     { name: "SelectItem.disabled", type: "boolean", defaultValue: "false" },
   ],
   examples: {
+    Pill: {
+      description:
+        "A toolbar pill with a muted label before the value. It opens into the list; the label blurs away and the chosen option stays under the pointer.",
+      component: PillExample,
+      code: `<Select variant="pill" defaultValue="Newest">\n  <SelectTrigger label="Sort" aria-label="Sort">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="Newest">Newest</SelectItem>\n    <SelectItem value="Most used">Most used</SelectItem>\n  </SelectContent>\n</Select>`,
+    },
+    PillStates: {
+      description: "Default, small, invalid and disabled.",
+      component: PillStatesExample,
+      code: `<Select variant="pill" defaultValue="Newest">\n  <SelectTrigger label="Sort">\n    <SelectValue />\n  </SelectTrigger>\n  <SelectContent>{items}</SelectContent>\n</Select>\n\n<SelectTrigger label="Sort" size="sm" />\n<SelectTrigger label="Sort" aria-invalid />\n<Select variant="pill" disabled>...</Select>`,
+    },
+    PillPlaceholder: {
+      description: "With nothing chosen the pill shows its placeholder in the muted colour.",
+      component: PillPlaceholderExample,
+      code: `<Select variant="pill">\n  <SelectTrigger aria-label="Region">\n    <SelectValue placeholder="Pick a region" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="us">United States</SelectItem>\n    <SelectItem value="eu">Europe</SelectItem>\n  </SelectContent>\n</Select>`,
+    },
     WithField: {
       description: "Field adds a label and a description tied to the trigger.",
       component: WithField,
