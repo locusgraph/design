@@ -19,12 +19,12 @@ function ThemeToggle({ theme, onThemeChange }: ThemeToggleProps) {
       <SunIcon
         weight="bold"
         aria-hidden
-        className="scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+        className="scale-100 rotate-0 transition-[scale,rotate,opacity,filter] duration-200 ease-out dark:scale-50 dark:-rotate-90 dark:opacity-0 dark:blur-[2px]"
       />
       <MoonIcon
         weight="bold"
         aria-hidden
-        className="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+        className="absolute scale-50 rotate-90 opacity-0 blur-[2px] transition-[scale,rotate,opacity,filter] duration-200 ease-out dark:scale-100 dark:rotate-0 dark:opacity-100 dark:blur-none"
       />
     </Button>
   );

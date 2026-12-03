@@ -12,7 +12,7 @@ type DocsShellProps = {
 
 function DocsShell({ header, sidebar, aside, children }: DocsShellProps) {
   return (
-    <TooltipProvider delayDuration={0}>
+    <TooltipProvider>
       <div
         data-slot="docs-shell"
         className="flex min-h-svh flex-col bg-background [--locus-docs-header-height:3.5rem] lg:[--locus-docs-header-height:4rem]"
