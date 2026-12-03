@@ -1,6 +1,7 @@
 @import "./variables/palette.css";
 @import "./variables/mapping.css";
 @import "./base/elements.css";
+@import "./effects/motion.css";
 @import "./effects/keyframes.css";
 @import "./effects/utilities.css";
 @import "./effects/scroll-fade.css";
