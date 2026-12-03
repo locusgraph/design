@@ -378,6 +378,7 @@ Dropdown Menu, Select, Combobox, Context Menu, Menubar and Navigation Menu, with
 | Link buttons, link badges | Draws in from the left of the text in 200 ms, leaves through the right in 150 ms | Yes |
 | Prose links, links in field, item, empty and marker text | A soft resting line stays; the ink line draws over it the same way | Yes |
 | Text links in the docs (landing, footer, home, 404) | `line-link` class: the same draw | Yes |
+| Ghost buttons with a label | No line: the Sand 3 fill arrives as before and the glint crosses the label once (`styles/hover/ghost-glint.css`). Icon-only ghost buttons keep their disc, and buttons that swap their content (copy, save, add, remove) are left out so the hidden layer never shows through | Yes |
 | Accordion | The label's underline draws instead of gliding up (40% ink). The row itself never sweeps | No |
 | Nav Tabs | The hover preview line draws from the left at 18% ink; the current page's line draws in when it becomes current | No |
 | Line Tabs | The active line draws in from the left in 200 ms while the old one leaves through the right in 150 ms | No |
@@ -390,3 +391,19 @@ Dropdown Menu, Select, Combobox, Context Menu, Menubar and Navigation Menu, with
 
 - **Hovering a bar** widens it 50% and darkens it to 30% ink (150 ms), and the caption previews that section's title in muted ink with the usual 4 px roll. Leaving rolls back to the section you are in. Keyboard focus does the same.
 - **Time left:** under the title, "3 min left" counts down as you read (230 words a minute over the article). Each change rolls like the title: the old number lifts out, the new one rises in, 200 ms. A small clock sits before it: its hand sweeps once around the dial across the whole article, following the scroll (120 ms linear, like the bars), and each time the minute changes the clock ticks: it turns back 12° and settles from 80% scale in 240 ms on the strong ease-out. Reduced motion keeps the hand in place of the tick. `showReadingTime={false}` turns it off.
+
+## 14. Button Group, by the icon principles
+
+`styles/actions/button-group.css` and `demos/action/button-group/`.
+
+| Part | Before | Now |
+| --- | --- | --- |
+| Joined segments | Each segment shrank to 97% on press, opening gaps at the seams | Segments stay full size so the seams stay closed. Press shows as a fill (outline segments take Sand 3, filled segments dim 8%) and the glyph still dips to 90%. A hovered segment rises above its neighbours so its ring is never cut |
+| Playground | Three static buttons | A real choice: the picked period fills (`aria-pressed`, 150 ms) |
+| Split button | A chevron that did nothing | Opens a menu. The chevron dips 1 px on hover and turns over while the menu is open |
+| Seat stepper | Static text | The count rolls up or down 4 px with each step (150 ms on the strong ease-out); the ends disable |
+| With input | Plain icons | Copy uses the one swap. Rotate turns 45° on hover, spins once on the in-out curve while the key rotates (700 ms), then swaps to a check and the new key appears in the field |
+| Nested | Text only | Export's arrow leans down on hover, then swaps to a check and "Exported" |
+| Pager (new) | — | Arrows lean the way they go; the page number rolls in that direction |
+
+`data-icon-motion` names a stock icon's motion: `disclose`, `turn`, `lean-left`, `lean-right`, `lean-up`, `lean-down`. The rules match Buttons and Radix triggers that render a Button (`asChild` swaps the trigger's `data-slot`, so they also match on `data-size`). Reduced motion keeps the chevron's open state and drops leaning, turning and spinning.
