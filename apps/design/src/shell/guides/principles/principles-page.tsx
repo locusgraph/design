@@ -1,5 +1,6 @@
 import type { PageSection } from "@locusgraph/components";
 import { DocLink, GuideArticle, GuideSection, Prose } from "../guide-layout";
+import { MotionPrinciples, motionPrinciplesSections } from "./motion-principles";
 
 export const principlesSections: PageSection[] = [
   { id: "people-decide", title: "People decide" },
@@ -8,6 +9,7 @@ export const principlesSections: PageSection[] = [
   { id: "three-typefaces", title: "Three typefaces" },
   { id: "quiet-by-default", title: "Quiet by default" },
   { id: "dark-first", title: "Dark first, light equal" },
+  ...motionPrinciplesSections,
 ];
 
 export function PrinciplesPage() {
@@ -67,8 +69,8 @@ export function PrinciplesPage() {
         <Prose>
           <p>
             One primary action per view. Status lives in an icon or a word, not a tinted panel.
-            Motion is short and stops under reduced motion. Every text tone passes WCAG AA on the
-            page, on cards and on muted fills.
+            Motion is short and has a purpose; the motion principles below explain how. Every text
+            tone passes WCAG AA on the page, on cards and on muted fills.
           </p>
         </Prose>
       </GuideSection>
@@ -81,6 +83,7 @@ export function PrinciplesPage() {
           </p>
         </Prose>
       </GuideSection>
+      <MotionPrinciples />
     </GuideArticle>
   );
 }

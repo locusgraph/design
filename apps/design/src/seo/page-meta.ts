@@ -46,7 +46,7 @@ export const guidePageMeta: Record<string, { title: string; description: string 
   principles: {
     title: "Principles",
     description:
-      "The rules behind Locus Design: people decide, square and ruled layouts, color that means state, three typefaces and dark first.",
+      "The rules behind Locus Design: people decide, square and ruled layouts, color that means state, three typefaces, dark first, and motion that earns its place.",
   },
   "human-in-the-loop": {
     title: "Human in the loop",
