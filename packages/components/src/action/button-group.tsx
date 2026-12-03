@@ -48,6 +48,7 @@ function ButtonGroupText({
 
   return (
     <Comp
+      data-slot="button-group-text"
       className={cn(
         "flex items-center gap-2 rounded-pill border bg-muted px-4 font-heading text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
         className
