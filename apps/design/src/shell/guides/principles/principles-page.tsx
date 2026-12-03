@@ -1,5 +1,6 @@
 import type { PageSection } from "@locusgraph/components";
 import { DocLink, GuideArticle, GuideSection, Prose } from "../guide-layout";
+import { IconPrinciples, iconPrinciplesSections } from "./icon-principles";
 import { MotionPrinciples, motionPrinciplesSections } from "./motion-principles";
 
 export const principlesSections: PageSection[] = [
@@ -10,6 +11,7 @@ export const principlesSections: PageSection[] = [
   { id: "quiet-by-default", title: "Quiet by default" },
   { id: "dark-first", title: "Dark first, light equal" },
   ...motionPrinciplesSections,
+  ...iconPrinciplesSections,
 ];
 
 export function PrinciplesPage() {
@@ -84,6 +86,7 @@ export function PrinciplesPage() {
         </Prose>
       </GuideSection>
       <MotionPrinciples />
+      <IconPrinciples />
     </GuideArticle>
   );
 }
