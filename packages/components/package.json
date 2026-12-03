@@ -1,6 +1,6 @@
 {
   "name": "@locusgraph/components",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Radix and shadcn based React components, shells and theme for LocusGraph apps.",
   "license": "MIT",
   "repository": {
