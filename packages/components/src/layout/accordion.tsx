@@ -37,7 +37,7 @@ function AccordionTrigger({
         )}
         {...props}
       >
-        {children}
+        <span data-slot="accordion-label">{children}</span>
         <ChevronDownIcon
           weight="bold"
           aria-hidden
