@@ -1,0 +1,180 @@
+.trash-glyph {
+  overflow: visible;
+}
+
+.trash-glyph * {
+  transform-box: view-box;
+}
+
+.trash-lid {
+  transform-origin: 216px 60px;
+  transition:
+    rotate 200ms var(--ease-out),
+    translate 200ms var(--ease-out);
+}
+
+.trash-paper {
+  opacity: 0;
+}
+
+.trash-body {
+  fill: transparent;
+}
+
+@keyframes trash-lid {
+  0% {
+    rotate: 0deg;
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  22%,
+  60% {
+    rotate: 28deg;
+    translate: 0 -12px;
+    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  76%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+}
+
+@keyframes trash-paper {
+  0%,
+  14% {
+    opacity: 0;
+    translate: 0 -84px;
+  }
+  22% {
+    opacity: 1;
+    translate: 0 -84px;
+    animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  54% {
+    opacity: 1;
+    translate: 0 64px;
+  }
+  62%,
+  100% {
+    opacity: 0;
+    translate: 0 84px;
+  }
+}
+
+@keyframes trash-fill {
+  0%,
+  72% {
+    fill: transparent;
+    stroke: currentColor;
+  }
+  84%,
+  100% {
+    fill: var(--locus-destructive);
+    stroke: var(--locus-destructive);
+  }
+}
+
+@keyframes trash-ink {
+  0%,
+  72% {
+    stroke: currentColor;
+  }
+  84%,
+  100% {
+    stroke: var(--locus-destructive);
+  }
+}
+
+@keyframes trash-lines {
+  0%,
+  72% {
+    stroke: currentColor;
+  }
+  84%,
+  100% {
+    stroke: var(--locus-background);
+  }
+}
+
+@keyframes trash-shake {
+  0%,
+  76% {
+    translate: 0 0;
+  }
+  80% {
+    translate: -2px 0;
+  }
+  84% {
+    translate: 2px 0;
+  }
+  88% {
+    translate: -2px 0;
+  }
+  92% {
+    translate: 1.5px 0;
+  }
+  96% {
+    translate: -1px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.remove-button[data-phase="removing"] .trash-lid {
+  animation:
+    trash-lid 950ms both,
+    trash-ink 950ms ease both;
+}
+
+.remove-button[data-phase="removing"] .trash-paper {
+  animation: trash-paper 950ms both;
+}
+
+.remove-button[data-phase="removing"] .trash-body {
+  animation: trash-fill 950ms ease both;
+}
+
+.remove-button[data-phase="removing"] .trash-lines {
+  animation: trash-lines 950ms ease both;
+}
+
+.remove-button[data-phase="removing"] .trash-glyph {
+  animation: trash-shake 950ms linear both;
+}
+
+.remove-button[data-phase="removed"] .trash-body {
+  fill: var(--locus-destructive);
+  stroke: var(--locus-destructive);
+}
+
+.remove-button[data-phase="removed"] .trash-lid {
+  stroke: var(--locus-destructive);
+}
+
+.remove-button[data-phase="removed"] .trash-lines {
+  stroke: var(--locus-background);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .remove-button[data-phase="idle"]:not(:disabled):hover .trash-lid {
+    rotate: 12deg;
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remove-button[data-phase="removing"] :is(.trash-paper, .trash-glyph) {
+    animation: none;
+  }
+
+  .remove-button[data-phase="removing"] .trash-lid {
+    animation: trash-ink 950ms ease both;
+  }
+
+  .remove-button .trash-lid {
+    rotate: 0deg !important;
+    translate: none !important;
+  }
+}

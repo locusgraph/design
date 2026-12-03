@@ -51,28 +51,24 @@
   grid-area: 1 / 1;
   width: 1rem;
   height: 1rem;
+  opacity: 0;
+  scale: var(--state-scale);
   transition:
-    transform 260ms var(--docs-ease-out),
-    opacity 180ms var(--docs-ease-out),
-    filter 180ms var(--docs-ease-out);
+    opacity var(--state-out) var(--state-ease),
+    scale var(--state-out) var(--state-ease);
 }
 
 .theme-toggle-moon {
   translate: 0.5px 0.5px;
 }
 
-.theme-toggle-glyphs > svg {
-  opacity: 0;
-  filter: blur(2px);
-  transform: rotate(90deg) scale(0.6);
-}
-
 .theme-toggle[data-theme-state="light"] .theme-toggle-sun,
 .theme-toggle[data-theme-state="dark"] .theme-toggle-moon,
 .theme-toggle[data-theme-state="reading"] .theme-toggle-book {
   opacity: 1;
-  filter: none;
-  transform: none;
+  scale: 1;
+  transition-duration: var(--state-in);
+  transition-delay: var(--state-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,10 +79,5 @@
   .theme-toggle:active:not(:disabled),
     .theme-toggle:hover .theme-toggle-glyphs {
       transform: none !important;
-    }
-  .theme-toggle-glyphs > svg {
-      transition: opacity 150ms ease;
-      transform: none !important;
-      filter: none !important;
     }
 }

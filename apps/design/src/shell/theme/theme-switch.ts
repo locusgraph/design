@@ -1,10 +1,9 @@
 import { flushSync } from "react-dom";
 import { setParam, type Theme, themes } from "../../url-state";
-import { applyDocumentTheme, motionForTheme } from "./document-theme";
+import { applyDocumentTheme } from "./document-theme";
 
 const dissolveMs = 720;
 const recedeMs = 560;
-const calmFadeMs = 420;
 const reducedFadeMs = 150;
 const strongEaseOut = "cubic-bezier(0.23, 1, 0.32, 1)";
 
@@ -76,7 +75,7 @@ function animateSnapshots(transition: ViewTransition, fadeOnly: boolean, fadeMs:
     .catch(ignoreAbort);
 }
 
-export function switchTheme(current: Theme, next: Theme, fromKeyboard: boolean) {
+export function switchTheme(next: Theme, fromKeyboard: boolean) {
   requested = next;
   if (running) {
     running.skipTransition();
@@ -87,13 +86,12 @@ export function switchTheme(current: Theme, next: Theme, fromKeyboard: boolean) 
     switchInstantly(next);
     return;
   }
-  const calm = motionForTheme(current) === "calm" || motionForTheme(next) === "calm";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  freezeElementTransitions(calm || reduce ? "fade" : "dissolve");
+  freezeElementTransitions(reduce ? "fade" : "dissolve");
   const transition = document.startViewTransition(() => commit(requested ?? next));
   running = transition;
   transition.updateCallbackDone.catch(ignoreAbort);
-  animateSnapshots(transition, calm || reduce, calm ? calmFadeMs : reducedFadeMs);
+  animateSnapshots(transition, reduce, reducedFadeMs);
   const finish = () => {
     if (running !== transition) return;
     running = undefined;

@@ -17,5 +17,5 @@ export function DoneSwap({ done, idle, doneContent }: DoneSwapProps) {
 }
 
 export function DoneCheck() {
-  return <CheckIcon weight="bold" aria-hidden className="done-check" />;
+  return <CheckIcon weight="bold" aria-hidden />;
 }

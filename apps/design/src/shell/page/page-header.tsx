@@ -48,7 +48,11 @@ function NeighborButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button asChild variant="secondary" size="icon-sm">
-          <PlaygroundLink href={`/${entry.path}`} aria-label={`${label}: ${entry.title}`}>
+          <PlaygroundLink
+            href={`/${entry.path}`}
+            direction={direction === "previous" ? "back" : "forward"}
+            aria-label={`${label}: ${entry.title}`}
+          >
             <Icon weight="bold" aria-hidden />
           </PlaygroundLink>
         </Button>

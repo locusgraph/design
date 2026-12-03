@@ -15,7 +15,7 @@ export function ThemeToggle({ theme }: { theme: Theme }) {
   const label = `Switch to ${themeName[next]} theme`;
   const toggle = (event: MouseEvent<HTMLButtonElement>) => {
     const pressedWithKeyboard = event.detail === 0;
-    switchTheme(theme, next, pressedWithKeyboard);
+    switchTheme(next, pressedWithKeyboard);
   };
   return (
     <Button

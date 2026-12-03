@@ -1,8 +1,6 @@
 # Reading mode
 
-A third theme for Locus Design, next to Light and Dark, after the Kindle. It is built for long reading: warm paper, brown-black ink, a reading serif, and motion that never pulls the eye. Its calm motion comes with the theme: there's no separate motion setting.
-
-Code: `src/reading.css` (palette, type, calm motion), `src/theme.ts` (theme state; motion follows it), `src/ThemeToggle.tsx` (the header button), `index.html` (applied before first paint).
+A third theme for Locus Design, next to Light and Dark, after the Kindle. It is built for long reading: warm paper, brown-black ink, a reading serif, and motion that never pulls the eye. Code: `src/reading.css` (palette and type), `src/theme.ts` (theme state), `src/ThemeToggle.tsx` (the header button), `index.html` (applied before first paint).
 
 ## 1. What the Kindle gets right
 
@@ -12,7 +10,7 @@ Code: `src/reading.css` (palette, type, calm motion), `src/theme.ts` (theme stat
 | Ink is dark brown, not black | Black on white is 19:1; at that contrast letters "vibrate" over long reading. Brown on sepia sits near 11:1: still crisp, not harsh | `#3b3025` body ink, 10.9:1 on the page |
 | One serif for reading | Serifs guide the eye along the line in long text | Literata for running text: designed for Google Play Books, free, variable, with an optical-size axis |
 | Generous line height and margins | Fewer line-skip errors, less crowding | 17 px text on a 1.75 line, a 66-character measure, wider paragraph spacing |
-| No animation: e-ink page turns are instant | Nothing moves at the edge of vision while you read | Calm motion: fades only, nothing travels |
+| No animation: e-ink page turns are instant | Nothing moves at the edge of vision while you read | Nothing extra: Reading keeps the same motion as the other themes, and the palette does the calming |
 | No colour except highlights | Colour pulls attention; on a reader nothing competes with the text | One accent, sepia-brown. Status colours are earth tones: olive, brick, ochre |
 | Highlights are a soft yellow | Marking text shouldn't shout | `--emil-mark: #e8cf96` for selection and search matches |
 
@@ -66,36 +64,16 @@ Decisions:
 - **Running text goes to full ink.** In Light, paragraphs use the secondary grey, which works for 14 px on white. On a softer page with a larger serif, full ink gives words more weight while the page does the softening.
 - **Only paragraphs, list items, quotes and the lead change.** The prose container also wraps live previews, so the rule targets `.docs-prose > p`, list items and blockquotes, never the container.
 
-## 4. Calm motion
+## 4. Motion: the same as Light and Dark
 
-Reading moves calmly; Light and Dark keep the full motion language. Motion is part of the theme, not a setting: switching to Reading is all it takes.
+Reading changes colour and type, not motion. Every animation and micro-interaction is identical in all three themes: the hover language, the press dip, the icon lift and dip, child motion, the accordion, overlays, the Sonner-style state swap, the shortcut key-cap flash, and the rack-focus theme switch.
 
-| | Light and Dark | Reading |
-| --- | --- | --- |
-| Feels like | The full Emil language | A quiet room |
-| Curve | `cubic-bezier(0.23, 1, 0.32, 1)`, a strong ease-out | `ease`, soft at both ends |
-| Duration | 150–280 ms | 220–420 ms |
-| Hover | Fill, ring lift, light sweep on buttons | Colour only, a little slower |
-| Press | Scale to 97% | None: the colour change is the feedback |
-| Overlays | Zoom from 95% plus a fade | Fade in place, 240 ms |
-| Sheets and drawers | Slide on the drawer curve | Slide, 420 ms, softer: where they come from is the point |
-| Child content | Rises 4 px through a 2 px blur, staggered | Fades only, staggered |
-| Done states (copy, save) | Label turns over with blur, check draws, bubble slides in | Crossfade; the check and bubble fade |
-| Marks (tick, radio, toggles) | Draw or pop | Fade |
-| Errors | Field shakes once | No shake: the red ring and message say it |
-| Loaders | Normal speed | Slower, steadier; skeletons hold still |
-| Theme switch | Rack-focus dissolve between Light and Dark, 720 ms | Slow crossfade into or out of Reading, 420 ms, like dimming a lamp |
+An earlier version gave Reading its own calm motion (fades only, softer curves, no press or hover travel). It was removed: a theme that behaves differently feels like a different product, and the calm version made Reading feel less responsive rather than easier to read. The paper, ink and serif already do the work.
 
-Decisions:
+Two things still hold:
 
-- **Calm keeps every fade.** Removing motion entirely makes things pop, and popping is its own kind of jolt. Calm takes away travel (slide, scale, rise, blur, sweep, shake), not change.
-- **Calm uses a soft curve, not the strong ease-out.** The strong ease-out is right when something answers a click: it moves at once. In a reading context most changes aren't answers to a click, and a soft start is easier to watch.
-- **Sheets keep their slide.** A sheet that fades in the middle of the screen loses the "it came from the right" cue. The slide is kept, slower and softer.
-- **No motion setting.** One button picks the theme, and the theme brings its motion. A second control for motion would add a choice most readers never need.
-- **Keyboard switches stay instant**, as before.
-- **Reduced motion still applies.** The OS setting works on top of either theme.
-
-How it's built: every motion rule in the docs reads a few tokens (`--ease-out`, `--child-rise`, `--child-blur`, `--state-shift`, `--state-blur`, `--hover-ink`, `--hover-lift`). Calm is a short list of overrides on `:root[data-motion="calm"]`, which `src/theme.ts` sets whenever the theme is Reading, not a second stylesheet. It also neutralises tw-animate's enter and exit scale and translate on overlay content.
+- **Reduced motion applies on top of any theme.** With the OS setting on, swaps become crossfades and nothing scales, rises or shakes, in Reading as anywhere else.
+- **Keyboard switches stay instant.**
 
 ## 5. The theme button
 

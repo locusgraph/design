@@ -6,11 +6,15 @@
 @import "./surfaces/surfaces-4.css";
 @import "./hover/hover-1.css";
 @import "./hover/hover-2.css";
+@import "./hover/icon-motion.css";
 @import "./children/children.css";
 @import "./states/states-1.css";
 @import "./states/states-2.css";
 @import "./states/states-3.css";
+@import "./actions/action-swap.css";
+@import "./actions/trash.css";
 @import "./reading/reading-1.css";
 @import "./reading/reading-2.css";
 @import "./docs/prose.css";
 @import "./docs/theme-switch.css";
+@import "./docs/page-transition.css";

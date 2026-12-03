@@ -140,20 +140,8 @@ body:has([data-slot="dialog-content"] [cmdk-root]) [data-slot="dialog-overlay"] 
   transition-timing-function: var(--ease-out);
 }
 
-button svg.transition-all:is(.scale-0, .scale-100):is(.rotate-90, .rotate-0) {
-  transition-property: rotate, scale, opacity;
-  transition-duration: 200ms;
-  transition-timing-function: var(--ease-out);
-}
-
-:root:not(.dark) button svg.transition-all.absolute.scale-0.rotate-90,
-.dark button svg.transition-all.scale-100.rotate-0:not(.absolute) {
-  scale: 0.6;
-  opacity: 0;
-}
-
 :is([data-slot="button"], [data-slot="toggle"], [data-slot="tabs-trigger"]) {
-  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-property: color, background-color, border-color, box-shadow, transform, scale;
   transition-timing-function: var(--ease-out);
 }
 
@@ -161,7 +149,7 @@ button svg.transition-all:is(.scale-0, .scale-100):is(.rotate-90, .rotate-0) {
     :disabled,
     [aria-disabled="true"]
   ) {
-  transform: scale(0.97);
+  scale: 0.97;
 }
 
 :is(

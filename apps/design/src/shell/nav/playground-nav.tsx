@@ -1,7 +1,7 @@
 import type { DocsNavGroup } from "@locusgraph/components";
 import type * as React from "react";
 import { loadDemoEntry } from "../../registry/load-demos";
-import { navigate } from "../../url-state";
+import { navigateWithTransition, type PageDirection } from "../transition/page-transition";
 import { groupTitle, type Library, type LibraryGroup, libraryGroups } from "./libraries";
 
 function libraryNavGroups(library: Library): DocsNavGroup[] {
@@ -43,11 +43,12 @@ function prefetchPage(href: string) {
 
 export function PlaygroundLink({
   href,
+  direction = "none",
   onClick,
   onPointerEnter,
   onFocus,
   ...props
-}: React.ComponentProps<"a"> & { href: string }) {
+}: React.ComponentProps<"a"> & { href: string; direction?: PageDirection }) {
   return (
     <a
       {...props}
@@ -66,7 +67,7 @@ export function PlaygroundLink({
           return;
         }
         event.preventDefault();
-        navigate(href.replace(/^\/+/, ""));
+        void navigateWithTransition(href.replace(/^\/+/, ""), direction, event.detail === 0);
       }}
     />
   );

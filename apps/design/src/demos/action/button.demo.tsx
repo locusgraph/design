@@ -1,11 +1,9 @@
 import { Button } from "@locusgraph/components";
-import {
-  ArrowRight as ArrowRightIcon,
-  Plus as PlusIcon,
-  Trash as TrashIcon,
-} from "@phosphor-icons/react/ssr";
+import { ArrowRight as ArrowRightIcon, Plus as PlusIcon } from "@phosphor-icons/react/ssr";
 import { formatProp } from "../../registry/control-values";
 import { defineDemo, select, text, toggle } from "../../registry/define-demo";
+import { AddKeyButton } from "./button-feedback/add-key-button";
+import { RemoveMemberButton } from "./button-feedback/remove-member-button";
 
 const variants = ["default", "destructive", "outline", "secondary", "ghost", "link"] as const;
 const sizes = ["default", "xs", "sm", "lg"] as const;
@@ -46,14 +44,8 @@ function Sizes() {
 function WithIcon() {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button>
-        <PlusIcon weight="bold" aria-hidden />
-        New key
-      </Button>
-      <Button variant="outline" className="text-destructive hover:text-destructive">
-        <TrashIcon weight="bold" aria-hidden />
-        Remove member
-      </Button>
+      <AddKeyButton />
+      <RemoveMemberButton />
     </div>
   );
 }
@@ -106,7 +98,8 @@ export default defineDemo({
       component: Sizes,
     },
     WithIcon: {
-      description: "An icon before the label makes the action easier to scan.",
+      description:
+        "An icon before the label makes the action easier to scan. Click either one: the button itself shows the next state and the result.",
       component: WithIcon,
     },
     AsLink: {

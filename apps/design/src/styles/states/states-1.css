@@ -1,83 +1,26 @@
 :root {
-  --state-swap: 200ms var(--ease-out);
-  --state-hold: 1600ms;
-  --state-good: var(--locus-good);
-  --state-good-fill: var(--locus-good-fill);
-  --state-shift: 4px;
-  --state-blur: 2px;
+  --state-out: 150ms;
+  --state-in: 150ms;
+  --state-ease: var(--ease-out);
+  --state-scale: 0.5;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-      --state-shift: 0px;
-      --state-blur: 0px;
-    }
+    --state-scale: 1;
+  }
 }
 
 @keyframes state-pop {
   from {
     opacity: 0;
-    scale: 0.6;
-  }
-}
-
-@keyframes state-pop-soft {
-  0% {
-    scale: 0.88;
-  }
-  60% {
-    scale: 1.04;
-  }
-}
-
-@keyframes state-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes state-shake {
-  0%,
-  100% {
-    translate: 0;
-  }
-  20%,
-  60% {
-    translate: -4px 0;
-  }
-  40%,
-  80% {
-    translate: 4px 0;
+    scale: var(--state-scale);
   }
 }
 
 @keyframes state-fade {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes state-bubble {
-  0% {
-    opacity: 0;
-    transform: translate(4px, -50%) scale(0.96);
-    filter: blur(var(--state-blur));
-  }
-  12% {
-    opacity: 1;
-    transform: translate(0, -50%) scale(1);
-    filter: blur(0);
-  }
-  78% {
-    opacity: 1;
-    transform: translate(0, -50%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(2px, -50%) scale(0.98);
   }
 }
 
@@ -90,89 +33,69 @@
   grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  gap: inherit;
   column-gap: 0.5rem;
-  transition:
-    opacity var(--state-swap),
-    transform var(--state-swap),
-    filter var(--state-swap);
+  transition: opacity var(--state-out) var(--state-ease);
 }
 
 [data-size="sm"] .done-swap > span {
   column-gap: 0.375rem;
 }
 
-.done-swap-done {
-  opacity: 0;
-  transform: translateY(var(--state-shift));
-  filter: blur(var(--state-blur));
-  pointer-events: none;
+.done-swap > span > svg {
+  transition: scale var(--state-out) var(--state-ease);
 }
 
+.done-swap-done,
 .done-swap[data-done] .done-swap-idle {
   opacity: 0;
-  transform: translateY(calc(var(--state-shift) * -1));
-  filter: blur(var(--state-blur));
-}
-
-.done-swap[data-done] .done-swap-done {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.done-host[data-done] .done-check {
-  animation: state-draw 320ms var(--ease-out) 60ms both;
-}
-
-.done-host {
-  transition-property: color, background-color, box-shadow, transform;
-  transition-duration: 200ms, 200ms, 200ms, 150ms;
-  transition-timing-function: var(--ease-out);
-}
-
-.done-host.done-host.done-host[data-slot="button"]:is([data-variant="ghost"], [data-variant="outline"], [data-variant="link"], [data-variant="secondary"])[data-done] {
-  color: var(--state-good);
-}
-
-.done-host.done-host.done-host[data-slot="button"][data-variant="outline"][data-done] {
-  box-shadow:
-    0 0 0 1px color-mix(in oklch, var(--state-good) 45%, transparent),
-    0 2px 2px rgb(0 0 0 / 0.04);
-}
-
-.done-host.done-host.done-host[data-slot="button"][data-variant="ghost"][data-done] {
-  background-color: color-mix(in oklch, var(--state-good) 10%, transparent);
-}
-
-.done-host:is([data-variant="default"], :not([data-variant])) {
-  position: relative;
-  isolation: isolate;
-}
-
-.done-host:is([data-variant="default"], :not([data-variant]))::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background-image: linear-gradient(
-    color-mix(in oklch, var(--state-good-fill) 82%, white),
-    var(--state-good-fill)
-  );
-  box-shadow:
-    inset 0 0 1px 1px rgb(255 255 255 / 0.18),
-    0 0 0 1px color-mix(in oklch, var(--state-good-fill) 80%, black);
-  opacity: 0;
-  transition: opacity 200ms var(--ease-out);
   pointer-events: none;
 }
 
-.done-host:is([data-variant="default"], :not([data-variant]))[data-done]::before {
-  opacity: 1;
+.done-swap-done > svg,
+.done-swap[data-done] .done-swap-idle > svg {
+  scale: var(--state-scale);
 }
 
-.done-host[data-done]::after {
+.done-swap:not([data-done]) .done-swap-idle,
+.done-swap:not([data-done]) .done-swap-idle > svg,
+.done-swap[data-done] .done-swap-done,
+.done-swap[data-done] .done-swap-done > svg {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition-duration: var(--state-in);
+  transition-delay: var(--state-out);
+}
 
-  opacity: 0;
+.done-host[data-failed] {
+  color: var(--locus-destructive);
+  transition: color var(--state-in) var(--state-ease);
+}
+
+[data-slot="button"][aria-label="Copied"] > svg {
+  animation: state-pop var(--state-in) var(--state-ease);
+}
+
+[data-slot="checkbox-indicator"] {
+  animation: none;
+}
+
+:is(
+    [data-slot="checkbox-indicator"] > svg,
+    [data-slot="radio-group-indicator"],
+    [data-slot="select-item-indicator"] > svg,
+    [data-slot="combobox-item-indicator"] > svg,
+    [data-slot="dropdown-menu-checkbox-item"] [data-state="checked"] > svg,
+    [data-slot="dropdown-menu-radio-item"] [data-state="checked"] > svg,
+    [data-slot="context-menu-checkbox-item"] [data-state="checked"] > svg,
+    [data-slot="menubar-checkbox-item"] [data-state="checked"] > svg,
+    [data-slot="step"]:is([data-status="done"], [data-status="failed"]) [data-slot="step-icon"]
+  ) {
+  animation: state-pop var(--state-in) var(--state-ease) both;
+}
+
+:is([data-slot="toggle"], [data-slot="toggle-group-item"]) {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: var(--state-in);
+  transition-timing-function: var(--state-ease);
 }

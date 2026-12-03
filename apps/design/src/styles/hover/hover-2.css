@@ -21,14 +21,6 @@
   transition-duration: 0ms;
 }
 
-[data-slot="button"][data-variant="link"] > svg:last-child {
-  transition: transform 200ms var(--ease-out);
-}
-
-[data-slot="button"][data-size^="icon"] > svg {
-  transition: transform 200ms var(--ease-out);
-}
-
 [data-slot="button"][data-variant="ghost"][data-size^="icon"] {
   position: relative;
   isolation: isolate;
@@ -145,12 +137,6 @@
         color var(--hover-ink),
         background-size 200ms var(--ease-out),
         transform 150ms var(--ease-out);
-    }
-  [data-slot="button"][data-variant="link"]:not(:disabled):hover > svg:last-child {
-      transform: translateX(2px);
-    }
-  [data-slot="button"][data-size^="icon"]:not(:disabled):not(.theme-toggle):hover > svg {
-      transform: scale(1.08);
     }
   [data-slot="button"][data-variant="ghost"][data-size^="icon"]:not(:disabled):hover {
       background-color: transparent;

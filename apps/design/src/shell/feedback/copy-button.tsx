@@ -48,7 +48,6 @@ export function CopyButton({
       className={["done-host", className].filter(Boolean).join(" ")}
       data-done={copied || undefined}
       data-failed={(done && failed) || undefined}
-      data-bubble={iconOnly ? announcement : undefined}
       onClick={copy}
     >
       <DoneSwap

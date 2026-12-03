@@ -246,7 +246,7 @@ The light only plays on the way in; moving off resets it instantly, so it never 
 | Lift | Slider thumb | A soft 5 px halo | 200 ms |
 | Ink | Tabs (inactive), Nav Tabs, sidebar rows, Breadcrumb, Pagination | Colour to full ink. Nav Tabs show a faint preview of the active underline | 150 ms |
 | Ink | Accordion | The label rests a step softer and inks up; a soft underline (32% ink) fades in and glides up under the words from 8 px to 4 px; the chevron dips 1 px. An open item's label stays in full ink | 200 ms colour, 240 ms underline |
-| Lift | Icon buttons (every variant) | The glyph grows 8%. Ghost icon buttons swell a Sand 3 disc in from 85% instead of snapping a fill on | 200 ms |
+| Lift | Every glyph in a button, in any combination: icon only, icon before or after a label, icons inside the copy and save swap, toggles, input-group buttons, sidebar and close buttons | Hover: the glyph grows 8% (12% on icon-only buttons), and ghost icon buttons swell a Sand 3 disc in from 85%. Press: the glyph dips to 90% (84% icon-only) in 100 ms and springs back over 200 ms, on top of the button's own 97% press. Trailing glyphs on link buttons lean 2 px forward instead. Spinners are left alone | Hover 200 ms, press 100 ms in / 200 ms out |
 | Ink | Ghost buttons | Sand 3 fill | 200 ms |
 | Ink | Link buttons | The underline draws itself from the left edge of the text and leaves through the right, as one stroke; a trailing icon leans 2 px toward where the link goes. Keyboard focus shows it at once | 200 ms in, 150 ms out |
 | Ink | Every list: Dropdown, Context Menu, Menubar, Select, Combobox and Command items; sidebar and docs-nav rows; Navigation Menu links; Item; Table rows; Toggle Group; Pagination | The highlight arrives at once and leaves over 180 ms, so moving down a list leaves a short tail and the highlight reads as gliding. The row's icon inks up with it | In: instant, so keyboard steering never lags. Out: 180 ms |
@@ -285,31 +285,74 @@ Verified by clicking through each component and reading its running animations; 
 
 `src/states.css` and `src/feedback.tsx`. The control that was used shows the result where the user is already looking: no toast, no extra row, no new layer. Toasts stay for things that happen away from the pointer, such as a background export finishing. The docs no longer use them for their own actions.
 
-| Control | Before | Now | Timing |
-| --- | --- | --- | --- |
-| Copy page | Toast "Page copied as Markdown" | The copy glyph turns over into a check that draws itself, the label reads "Copied", the pill takes the green ink and ring, then it settles back | Swap 200 ms with 4 px and 2 px blur; check draws 320 ms; held 1.6 s |
-| Copy (icon-only): home commands, every code block | Toast, or a silent icon swap | Same check, success ink, and a small "Copied" bubble beside the button that slides in, holds and fades by itself. Message actions already show their label in a tooltip, so there the check pops in green without a bubble | Bubble: one 1.6 s keyframe track, in over about 190 ms, out over about 350 ms |
-| Save (Settings → General, Notifications) | Button just went disabled | "Save" turns over to a drawn check and "Saved", and the primary button washes green underneath (a layer fades in, so there's no colour snap). It rests disabled afterwards | 200 ms swap, 1.6 s hold |
-| Save profile | Spinner, then a status line | Spinner, then the button itself turns to a check and "Saved" (the status line stays for screen readers and context) | Same |
-| Download invoice | Nothing visible | The download glyph turns into a check, and a "Download started" bubble appears | Same |
-| Checkbox | Tick popped in | The tick draws left to right | 240 ms |
-| Radio, select, combobox and menu check marks | Appeared | Pop in from 60% | 180 ms |
-| Toggle, Toggle Group, feedback thumbs, memory rows (`aria-pressed`) | Fill snapped on | The glyph settles (88% → 104% → 100%) and the fill fades | 260 ms |
-| Switch | Thumb slid | The thumb squishes 4 px wider while pressed, stretching toward where it'll go | 150 ms |
-| Slider | Static thumb | The thumb grows 15% and gets a halo while held; dragging stays 1:1 | 150 ms |
-| Select and combobox | Static chevron | The chevron turns over while the list is open | 200 ms |
-| Progress | Jumped to new value | Glides there | 500 ms |
-| Invalid field | Red ring | The field you're in shakes once, 4 px, and its error message rises in. Fields that load invalid stay still | 320 ms |
-| Agent steps | Icon swapped | A finished step's mark pops; a failed one shakes once | 220 / 320 ms |
-| Avatar, memory rows, block outcomes, waitlist success, decision summary | Snapped | Fade in | 240 ms |
-| Keyboard shortcuts (⌘K and any shortcut shown in a `Kbd`, `KbdGroup`, or a menu or command shortcut) | Nothing: the palette just appeared | The key cap that advertises the shortcut fills with the focus blue and dips to 92% the instant it fires, then fades back. The search pill rings up with it. What the shortcut opens still appears instantly: the flash is feedback on the cap, never a delay | Press 0 ms; release 300 ms colour, 200 ms scale |
+### The one swap, after Sonner
+
+Every state change uses the motion of the copy button on sonner.emilkowal.ski, measured frame by frame in the browser:
+
+1. The old glyph shrinks to 50% and fades out: 150 ms, strong ease-out.
+2. Only then does the new glyph grow in from 50% and fade up: 150 ms, same curve. The two never overlap, so there is never a moment with two icons on top of each other.
+3. It holds for 2 s, then swaps back the same way.
+
+That is all. The button doesn't change colour, nothing draws, nothing blurs, no bubble appears beside it. The subtlety is the point: a copy is something you do many times a day, and a tick that quietly replaces the icon is enough to say it worked. Text labels ("Copy page" → "Copied") use the same timing but only fade: scaling a word to half size reads as a glitch, not a swap.
+
+It is built from four tokens: `--state-out` (150 ms), `--state-in` (150 ms, delayed by `--state-out`), `--state-ease` (`cubic-bezier(0.23, 1, 0.32, 1)`) and `--state-scale` (0.5). Swaps are CSS transitions, so a second click mid-swap retargets from where it is instead of restarting.
+
+| Control | Before | Now |
+| --- | --- | --- |
+| Copy page, copy command, every code block | Toast, or a silent icon swap | The copy glyph swaps to a check; the label, if any, fades to "Copied" |
+| Save (Settings → General, Notifications), Save profile | Button went disabled, or a status line | "Save" swaps to a check and "Saved" in the button itself |
+| Download invoice | Nothing visible | The download glyph swaps to a check |
+| Add (New key) | Nothing until the list changed | Three states in the button. The plus turns 90° as it leaves, a spinner reads "Adding…", then a check turns in from -45° with "Key added" while a green ring spreads 6 px from the button edge and fades (520 ms, once). Hovering turns the plus a quarter turn first |
+| Remove (Remove member) | Nothing visible | A trash glyph with a separate lid: the lid flips open on its right hinge (200 ms, strong ease-out), a sheet drops in on the in-out curve, the lid shuts, the bin fills red with its ribs knocked out in white, a 2 px shake settles it (250 ms), then the Sonner swap to "Removed". 950 ms in all: rare and destructive, so it earns the length. Hovering lifts the lid a little. Reduced motion keeps only the colour change |
+| Library copy buttons (message actions) | Icon snapped | The check grows in from 50% |
+| Checkbox, radio, select, combobox and menu check marks | Appeared | Grow in from 50%, 150 ms |
+| Agent steps, done or failed | Icon swapped | The new mark grows in from 50% |
+| Toggle, Toggle Group, `aria-pressed` | Fill snapped on | Fill and colour fade, 150 ms. The glyph doesn't change, so nothing scales |
+| Switch | Thumb slid | The thumb squishes 4 px wider while pressed |
+| Slider | Static thumb | The thumb grows 15% and gets a halo while held; dragging stays 1:1 |
+| Select and combobox | Static chevron | The chevron turns over while the list is open, 200 ms |
+| Progress | Jumped to new value | Glides there, 500 ms |
+| Invalid field | Red ring | The ring, and the error message fading in. No shake |
+| Avatar, memory rows, block outcomes, waitlist success, decision summary | Snapped | Fade in, 240 ms |
+| Keyboard shortcuts | Nothing: the palette just appeared | The key cap fills with the focus colour and dips to 92% the instant it fires, then fades back over 300 ms. What the shortcut opens still appears instantly |
+| Theme button | — | Sun, moon and book swap the same way: out to 50%, then in from 50% |
 
 Rules:
 
 - **The button keeps its width.** Idle and done content sit in one grid cell, so "Copy page" and "Copied" never reflow the header.
-- **The confirmation isn't greyed out.** A Save button that has nothing left to save would be disabled, but while it says "Saved" it uses `aria-disabled` instead, so the green shows at full strength.
-- **Clicking again holds, it doesn't replay.** A second copy during the 1.6 s restarts the timer without re-running the entrance.
+- **No colour for success.** The check says it. Colour is kept for failure: if the clipboard refuses, the glyph turns red, and the screen-reader line says "Couldn't copy".
+- **Clicking again holds, it doesn't replay.** A second copy during the 2 s restarts the timer without re-running the swap.
 - **Screen readers hear it.** Every done state has a visually hidden `role="status"` line ("Copied", "Saved", "Download started").
-- **Failures show in the same place.** If the clipboard refuses, the button goes red and the bubble says "Couldn't copy".
-- **Shortcuts stay instant.** Emil's rule is that keyboard actions don't animate what they open. The flash lives on the key cap, which is otherwise static, so it confirms the press without slowing the palette. It uses transitions, so pressing twice restarts from where the cap is.
-- **Reduced motion:** swaps become crossfades, marks fade instead of drawing or popping, nothing shakes or squishes, and key caps change colour without dipping.
+- **Shortcuts stay instant.** The flash lives on the key cap, never on what the shortcut opens.
+- **Reduced motion:** `--state-scale` becomes 1, so every swap is the same two-step crossfade with no scaling. Reading uses the full motion, like Light and Dark.
+
+## 11. Page transitions
+
+`shell/transition/page-transition.ts` and `styles/docs/page-transition.css`. Moving between docs pages happens tens of times a session, so by Emil's frequency rule the motion has to be close to invisible: it should stop the page from teleporting, not put on a show.
+
+| | What happens |
+| --- | --- |
+| What moves | Only the page content and the "On this page" column. The header and sidebar never move; the sidebar's active item simply changes |
+| Old page | Fades out in 120 ms on the strong ease-out. It leaves faster than the new one arrives, so the two barely overlap |
+| New page | Fades in over 240 ms, rising 6 px through a 2 px blur, the same step as child content. The blur hides the moment both pages are on screen |
+| Previous and next (pager, header arrows) | Directional: the new page comes 12 px from the side you're heading to, the old one leaves 8 px the other way, so "next" feels like turning forward |
+| "On this page" | Fades in 40 ms after the content, so the content leads |
+| Lazy pages | The switch waits for the page's code (at most 400 ms; links prefetch on hover, so it's usually ready already), then snapshots. The new page never arrives blank |
+| Keyboard, back and forward, reduced motion, mid theme switch | Instant. Emil's rule: never animate keyboard-initiated actions |
+| Clicked again mid-switch | The running switch is cut and the newest page wins |
+
+Built on the View Transitions API: `view-transition-name` is set on the content and aside only while `data-page-switching` is on `<html>`, so the theme switch, which animates the whole root, is untouched.
+
+## 12. The seven practical animation tips, in the packages
+
+Source: emilkowal.ski/ui/7-practical-animation-tips. Everything above lived in the docs site's CSS; this pass puts the article's rules into `@locusgraph/tokens` and `@locusgraph/components` themselves, so every app that uses the packages gets them.
+
+| Tip | Where it stood | What changed |
+| --- | --- | --- |
+| 1. Scale buttons on press | No press feedback in the components | `Button` and `Toggle` scale to 0.97 while pressed (`active:not-disabled:scale-[0.97]`, 150 ms ease-out) |
+| 2. Never from scale(0) | `ThemeToggle` grew its sun and moon from 0 | They now swap between 50% and 100%, with opacity and a 2 px blur. Every overlay already starts at 95% (navigation menu 90%) |
+| 3. Don't delay subsequent tooltips | Tooltips opened with no delay at all, and every open animated | The first tooltip waits 400 ms; once one is open, the next opens at once (`instant-open`) with no animation. The `DocsShell` and `Sidebar` providers stopped forcing a zero delay. Entrance is 125 ms ease-out, the article's value |
+| 4. The right easing | Tailwind's stock `ease-out` (weak), and overlays fell back to `ease`. The chat scroll button exited on an ease-in curve | `--ease-out` is now `cubic-bezier(0.23, 1, 0.32, 1)` and `--ease-in-out` `cubic-bezier(0.77, 0, 0.175, 1)`, so every `ease-out` class in every package uses the strong curve. A new `ease-drawer`. Every `*-content`, `*-overlay` and `*-viewport` animates on the strong ease-out by default. The scroll button exits on ease-out in 150 ms |
+| 5. Origin-aware | Already right: every trigger-anchored overlay scales from its Radix origin variable; dialogs stay centred | No change needed |
+| 6. Keep it fast | Sheet 500 ms in / 300 ms out on ease-in-out; navigation-menu chevron 300 ms | Sheet 350 ms in / 250 ms out on the drawer curve; chevron 200 ms. Kept on purpose: the 1 s fade of a newly created key's highlight (a fading marker, not motion) and the OTP caret blink |
+| 7. Blur when nothing else works | — | The theme toggle's icon crossfade passes through 2 px of blur |
