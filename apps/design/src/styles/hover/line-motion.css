@@ -7,7 +7,7 @@
 }
 
 :is(
-    [data-slot="button"][data-variant="link"],
+    :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
     a[data-slot="badge"][data-variant="link"],
     .locus-typeset-docs a:not([data-slot]),
     :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
@@ -41,7 +41,13 @@
     transform 150ms var(--ease-out);
 }
 
-[data-slot="button"][data-variant="link"] {
+:is(.line-link, [data-slot="accordion-label"], [data-slot="marker"] a) {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"] {
   --line-y: calc(50% + 0.72em);
   background-origin: content-box;
 }
@@ -63,7 +69,7 @@
 }
 
 :is(
-    [data-slot="button"][data-variant="link"],
+    :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
     a[data-slot="badge"][data-variant="link"],
     .locus-typeset-docs a:not([data-slot]),
     :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
@@ -75,7 +81,7 @@
 }
 
 :is(
-    [data-slot="button"][data-variant="link"],
+    :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
     a[data-slot="badge"][data-variant="link"],
     .locus-typeset-docs a:not([data-slot]),
     :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
@@ -104,7 +110,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   :is(
-      [data-slot="button"][data-variant="link"],
+      :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
       a[data-slot="badge"][data-variant="link"],
       .locus-typeset-docs a:not([data-slot]),
       :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
@@ -128,7 +134,7 @@
   }
 
   :is(
-      [data-slot="button"][data-variant="link"],
+      :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
       a[data-slot="badge"][data-variant="link"],
       .locus-typeset-docs a:not([data-slot]),
       :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
@@ -167,7 +173,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :is(
-      [data-slot="button"][data-variant="link"],
+      :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
       a[data-slot="badge"][data-variant="link"],
       .locus-typeset-docs a:not([data-slot]),
       :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,

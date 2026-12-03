@@ -1,4 +1,4 @@
-[data-slot="button"][data-variant="ghost"]:not([data-size^="icon"], :has(.done-swap, .action-swap)) {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not([data-size^="icon"], :has(.done-swap, .action-swap)) {
   background-image:
     linear-gradient(100deg, currentColor 40%, var(--text-glint) 50%, currentColor 60%),
     linear-gradient(transparent, transparent);
@@ -13,7 +13,7 @@
   background-clip: text, border-box;
 }
 
-[data-slot="button"][data-variant="ghost"]:not([data-size^="icon"], :has(.done-swap, .action-swap)) code {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not([data-size^="icon"], :has(.done-swap, .action-swap)) code {
   -webkit-text-fill-color: currentColor;
 }
 
@@ -31,7 +31,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-slot="button"][data-variant="ghost"]:not(
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not(
       [data-size^="icon"],
       :has(.done-swap, .action-swap),
       :disabled,
@@ -46,7 +46,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="button"][data-variant="ghost"] {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"] {
     animation: none !important;
     -webkit-text-fill-color: currentColor !important;
   }

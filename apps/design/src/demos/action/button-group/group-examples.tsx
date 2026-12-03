@@ -11,8 +11,6 @@ import {
 } from "@locusgraph/components";
 import {
   CaretDown as ChevronDownIcon,
-  CaretLeft as ChevronLeftIcon,
-  CaretRight as ChevronRightIcon,
   DownloadSimple as DownloadIcon,
   Minus as MinusIcon,
   Plus as PlusIcon,
@@ -76,8 +74,13 @@ export function SeatStepperExample() {
       >
         <MinusIcon weight="bold" aria-hidden />
       </Button>
-      <ButtonGroupText aria-live="polite" className="min-w-28 justify-center">
-        <CountRoll value={seats}>{seats}</CountRoll> seats
+      <ButtonGroupText className="min-w-28 justify-center">
+        <span aria-live="polite">
+          <CountRoll value={seats}>
+            <span className="font-medium text-foreground">{seats}</span>
+          </CountRoll>{" "}
+          seats
+        </span>
       </ButtonGroupText>
       <Button
         variant="outline"
@@ -138,35 +141,6 @@ export function NestedExample() {
           </span>
         </Button>
       </ButtonGroup>
-    </ButtonGroup>
-  );
-}
-
-export function PagerExample() {
-  const [page, setPage] = useState(2);
-  return (
-    <ButtonGroup aria-label="Invoices pages">
-      <Button
-        variant="outline"
-        size="icon"
-        aria-label="Previous page"
-        disabled={page <= 1}
-        onClick={() => setPage((current) => current - 1)}
-      >
-        <ChevronLeftIcon weight="bold" aria-hidden data-icon-motion="lean-left" />
-      </Button>
-      <ButtonGroupText aria-live="polite" className="min-w-32 justify-center">
-        Page <CountRoll value={page}>{page}</CountRoll> of 8
-      </ButtonGroupText>
-      <Button
-        variant="outline"
-        size="icon"
-        aria-label="Next page"
-        disabled={page >= 8}
-        onClick={() => setPage((current) => current + 1)}
-      >
-        <ChevronRightIcon weight="bold" aria-hidden data-icon-motion="lean-right" />
-      </Button>
     </ButtonGroup>
   );
 }

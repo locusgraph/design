@@ -2,12 +2,12 @@ import { formatProp } from "../../registry/control-values";
 import { defineDemo, select } from "../../registry/define-demo";
 import {
   NestedExample,
-  PagerExample,
   PeriodGroup,
   SeatStepperExample,
   SplitButtonExample,
   WithInputExample,
 } from "./button-group/group-examples";
+import { PagerExample } from "./button-group/pager-example";
 
 const orientations = ["horizontal", "vertical"] as const;
 
@@ -57,11 +57,13 @@ const nestedCode = `<ButtonGroup>
   </ButtonGroup>
 </ButtonGroup>`;
 
-const pagerCode = `<ButtonGroup aria-label="Invoices pages">
+const pagerCode = `<ButtonGroup aria-label="Invoice pages">
   <Button variant="outline" size="icon" aria-label="Previous page">
     <CaretLeftIcon weight="bold" aria-hidden data-icon-motion="lean-left" />
   </Button>
-  <ButtonGroupText aria-live="polite">Page {page} of 8</ButtonGroupText>
+  <ButtonGroupText>
+    <span aria-live="polite">Page {page} of 8</span>
+  </ButtonGroupText>
   <Button variant="outline" size="icon" aria-label="Next page">
     <CaretRightIcon weight="bold" aria-hidden data-icon-motion="lean-right" />
   </Button>
@@ -116,7 +118,8 @@ export default defineDemo({
       code: nestedCode,
     },
     Pager: {
-      description: "Arrows lean the way they go, and the page number rolls in that direction.",
+      description:
+        "Arrows lean the way they go. The page number rolls in from that side, and a hairline along the bottom fills to show how far through you are. The ends disable instead of wrapping.",
       component: PagerExample,
       code: pagerCode,
     },

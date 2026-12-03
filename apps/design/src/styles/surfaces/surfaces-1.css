@@ -69,7 +69,7 @@
   outline-color: var(--emil-focus);
 }
 
-[data-slot="button"][data-variant="default"]:not(:disabled) {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:not(:disabled) {
   background-color: var(--emil-cta-bottom);
   background-image: linear-gradient(var(--emil-cta-top), var(--emil-cta-bottom));
   color: #fff;
@@ -83,7 +83,7 @@
   transition-timing-function: ease, var(--ease-out);
 }
 
-[data-slot="button"][data-variant="outline"] {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"] {
   border-color: transparent;
   background-color: var(--emil-glass);
   -webkit-backdrop-filter: blur(6px);
@@ -95,15 +95,15 @@
   transition-timing-function: var(--ease-out);
 }
 
-[data-slot="button"][data-variant="outline"]:disabled {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:disabled {
   box-shadow: var(--emil-shadow-border);
 }
 
-[data-slot="button"][data-variant="secondary"] {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="secondary"] {
   color: var(--emil-ink-2);
 }
 
-[data-slot="button"][data-variant="destructive"]:not(:disabled) {
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="destructive"]:not(:disabled) {
   background-image: linear-gradient(#e5484d, #c81e1e);
   color: #fff;
   text-shadow: 0 0.5px rgb(66 0 0 / 0.32);
@@ -117,20 +117,20 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  [data-slot="button"]:is([data-variant="default"], [data-variant="destructive"]):not(:disabled):hover {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"]):not(:disabled):hover {
       filter: brightness(1.05);
     }
-  [data-slot="button"][data-variant="secondary"]:not(:disabled):hover {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="secondary"]:not(:disabled):hover {
       background-color: #e9e9e7;
       color: var(--locus-foreground);
     }
-  .dark [data-slot="button"][data-variant="secondary"]:not(:disabled):hover {
+  .dark :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="secondary"]:not(:disabled):hover {
       background-color: #31312e;
     }
-  [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:not(:disabled):hover {
       filter: brightness(1.05);
     }
-  [data-slot="button"][data-variant="outline"]:not(:disabled):hover {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(:disabled):hover {
       background-color: var(--emil-glass);
       box-shadow: var(--emil-shadow-border-medium);
       color: var(--locus-foreground);

@@ -62,7 +62,7 @@
     transform: scale(1.12);
   }
 
-  [data-slot="button"][data-variant="link"]:not(:disabled, [aria-disabled="true"]):hover > svg:last-child {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"]:not(:disabled, [aria-disabled="true"]):hover > svg:last-child {
     transform: translateX(2px);
   }
 }
