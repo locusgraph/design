@@ -1,5 +1,5 @@
 import { OnThisPage, type RailPlacement } from "@locusgraph/components";
-import { defineDemo, select } from "../../../registry/define-demo";
+import { defineDemo, select, toggle } from "../../../registry/define-demo";
 import { DemoArticle, demoSections, ReadingFrame } from "./demo-reading";
 
 const placements = ["left", "right", "inline"] as const satisfies readonly RailPlacement[];
@@ -76,14 +76,15 @@ export default defineDemo({
   title: "On This Page Rail",
   isNew: true,
   description:
-    "The rail variant of On This Page, for long reads. One bar per section fills as you read it, the current title swaps beside it, and the rail slides in at the first heading and away when the article ends.",
-  controls: { placement: select(placements, "left") },
-  playground: ({ placement }) => {
+    "The rail variant of On This Page, for long reads. One bar per section fills as you read it, the current title swaps beside it with the reading time left, hovering a bar previews its section, and the rail slides in at the first heading and away when the article ends.",
+  controls: { placement: select(placements, "left"), readingTime: toggle(true) },
+  playground: ({ placement, readingTime }) => {
     const sections = demoSections(`play-rail-${placement}`);
     const rail = (
       <OnThisPage
         variant="rail"
         placement={placement}
+        showReadingTime={readingTime}
         sections={sections}
         contentId="play-rail-article"
         scrollContainerId="play-rail-scroll"
@@ -103,8 +104,8 @@ export default defineDemo({
       </ReadingFrame>
     );
   },
-  code: ({ placement }) =>
-    `<OnThisPage\n  variant="rail"\n  placement="${placement}"\n  sections={sections}${placement === "inline" ? "" : '\n  contentId="article-body"'}\n/>`,
+  code: ({ placement, readingTime }) =>
+    `<OnThisPage\n  variant="rail"\n  placement="${placement}"\n${readingTime ? "" : "  showReadingTime={false}\n"}  sections={sections}${placement === "inline" ? "" : '\n  contentId="article-body"'}\n/>`,
   props: [
     { name: "variant", type: '"list" | "rail"', defaultValue: '"list"' },
     { name: "placement", type: '"left" | "right" | "inline"', defaultValue: '"left"' },
@@ -112,6 +113,7 @@ export default defineDemo({
     { name: "contentId", type: "string", defaultValue: "the article around the first heading" },
     { name: "scrollContainerId", type: "string", defaultValue: "the window" },
     { name: "activeLine", type: "number", defaultValue: "120" },
+    { name: "showReadingTime", type: "boolean", defaultValue: "true" },
     { name: "title", type: "string", defaultValue: '"On this page"' },
   ],
   examples: {

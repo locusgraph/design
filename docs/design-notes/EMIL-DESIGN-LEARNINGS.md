@@ -368,3 +368,25 @@ Dropdown Menu, Select, Combobox, Context Menu, Menubar and Navigation Menu, with
 | Right easing, keep it fast | Open 150 ms, close 100 ms, both on the strong ease-out (from the token). Menubar menus had no exit at all and now close the same way. Combobox stays at 100 ms |
 | Scale on press | Select, Menubar and Navigation Menu triggers scale to 0.97 while pressed, like buttons (Dropdown and Context Menu triggers are already Buttons) |
 | Fewer hover animations | Navigation Menu links dropped `transition-all`: the highlight lands at once, as menu items already did |
+
+## 13. One line, one glint
+
+`styles/hover/line-motion.css`. Every line that appears on hover or selection now moves like the link button's underline, and every text link gets the buttons' band of light, passing through the letters instead of across a surface.
+
+| Where | Line | Glint |
+| --- | --- | --- |
+| Link buttons, link badges | Draws in from the left of the text in 200 ms, leaves through the right in 150 ms | Yes |
+| Prose links, links in field, item, empty and marker text | A soft resting line stays; the ink line draws over it the same way | Yes |
+| Text links in the docs (landing, footer, home, 404) | `line-link` class: the same draw | Yes |
+| Accordion | The label's underline draws instead of gliding up (40% ink). The row itself never sweeps | No |
+| Nav Tabs | The hover preview line draws from the left at 18% ink; the current page's line draws in when it becomes current | No |
+| Line Tabs | The active line draws in from the left in 200 ms while the old one leaves through the right in 150 ms | No |
+
+**The glint:** the text is painted by a gradient clipped to the letters (`background-clip: text`): solid ink with a band mixed 70% toward the page in the middle. On hover the band crosses the word once, left to right, in 700 ms on the strong ease-out, the same length as the button sweep. At rest the letters keep their normal fill, so nothing changes until the pointer arrives. Code inside a link keeps its own fill.
+
+**Reduced motion:** lines appear and leave without travelling, and the glint is off.
+
+### On This Page rail: hover and time left
+
+- **Hovering a bar** widens it 50% and darkens it to 30% ink (150 ms), and the caption previews that section's title in muted ink with the usual 4 px roll. Leaving rolls back to the section you are in. Keyboard focus does the same.
+- **Time left:** under the title, "3 min left" counts down as you read (230 words a minute over the article). Each change rolls like the title: the old number lifts out, the new one rises in, 200 ms. A small clock sits before it: its hand sweeps once around the dial across the whole article, following the scroll (120 ms linear, like the bars), and each time the minute changes the clock ticks: it turns back 12° and settles from 80% scale in 240 ms on the strong ease-out. Reduced motion keeps the hand in place of the tick. `showReadingTime={false}` turns it off.

@@ -97,6 +97,11 @@ export function MotionPrinciples() {
           <ul>
             <li>Hover changes colour, rings and shadows. Nothing you are reading moves.</li>
             <li>
+              Every line draws in from the left and leaves through the right: link underlines,
+              accordion labels and tab lines alike.
+            </li>
+            <li>Text links get the same band of light as buttons, passing through the letters.</li>
+            <li>
               Glyphs in buttons grow 8% on hover (12% when the button is only an icon) and dip when
               pressed.
             </li>
