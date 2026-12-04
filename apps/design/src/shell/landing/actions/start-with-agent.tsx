@@ -24,12 +24,12 @@ const agentChips: { label: string; icon: React.ReactNode }[] = [
 
 function AgentChips() {
   return (
-    <span aria-hidden className="flex -space-x-1">
+    <span aria-hidden className="flex gap-1">
       {agentChips.map((chip) => (
         <span
           key={chip.label}
           title={chip.label}
-          className="flex size-7 items-center justify-center rounded-pill bg-[color-mix(in_oklch,var(--locus-btn-ink)_20%,var(--locus-btn))] font-mono text-[0.625rem] font-semibold tracking-tight text-primary-foreground ring-2 ring-primary"
+          className="flex size-7 items-center justify-center rounded-pill bg-[color-mix(in_oklch,var(--locus-btn-ink)_20%,var(--locus-btn))] font-mono text-3xs font-semibold tracking-tight text-primary-foreground"
         >
           {chip.icon}
         </span>
