@@ -10,6 +10,20 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-04-wiki-inbox",
+    date: "2026-12-04",
+    title: "Wiki, Notification and a livelier Activity Timeline",
+    packages: ["tokens 0.10.0", "components 0.12.0"],
+    changes: [
+      "New Wiki, from @locusgraph/components/wiki: a block editor with headings, lists, to-dos, toggles, quotes, callouts, code, page links, videos and a page list. Type / for blocks, @ to mention someone and [[ to link a page; Markdown shortcuts and paste work, and blocks drag by their handle.",
+      "Wiki pages come with a cover, an icon picker, an editable title and description, properties with a Verified date that turns amber after 60 days, three text sizes, full width and two-column sections.",
+      "New Notification: a bell that tips on hover and rings once when something lands, and a center with Needs you, Updates and Done tabs, day groups, one inline action per row and empty states. Arrow keys move, Enter opens and E marks done.",
+      "Archiving a notification opens the box lid, drops the item in, closes it and fills it green before the row collapses. The E shortcut stays instant.",
+      "Activity Timeline rows tint on hover, show a focus ring from the keyboard, and open with the list rising in behind the session. The timeline snaps day by day and fades at its edges.",
+      "Tokens add the bell ring, count pop and archive keyframes.",
+    ],
+  },
+  {
     id: "2026-12-04-consistency",
     date: "2026-12-04",
     title: "One motion language from Display to Overlay",
