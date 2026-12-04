@@ -13,7 +13,7 @@ export const changelogEntries: ChangelogEntry[] = [
     id: "2026-12-04-wiki-inbox",
     date: "2026-12-04",
     title: "Wiki, Notification and a livelier Activity Timeline",
-    packages: ["tokens 0.10.0", "components 0.12.0"],
+    packages: ["tokens 0.7.0", "components 0.9.0"],
     changes: [
       "New Wiki, from @locusgraph/components/wiki: a block editor with headings, lists, to-dos, toggles, quotes, callouts, code, page links, videos and a page list. Type / for blocks, @ to mention someone and [[ to link a page; Markdown shortcuts and paste work, and blocks drag by their handle.",
       "Wiki pages come with a cover, an icon picker, an editable title and description, properties with a Verified date that turns amber after 60 days, three text sizes, full width and two-column sections.",
@@ -27,7 +27,7 @@ export const changelogEntries: ChangelogEntry[] = [
     id: "2026-12-04-consistency",
     date: "2026-12-04",
     title: "One motion language from Display to Overlay",
-    packages: ["tokens 0.9.0", "components 0.11.1"],
+    packages: ["tokens 0.7.0", "components 0.9.0"],
     changes: [
       "Toggle and Toggle Group read as grey until chosen. A single-choice group slides one fill between options, and Tabs now share that sliding fill.",
       "Checkbox and Radio Group light up when you hover the control or its label, ease their fill, dip when pressed, and grow their mark in from half size. Checkbox shows an invalid state.",
@@ -41,7 +41,7 @@ export const changelogEntries: ChangelogEntry[] = [
     id: "2026-12-04-light",
     date: "2026-12-04",
     title: "Cell Treemap, Window Light and calmer morphing keys",
-    packages: ["components 0.11.0"],
+    packages: ["components 0.9.0"],
     changes: [
       "New Cell Treemap: tiles sized by value, filled with lit cells that rise from the bottom when the data arrives. Tiles can be selected, and values roll as they change.",
       "New Window Light: a wall in the shade of blinds and a tree that follows the viewer's local time, from dawn to night. Hold the clock to play the day as a time-lapse.",
@@ -51,19 +51,10 @@ export const changelogEntries: ChangelogEntry[] = [
     ],
   },
   {
-    id: "2026-12-04-peers-0-10",
-    date: "2026-12-04",
-    title: "Blocks, Loop, Marketing and json-render accept components 0.10",
-    packages: ["blocks 0.10.2", "loop 0.8.2", "marketing 0.1.2", "json-render 0.4.2"],
-    changes: [
-      "The components peer range moves to ^0.10.0, so an app on components 0.10 gets one copy and no peer warnings.",
-    ],
-  },
-  {
     id: "2026-12-04-morph",
     date: "2026-12-04",
     title: "Keys that grow in place: Quantity Stepper, Create Group and more",
-    packages: ["tokens 0.8.0", "components 0.10.0"],
+    packages: ["tokens 0.7.0", "components 0.9.0"],
     changes: [
       "New Quantity Stepper, Invite Field, Focus Timer and Create Group: one key opens into the controls for a short task and folds back when it is done.",
       "New Status Pill: idle, working, done and failed in one pill, with a retry key that grows out beside it.",
@@ -89,7 +80,7 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       "New Activity Timeline: days side by side with today centred on the right, sessions that open in place to show the pages they touched, kept highlights and a preview.",
       "On This Page has a rail variant with a pill preview on hover, reading time left and a ticking clock, and works inside a scroll container.",
-      "Tokens add a strong ease-out, an in-out and a drawer curve; overlays, menus and selects open on ease-out, and Select opens from its trigger.",
+      "Tokens add a strong ease-out, an in-out and a drawer curve (ease-locus-out, ease-locus-in-out, ease-locus-drawer); overlays, menus and selects open on ease-locus-out, and Select opens from its trigger.",
       "Buttons scale on press, follow-up tooltips open instantly, sheets are faster and exits ease out.",
       "ButtonGroupText and the accordion label have their own data-slot, so they can be styled.",
     ],

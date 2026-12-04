@@ -1,6 +1,6 @@
 # Design notes
 
-Research and decisions behind the motion, hover, state and Reading theme work in `apps/design`. PDFs of each note are in `pdf/`.
+Research and decisions behind the motion, hover, state and Reading theme work in `apps/design`.
 
 - `UI-UX-AUDIT.md`: the audit of the docs site and its components, with what was fixed.
 - `EMIL-DESIGN-LEARNINGS.md`: layout, type, colour and motion measured from Emil Kowalski's sites, and how each was applied.
