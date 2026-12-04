@@ -9,3 +9,22 @@
     --tw-ease: var(--ease-out);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot$="-content"], [data-slot$="-overlay"], [data-slot$="-viewport"]) {
+    --tw-enter-scale: 1;
+    --tw-exit-scale: 1;
+    --tw-enter-translate-x: 0;
+    --tw-enter-translate-y: 0;
+    --tw-exit-translate-x: 0;
+    --tw-exit-translate-y: 0;
+    --tw-enter-rotate: 0;
+    --tw-exit-rotate: 0;
+    --tw-enter-blur: 0;
+    --tw-exit-blur: 0;
+  }
+
+  :active {
+    scale: none;
+  }
+}

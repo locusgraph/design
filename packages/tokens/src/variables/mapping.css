@@ -1,5 +1,17 @@
 @custom-variant dark (&:is(.dark *));
 
+@custom-variant locus-label-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(
+        :hover,
+        :has(> label:hover) > *,
+        [data-slot="field"]:has(label:hover) > *
+      ):not(:disabled, [data-disabled]) {
+      @slot;
+    }
+  }
+}
+
 @theme inline {
   --color-background: var(--background, var(--locus-background));
   --color-surface: var(--locus-surface);
