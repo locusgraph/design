@@ -10,6 +10,19 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-04-light",
+    date: "2026-12-04",
+    title: "Cell Treemap, Window Light and calmer morphing keys",
+    packages: ["components 0.11.0"],
+    changes: [
+      "New Cell Treemap: tiles sized by value, filled with lit cells that rise from the bottom when the data arrives. Tiles can be selected, and values roll as they change.",
+      "New Window Light: a wall in the shade of blinds and a tree that follows the viewer's local time, from dawn to night. Hold the clock to play the day as a time-lapse.",
+      "Quantity Stepper, Focus Timer, Create Group and Invite Field are drawn like a joined button group: one hairline pill, ghost keys and rules between them. Only the key that finishes the flow is filled.",
+      "Their widths move together on the drawer curve, so a tray only grows or shrinks and never jitters. Contents fade in once their space opens, and rolling numbers move less, with less blur.",
+      "cn knows rounded-pill, so a class like rounded-none now overrides a pill corner.",
+    ],
+  },
+  {
     id: "2026-12-04-peers-0-10",
     date: "2026-12-04",
     title: "Blocks, Loop, Marketing and json-render accept components 0.10",
