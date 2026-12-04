@@ -30,7 +30,7 @@ function flyFromRow(element: HTMLElement, personId: string) {
       },
       { transform: "none" },
     ],
-    { duration: 380, easing: drawerEase }
+    { duration: 340, easing: drawerEase }
   );
 }
 
@@ -61,7 +61,7 @@ function flyBackToRow(root: Element | null | undefined, personId: string) {
         opacity: 0,
       },
     ],
-    { duration: 280, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+    { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
   );
   flight.onfinish = () => ghost.remove();
   flight.oncancel = () => ghost.remove();
@@ -104,7 +104,7 @@ function HeaderAvatar({
       data-avatar-chip={person.id}
       title={person.name}
       className={cn(
-        "flex size-control-xs shrink-0 items-center justify-center rounded-pill text-[0.625rem] font-semibold text-foreground/70 ring-2 ring-secondary",
+        "flex size-control-xs shrink-0 items-center justify-center rounded-pill text-[0.625rem] font-semibold text-foreground/70 ring-2 ring-surface",
         index > 0 && "-ml-2"
       )}
       style={{ backgroundColor: personColor(person), zIndex: index + 1 }}

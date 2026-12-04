@@ -9,7 +9,7 @@ import type * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../action/button";
 import { cn } from "../../cn";
-import { faceClasses, MorphCell, MorphTray } from "../../motion/morph-tray";
+import { faceClasses, MorphCell, MorphTray, trayKey } from "../../motion/morph-tray";
 import { RollingText } from "../../motion/rolling-text";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
 import { InviteAvatars, type InvitePerson } from "./invite-avatars";
@@ -93,12 +93,12 @@ function InviteField({
       <MorphCell shown spaced={people.length > 0} width={open ? "16rem" : closedWidth}>
         <span className="grid w-full">
           <Button
-            variant="secondary"
+            variant="ghost"
             disabled={disabled}
             aria-expanded={open}
             tabIndex={open ? -1 : undefined}
             onClick={() => setOpen(true)}
-            className={cn("w-fit px-0", faceClasses(!open))}
+            className={cn(trayKey, "w-fit px-0", faceClasses(!open))}
           >
             <span ref={labelRef} className="inline-flex items-center gap-2 px-4">
               <PlusIcon weight="bold" aria-hidden />
@@ -108,10 +108,7 @@ function InviteField({
           <div
             ref={field}
             inert={!open}
-            className={cn(
-              "flex h-control w-64 items-center gap-2 rounded-pill bg-secondary pr-1 pl-3.5",
-              faceClasses(open)
-            )}
+            className={cn("flex h-control w-64 items-center gap-2 pr-1 pl-3.5", faceClasses(open))}
           >
             <MailIcon weight="bold" aria-hidden className="size-4 shrink-0 text-muted-foreground" />
             <input

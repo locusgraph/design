@@ -4,7 +4,7 @@ import { ShoppingBag as BagIcon, Plus as PlusIcon } from "@phosphor-icons/react/
 import type * as React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../cn";
-import { faceClasses, MorphCell, MorphTray } from "../../motion/morph-tray";
+import { faceClasses, MorphCell, MorphTray, trayKey } from "../../motion/morph-tray";
 import { RollingText } from "../../motion/rolling-text";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
 import { Button } from "../button";
@@ -90,13 +90,13 @@ function QuantityStepper({
     >
       <MorphCell shown={open} width={keys.width}>
         <Button
-          variant="secondary"
+          variant="ghost"
           size={keys.icon}
           disabled={disabled}
           aria-label={count > 1 ? "Remove one" : "Remove all"}
           data-tone={count > 1 ? undefined : "destructive"}
           onClick={() => step(-1)}
-          className={cn(count <= 1 && "text-destructive")}
+          className={cn(trayKey, count <= 1 && "text-destructive")}
         >
           <RemoveIcon lastOne={count <= 1} />
         </Button>
@@ -104,12 +104,12 @@ function QuantityStepper({
       <MorphCell shown spaced={open} width={open ? keys.width : closedWidth}>
         <Button
           ref={addFirst}
-          variant="secondary"
+          variant="ghost"
           size={keys.text}
           disabled={disabled}
           tabIndex={open ? -1 : undefined}
           onClick={open ? undefined : () => step(1)}
-          className={cn("w-full px-0", open && "pointer-events-none")}
+          className={cn(trayKey, "w-full px-0", open && "pointer-events-none")}
         >
           <span className="grid place-items-center">
             <span
@@ -123,8 +123,7 @@ function QuantityStepper({
                 <span className="font-normal text-muted-foreground">{formatPrice(price)}</span>
               )}
             </span>
-            <span aria-live="polite" aria-hidden={!open || undefined} className={faceClasses(open)}>
-              <span className="sr-only">In bag: </span>
+            <span aria-hidden className={faceClasses(open)}>
               <RollingText text={String(shownCount)} direction={direction} />
             </span>
           </span>
@@ -133,18 +132,24 @@ function QuantityStepper({
       <MorphCell shown={open} spaced width={keys.width}>
         <Button
           ref={addOne}
-          variant="secondary"
+          variant="ghost"
           size={keys.icon}
           aria-label="Add one"
           disabled={disabled || count >= max}
           onClick={() => step(1)}
+          className={trayKey}
         >
           <PlusIcon weight="bold" aria-hidden />
         </Button>
       </MorphCell>
       {showCheckout ? (
         <MorphCell shown={open} spaced late width={checkoutWidth}>
-          <Button size={keys.text} disabled={disabled} onClick={onCheckout} className="w-full px-0">
+          <Button
+            size={keys.text}
+            disabled={disabled}
+            onClick={onCheckout}
+            className="w-full rounded-none px-0 shadow-none locus-focus-ring-inset active:not-disabled:scale-100"
+          >
             <span ref={checkoutRef} className={cn("inline-flex items-center gap-2", keys.inset)}>
               {checkoutLabel}
               {price === undefined ? null : (
@@ -156,6 +161,9 @@ function QuantityStepper({
           </Button>
         </MorphCell>
       ) : null}
+      <span aria-live="polite" className="sr-only">
+        {open ? `In bag: ${shownCount}` : ""}
+      </span>
     </MorphTray>
   );
 }

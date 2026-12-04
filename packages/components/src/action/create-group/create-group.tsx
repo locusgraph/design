@@ -3,7 +3,7 @@
 import type * as React from "react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "../../cn";
-import { trayShadow } from "../../motion/morph-tray";
+import { trayRule } from "../../motion/morph-tray";
 import { useMeasuredHeight } from "../../motion/use-measured-height";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
 import { flyBackToRow } from "./group-avatars";
@@ -129,11 +129,12 @@ function CreateGroup({
         if (event.key === "Escape" && (step === "people" || step === "name")) cancel();
       }}
       className={cn(
-        "inline-flex flex-col overflow-clip rounded-[min(var(--radius-pill),calc(var(--spacing-control)/2+0.25rem))] bg-surface p-1 transition-[width] duration-[380ms] ease-(--ease-drawer) motion-reduce:transition-none",
-        trayShadow,
+        "inline-flex flex-col overflow-clip [transition:width_340ms_var(--ease-drawer),border-radius_340ms_var(--ease-drawer)] motion-reduce:transition-none",
+        trayRule,
+        open ? "rounded-xl" : "rounded-[calc(var(--spacing-control)/2+1px)]",
         className
       )}
-      style={{ width: open ? "18rem" : `calc(${closedWidth} + 0.5rem)` }}
+      style={{ width: open ? "18rem" : `calc(${closedWidth} + 2px)` }}
       {...props}
     >
       <GroupHeader
@@ -151,10 +152,10 @@ function CreateGroup({
         id={sectionId}
         ref={section}
         inert={!open}
-        className="overflow-clip transition-[height] duration-[380ms] ease-(--ease-drawer) motion-reduce:transition-none"
+        className="overflow-clip transition-[height] duration-[340ms] ease-(--ease-drawer) motion-reduce:transition-none"
         style={{ height: open ? `calc(${paneHeight}px + var(--spacing-control))` : "0px" }}
       >
-        <div className="flex h-full w-[17.5rem] flex-col">
+        <div className="flex h-full w-[calc(18rem-2px)] flex-col">
           <div className="relative min-h-0 flex-1">
             <PeoplePane
               paneRef={peopleRef}

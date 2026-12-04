@@ -27,8 +27,8 @@ function LeavingText({
 }) {
   const leaving = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const animation = leaving.current?.animate([settled, offset(-direction, 6, 4)], {
-      duration: 150,
+    const animation = leaving.current?.animate([settled, offset(-direction, 4, 2)], {
+      duration: 140,
       easing: rollEase,
       fill: "forwards",
     });
@@ -58,8 +58,8 @@ function RollingText({ text, direction }: { text: string; direction: number }) {
     changes.current += 1;
     setLeaving({ text: previous.current, key: changes.current });
     previous.current = text;
-    entering.current?.animate([offset(direction, 10, 4), settled], {
-      duration: 220,
+    entering.current?.animate([offset(direction, 6, 2), settled], {
+      duration: 260,
       easing: rollEase,
     });
   }, [text, direction]);

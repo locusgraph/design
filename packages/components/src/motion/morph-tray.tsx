@@ -3,16 +3,18 @@
 import type * as React from "react";
 import { cn } from "../cn";
 
-const trayShadow =
-  "shadow-[0_0_0_1px_color-mix(in_oklch,var(--locus-foreground)_7%,transparent),0_1px_1px_color-mix(in_oklch,var(--locus-foreground)_4%,transparent),0_6px_16px_-6px_color-mix(in_oklch,var(--locus-foreground)_12%,transparent)]";
+const trayRule = "border border-input bg-transparent dark:bg-input/30";
+
+const trayKey =
+  "rounded-none bg-transparent shadow-none locus-focus-ring-inset hover:bg-accent active:not-disabled:scale-100 active:not-disabled:bg-accent dark:hover:bg-accent/50 dark:active:not-disabled:bg-accent/70";
 
 function MorphTray({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="morph-tray"
       className={cn(
-        "inline-flex w-fit items-center rounded-pill bg-surface p-1",
-        trayShadow,
+        "inline-flex w-fit items-stretch overflow-clip rounded-pill",
+        trayRule,
         className
       )}
       {...props}
@@ -27,6 +29,14 @@ type MorphCellProps = React.ComponentProps<"span"> & {
   late?: boolean;
 };
 
+const cellMotion = {
+  shown:
+    "[transition:width_320ms_var(--ease-drawer),opacity_220ms_var(--ease-out)_90ms,filter_220ms_var(--ease-out)_90ms,scale_220ms_var(--ease-out)_90ms]",
+  late: "[transition:width_320ms_var(--ease-drawer),opacity_220ms_var(--ease-out)_150ms,filter_220ms_var(--ease-out)_150ms,scale_220ms_var(--ease-out)_150ms]",
+  hidden:
+    "[transition:width_320ms_var(--ease-drawer),opacity_120ms_var(--ease-out),filter_120ms_var(--ease-out),scale_120ms_var(--ease-out)]",
+};
+
 function MorphCell({ shown, width, spaced, late, className, style, ...props }: MorphCellProps) {
   return (
     <span
@@ -34,10 +44,11 @@ function MorphCell({ shown, width, spaced, late, className, style, ...props }: M
       data-shown={shown || undefined}
       inert={!shown}
       className={cn(
-        "flex shrink-0 overflow-clip transition-[width,margin,opacity,scale,filter] duration-[280ms] ease-out [overflow-clip-margin:0.25rem] motion-reduce:transition-[width,margin,opacity] [&>*]:shrink-0",
-        !shown && "scale-50 opacity-0 blur-[4px] motion-reduce:scale-100 motion-reduce:blur-none",
-        shown && spaced && "ml-1.5",
-        shown && late && "delay-[60ms]",
+        "flex shrink-0 overflow-clip motion-reduce:[transition-property:opacity] [&>*]:shrink-0",
+        shown ? cellMotion[late ? "late" : "shown"] : cellMotion.hidden,
+        !shown &&
+          "scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-none",
+        spaced && "shadow-[inset_1px_0_0_var(--locus-border)]",
         className
       )}
       style={{ width: shown ? width : "0px", ...style }}
@@ -48,10 +59,11 @@ function MorphCell({ shown, width, spaced, late, className, style, ...props }: M
 
 function faceClasses(shown: boolean) {
   return cn(
-    "col-start-1 row-start-1 transition-[opacity,filter,scale] duration-200 ease-out motion-reduce:transition-opacity",
+    "col-start-1 row-start-1 transition-[opacity,filter,scale] ease-out motion-reduce:transition-opacity",
+    shown ? "delay-75 duration-200" : "duration-150",
     !shown &&
-      "pointer-events-none scale-90 opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-none"
+      "pointer-events-none scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-none"
   );
 }
 
-export { faceClasses, MorphCell, MorphTray, trayShadow };
+export { faceClasses, MorphCell, MorphTray, trayKey, trayRule };

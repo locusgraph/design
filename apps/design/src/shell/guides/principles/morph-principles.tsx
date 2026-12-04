@@ -24,22 +24,27 @@ export function MorphPrinciples() {
           </p>
           <ul>
             <li>
-              The key never vanishes. It becomes the first cell or the header, and the new keys grow
-              out beside it from 50%, out of a 4 px blur, in 280 ms. Keys further along follow 60 ms
-              behind.
+              The key never vanishes. It becomes the first cell or the header, and the new keys open
+              beside it. Every width moves together on the drawer curve in 320 ms, so the tray only
+              ever grows or shrinks, never both. A key's contents fade in from 96% and a 2 px blur
+              once its space has opened, 90 ms in; keys further along wait 60 ms more. Leaving
+              contents fade out in 120 ms, before their space closes.
             </li>
             <li>
               Widths come from measuring the label, never from animating to auto. The tray grows
               with them, so nothing jumps around it.
             </li>
             <li>
-              The tray keeps the pill's shape: its radius is half the key's height plus its padding.
-              This is the one container with a radius and a shadow, because it is still the key.
+              The tray is drawn like a joined button group: one hairline pill, hairline rules
+              between its keys, ghost keys inside and no shadow. Only the action that finishes the
+              flow, like Checkout or Resume, is filled. Pressing a key tints it instead of shrinking
+              it, because it is joined to its neighbours.
             </li>
             <li>
-              A tray that becomes a small form, like Create Group, behaves like a sheet: width and
-              height move together on the drawer curve in 380 ms, the step that leaves fades under
-              the one that arrives, and the footer rides the bottom edge.
+              A tray that becomes a small form, like Create Group, behaves like a sheet: width,
+              height and corners move together on the drawer curve in 340 ms, rules appear under the
+              header and over the footer, the step that leaves fades under the one that arrives, and
+              the footer rides the bottom edge.
             </li>
             <li>
               Pill selects open out of their trigger the same way, in 240 ms; their items are there
@@ -53,7 +58,8 @@ export function MorphPrinciples() {
           <ul>
             <li>
               Words that change roll in the direction of the change: up when a count grows, down
-              when it shrinks. The old word leaves in 150 ms, the new one arrives in 220 ms.
+              when it shrinks, only 6 px and out of a 2 px blur. The old word leaves in 140 ms, the
+              new one settles in 260 ms.
             </li>
             <li>
               Numbers you change roll. Numbers that tick do not: a clock rolls its minutes, while
@@ -84,8 +90,8 @@ export function MorphPrinciples() {
         <Prose>
           <p>
             When you pick something into a set, it flies from where you picked it to where the set
-            is shown, on the drawer curve in 380 ms, and the faces already there slide aside. Taking
-            it out sends it back to where it came from, faster, in 280 ms. A new invitee joins the
+            is shown, on the drawer curve in 340 ms, and the faces already there slide aside. Taking
+            it out sends it back to where it came from, faster, in 240 ms. A new invitee joins the
             front of the stack the same way. With reduced motion it simply appears.
           </p>
           <p>

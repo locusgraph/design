@@ -10,7 +10,7 @@ import {
 import type * as React from "react";
 import { useEffect, useState } from "react";
 import { cn } from "../../cn";
-import { faceClasses, MorphCell, MorphTray } from "../../motion/morph-tray";
+import { faceClasses, MorphCell, MorphTray, trayKey } from "../../motion/morph-tray";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
 import { Button } from "../button";
 import {
@@ -64,7 +64,7 @@ function FocusTimer({
       {...props}
     >
       <MorphCell shown={phase === "idle"} width={startWidth}>
-        <Button variant="secondary" className="px-0" onClick={() => setPhase("running")}>
+        <Button variant="ghost" className={cn(trayKey, "px-0")} onClick={() => setPhase("running")}>
           <span ref={startRef} className="inline-flex items-center gap-2 px-4">
             <TimerIcon weight="bold" aria-hidden />
             {label}
@@ -75,7 +75,7 @@ function FocusTimer({
         </Button>
       </MorphCell>
       <MorphCell shown={phase === "done"} width={doneWidth}>
-        <span className="inline-flex h-control items-center rounded-pill bg-secondary font-heading text-sm font-medium text-secondary-foreground">
+        <span className="inline-flex h-control items-center font-heading text-sm font-medium text-foreground">
           <span ref={doneRef} role="status" className="inline-flex items-center gap-2 px-4">
             <CheckIcon weight="bold" aria-hidden className="size-4" />
             Focused {formatSpent(summary)}
@@ -85,7 +85,7 @@ function FocusTimer({
       <MorphCell shown={active} width="var(--spacing-control)">
         <span
           className={cn(
-            "flex size-control items-center justify-center rounded-pill bg-secondary text-foreground transition-opacity duration-200",
+            "flex size-control items-center justify-center text-foreground transition-opacity duration-300 ease-out",
             paused && "opacity-60"
           )}
         >
@@ -97,19 +97,35 @@ function FocusTimer({
           role="timer"
           aria-label={`${formatClock(duration - spent)} left`}
           className={cn(
-            "flex h-control w-[5.25rem] items-center justify-center rounded-pill bg-secondary text-sm font-medium transition-colors duration-200",
+            "flex h-control w-[5.25rem] items-center justify-center font-heading text-sm font-medium transition-colors duration-300 ease-out",
             paused ? "text-muted-foreground" : "text-foreground"
           )}
         >
           <ClockDigits text={formatClock(duration - spent)} />
         </span>
       </MorphCell>
+      <MorphCell shown={paused} spaced late width="var(--spacing-control)">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="End session"
+          onClick={() => end(spent)}
+          className={cn(trayKey, "text-muted-foreground hover:text-foreground")}
+        >
+          <StopIcon weight="fill" aria-hidden />
+        </Button>
+      </MorphCell>
       <MorphCell shown={active} spaced late width={paused ? resumeWidth : "var(--spacing-control)"}>
         <Button
-          variant={paused ? "default" : "secondary"}
+          variant={paused ? "default" : "ghost"}
           aria-label={paused ? "Resume" : "Pause"}
           onClick={() => setPhase(paused ? "running" : "paused")}
-          className="grid h-control w-full px-0"
+          className={cn(
+            "grid h-control w-full px-0",
+            paused
+              ? "rounded-none shadow-none locus-focus-ring-inset active:not-disabled:scale-100"
+              : trayKey
+          )}
         >
           <span className={cn("flex items-center justify-center", faceClasses(!paused))}>
             <PauseIcon weight="fill" aria-hidden />
@@ -121,11 +137,6 @@ function FocusTimer({
             <PlayIcon weight="fill" aria-hidden />
             Resume
           </span>
-        </Button>
-      </MorphCell>
-      <MorphCell shown={paused} spaced late width="var(--spacing-control)">
-        <Button variant="secondary" size="icon" aria-label="End session" onClick={() => end(spent)}>
-          <StopIcon weight="fill" aria-hidden />
         </Button>
       </MorphCell>
     </MorphTray>

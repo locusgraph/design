@@ -9,7 +9,7 @@ import {
 import type * as React from "react";
 import { cn } from "../../cn";
 import { Spinner } from "../../display/status/spinner";
-import { faceClasses, MorphCell } from "../../motion/morph-tray";
+import { faceClasses, MorphCell, trayKey } from "../../motion/morph-tray";
 import { RollingText } from "../../motion/rolling-text";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
 import { Button } from "../button";
@@ -42,12 +42,17 @@ function GroupHeader({
   const open = step !== "closed";
   const created = step === "created";
   return (
-    <div className="flex items-center">
+    <div
+      className={cn(
+        "flex items-center transition-shadow duration-300 ease-out",
+        open && "shadow-[inset_0_-1px_0_var(--locus-border)]"
+      )}
+    >
       <div
         className={cn(
-          "relative flex h-control min-w-0 flex-1 items-center gap-2 rounded-pill bg-secondary pr-1.5 pl-4 font-heading text-sm font-medium text-secondary-foreground transition-[background-color,scale] duration-150 ease-out",
+          "relative flex h-control min-w-0 flex-1 items-center gap-2 pr-2 pl-4 font-heading text-sm font-medium text-foreground transition-colors duration-150 ease-out",
           !open &&
-            "has-[>button:active:not(:disabled)]:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:has-[>button:hover:not(:disabled)]:bg-secondary/80"
+            "has-[>button:active:not(:disabled)]:bg-accent [@media(hover:hover)_and_(pointer:fine)]:has-[>button:hover:not(:disabled)]:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:has-[>button:hover:not(:disabled)]:bg-accent/50"
         )}
       >
         <span aria-hidden className="grid size-4 shrink-0 [&>svg]:size-4">
@@ -66,7 +71,7 @@ function GroupHeader({
           aria-expanded={open}
           aria-controls={sectionId}
           onClick={onStart}
-          className="absolute inset-0 rounded-pill outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+          className="absolute inset-0 locus-focus-ring-inset disabled:opacity-50"
         >
           <span className="sr-only">{label}</span>
         </button>
@@ -79,12 +84,14 @@ function GroupHeader({
           {label}
         </span>
       </div>
-      <MorphCell
-        shown={step === "people" || step === "name"}
-        width="var(--spacing-control)"
-        className={cn(open && "ml-1")}
-      >
-        <Button variant="secondary" size="icon" aria-label="Cancel" onClick={onCancel}>
+      <MorphCell shown={step === "people" || step === "name"} width="var(--spacing-control)">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Cancel"
+          onClick={onCancel}
+          className={cn(trayKey, "text-muted-foreground hover:text-foreground")}
+        >
           <XIcon weight="bold" aria-hidden />
         </Button>
       </MorphCell>
@@ -113,9 +120,9 @@ function GroupFooter({ step, ready, count, onBack, onAdvance }: GroupFooterProps
   const naming = step === "name";
   const settled = step === "creating" || step === "created";
   return (
-    <div className="flex shrink-0">
-      <MorphCell shown={naming} width={backWidth} className={cn(naming && "mr-1")}>
-        <Button variant="secondary" className="px-0" onClick={onBack}>
+    <div className="flex shrink-0 shadow-[inset_0_1px_0_var(--locus-border)]">
+      <MorphCell shown={naming} width={backWidth}>
+        <Button variant="ghost" className={cn(trayKey, "px-0")} onClick={onBack}>
           <span ref={backRef} className="inline-flex items-center gap-1.5 pr-4 pl-3">
             <BackIcon weight="bold" aria-hidden />
             Back
@@ -126,13 +133,13 @@ function GroupFooter({ step, ready, count, onBack, onAdvance }: GroupFooterProps
         disabled={!ready && !settled}
         aria-busy={step === "creating" || undefined}
         onClick={settled ? undefined : onAdvance}
-        className="min-w-0 flex-1 gap-2"
+        className="min-w-0 flex-1 gap-2 rounded-none shadow-none locus-focus-ring-inset active:not-disabled:scale-100 disabled:ring-0"
       >
         {step === "creating" ? <Spinner /> : null}
         {step === "created" ? <CheckIcon weight="bold" aria-hidden /> : null}
         <RollingText text={primaryLabels[step]} direction={1} />
         {step === "people" ? (
-          <span className="rounded-pill bg-white/15 px-1.5 text-xs tabular-nums">
+          <span className="text-xs font-normal tabular-nums opacity-70">
             <RollingText text={String(count)} direction={1} />
           </span>
         ) : null}

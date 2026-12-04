@@ -63,7 +63,7 @@ function ProgressRing({ progress }: { progress: number }) {
   const circumference = 2 * Math.PI * 7;
   return (
     <svg aria-hidden viewBox="0 0 18 18" className="size-[1.125rem] -rotate-90">
-      <circle cx="9" cy="9" r="7" fill="none" strokeWidth="2" className="stroke-foreground/12" />
+      <circle cx="9" cy="9" r="7" fill="none" strokeWidth="2" className="stroke-foreground/10" />
       <circle
         cx="9"
         cy="9"
@@ -73,7 +73,7 @@ function ProgressRing({ progress }: { progress: number }) {
         strokeLinecap="round"
         strokeDasharray={circumference}
         strokeDashoffset={circumference * (1 - progress)}
-        className="stroke-current transition-[stroke-dashoffset] duration-300 ease-linear"
+        className="stroke-current transition-[stroke-dashoffset] duration-[250ms] ease-linear"
       />
     </svg>
   );
