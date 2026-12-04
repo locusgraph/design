@@ -24,7 +24,7 @@ export function LandingPage() {
     <article className="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-16">
       <LandingHero />
       <section aria-label="Libraries" className="px-6 sm:px-10">
-        <div className="grid grid-cols-1 gap-px p-px lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-6">
           <LandingTile
             className="lg:col-span-3"
             previewClassName="min-h-96 items-stretch justify-start p-0"
