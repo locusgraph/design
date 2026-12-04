@@ -8,6 +8,7 @@ export const motionPrinciplesSections: PageSection[] = [
   { id: "content-follows-its-parent", title: "Content follows its parent" },
   { id: "hover-is-a-whisper", title: "Hover is a whisper" },
   { id: "gentler-never-broken", title: "Gentler, never broken" },
+  { id: "focus-stays-with-the-work", title: "Focus stays with the work" },
 ];
 
 export function MotionPrinciples() {
@@ -59,8 +60,10 @@ export function MotionPrinciples() {
           <ul>
             <li>
               Anything entering, leaving or responding eases out on{" "}
-              <code>cubic-bezier(0.23, 1, 0.32, 1)</code>. Things moving across the screen use the
-              in-out curve, and sheets use the drawer curve.
+              <code>cubic-bezier(0.23, 1, 0.32, 1)</code> (<code>ease-locus-out</code>). Things
+              moving across the screen use <code>ease-locus-in-out</code>, and sheets use{" "}
+              <code>ease-locus-drawer</code>. Tailwind's own <code>ease-out</code> is left to the
+              app.
             </li>
             <li>
               Motion stays under 300 ms. Only sheets, drawers and rare destructive sequences run
@@ -120,9 +123,34 @@ export function MotionPrinciples() {
         <Prose>
           <p>
             Reduced motion means less motion, not none. Swaps become a plain crossfade, nothing
-            slides, scales or blurs, and colour and state changes stay. Every theme, Reading
+            slides, scales or blurs, nothing you press shrinks, and colour and state changes stay. Every theme, Reading
             included, uses the same motion; the palette does the calming.
           </p>
+        </Prose>
+      </GuideSection>
+      <GuideSection id="focus-stays-with-the-work" title="Focus stays with the work">
+        <Prose>
+          <ul>
+            <li>
+              Opening a list in an overlay focuses its first row, so the arrow keys work at once.
+            </li>
+            <li>
+              When a row leaves, focus moves to the row that takes its place, or to the empty state
+              when none is left. It never falls back to the page.
+            </li>
+            <li>
+              Keys wait while an input method is composing a word, and a shortcut never takes a
+              key that types a character on the person's layout.
+            </li>
+            <li>
+              A request that fails leaves the control ready to try again and says so, in words and
+              to screen readers.
+            </li>
+            <li>
+              Times and dates follow the viewer's clock and language once the page is live. The
+              server leaves them out or writes them in UTC, so nothing changes under the reader.
+            </li>
+          </ul>
         </Prose>
       </GuideSection>
     </>

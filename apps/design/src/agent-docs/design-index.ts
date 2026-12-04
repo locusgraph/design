@@ -68,6 +68,13 @@ Every item is listed at https://design.locusgraph.com/r/registry.json. Files lan
 - Text tones: \`text-foreground\` for values, \`text-muted-foreground\` for labels, \`text-faint\` for meta and hints. All three pass WCAG AA.
 - Surfaces: the page is \`bg-background\` (light gray, near-black in dark); cells and panels are a solid \`bg-card\` one step above it. Action strips are \`RuleGridFooter\` (\`border-t bg-muted/70\`), header strips \`RuleGridHeader\` (\`border-b bg-muted/35\`). One tint per strip; never tint content.
 - Use tokens (\`bg-card\`, \`bg-muted\`, \`text-muted-foreground\`, \`border-input\`), never raw hex.
+- Motion: enter, leave and respond on \`ease-locus-out\` (\`cubic-bezier(0.23, 1, 0.32, 1)\`), move across the screen on \`ease-locus-in-out\`, sheets and morphing trays on \`ease-locus-drawer\`. Never Tailwind's \`ease-out\` in kit code. Keep it under 300 ms; only sheets, drawers and rare destructive sequences run longer. Keyboard shortcuts, the command menu and menu items never animate.
+- Nothing grows from zero: overlays start at 95% and open out of their trigger (dialogs stay centred), swapped glyphs start at 50%. Pressable fills dip with \`active:not-disabled:scale-[0.97] motion-reduce:active:scale-100\`; joined keys tint instead.
+- Answer in place: copy, save and download swap their glyph for a check (150 ms out, 150 ms in, held 2 s). Success has no colour; failure is a red glyph and word. Toasts only for work that finishes away from the pointer.
+- Hover changes colour, rings and lines only, never moves text, and applies only under \`(hover: hover) and (pointer: fine)\`. Lines draw in from the left and leave to the right.
+- Reduced motion: swaps crossfade, nothing slides, scales or blurs, colour and state changes stay.
+- Focus: an overlay list opens on its first row; when a row leaves, focus moves to the next row or the empty state, never to the page. Key handlers skip input-method composition and AltGr characters. A failed request leaves the control ready to retry and marks it invalid.
+- Time and locale text (relative times, dates, clocks) renders in the browser after hydration; on the server write nothing or UTC in \`en-US\`, so the page hydrates without a mismatch.
 - In CSS the theme variables are \`--locus-*\` (\`var(--locus-surface)\`, \`var(--locus-border)\`, \`var(--locus-muted)\`) and the theme's own classes are \`locus-*\`. The shadcn names (\`--background\`, \`--muted-foreground\`) are defined only when the app imports \`@locusgraph/components/shadcn.css\` or sets them itself; the components read them when they exist and fall back to the \`--locus-*\` values.`;
 
 function firstSentence(text: string) {

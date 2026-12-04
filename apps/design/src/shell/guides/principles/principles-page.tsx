@@ -35,7 +35,8 @@ export function PrinciplesPage() {
       <GuideSection id="square-and-ruled" title="Square and ruled">
         <Prose>
           <p>
-            Containers, fields, menus and code have no radius. Group with ruled lines from{" "}
+            Containers, fields, menus and code are square by default; an app that sets{" "}
+            <code>--radius</code> rounds them all through one scale. Group with ruled lines from{" "}
             <DocLink href="/display/rule-grid/rule-grid">Rule Grid</DocLink>, not cards and shadows.
             A line that splits a cell runs edge to edge. Anything you press that has a fill is a
             pill: buttons, segmented tabs, toggles, badges, chips, avatars and bars. Line tabs have
