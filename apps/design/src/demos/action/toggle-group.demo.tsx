@@ -64,7 +64,7 @@ function Disabled() {
 export default defineDemo({
   title: "Toggle Group",
   description:
-    "A set of toggles that share state. Use single mode to pick one option, like a billing period, or multiple mode for independent flags.",
+    "A set of toggles that share state. Single mode is a segmented pill: pick one option, like a billing period, and the fill slides to it. Multiple mode joins independent flags with hairline rules, each filling on its own.",
   controls: {
     type: select(["single", "multiple"]),
     variant: select(variants, "outline"),
@@ -114,11 +114,13 @@ export default defineDemo({
   ],
   examples: {
     BillingPeriod: {
-      description: "Pick one billing period for a plan price.",
+      description:
+        "Pick one billing period for a plan price. The fill slides to the choice on the in-out curve in 240 ms; with reduced motion it moves at once.",
       component: BillingPeriod,
     },
     Multiple: {
-      description: "Each item turns on and off on its own.",
+      description:
+        "Each item turns on and off on its own. Joined items tint when pressed instead of shrinking.",
       component: Multiple,
     },
     Spaced: {
