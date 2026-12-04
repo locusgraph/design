@@ -29,7 +29,7 @@ function AgentChips() {
         <span
           key={chip.label}
           title={chip.label}
-          className="flex size-7 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--locus-btn-ink)_20%,var(--locus-btn))] font-mono text-[0.625rem] font-semibold tracking-tight text-primary-foreground ring-2 ring-primary"
+          className="flex size-7 items-center justify-center rounded-pill bg-[color-mix(in_oklch,var(--locus-btn-ink)_20%,var(--locus-btn))] font-mono text-[0.625rem] font-semibold tracking-tight text-primary-foreground ring-2 ring-primary"
         >
           {chip.icon}
         </span>
@@ -54,7 +54,7 @@ export function StartWithAgent({ className }: { className?: string }) {
       <button
         type="button"
         onClick={copy}
-        className="flex h-11 items-center gap-3 rounded-full bg-primary py-1.5 pr-4 pl-2 font-heading text-sm font-medium text-primary-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.14)] locus-focus-ring motion-safe:transition-colors hover:bg-primary/90"
+        className="flex h-11 items-center gap-3 rounded-pill bg-primary py-1.5 pr-4 pl-2 font-heading text-sm font-medium text-primary-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.14)] locus-focus-ring motion-safe:transition-colors hover:bg-primary/90"
       >
         <AgentChips />
         <span>{copied ? "Prompt copied" : "Start with an agent"}</span>

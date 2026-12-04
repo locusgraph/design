@@ -14,7 +14,7 @@ function StatusRow({ label, value, done }: { label: string; value: string; done:
       <span
         aria-hidden
         className={cn(
-          "size-1.5 rounded-full",
+          "size-1.5 rounded-pill",
           done ? "bg-good-fill" : "bg-warn-fill motion-safe:animate-pulse"
         )}
       />

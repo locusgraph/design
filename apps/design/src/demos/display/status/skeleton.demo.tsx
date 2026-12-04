@@ -5,14 +5,14 @@ const shapes = ["line", "circle", "block"] as const;
 
 const shapeClasses = {
   line: "h-4 w-64",
-  circle: "size-12 rounded-full",
+  circle: "size-12 rounded-pill",
   block: "h-32 w-64",
 } as const;
 
 function MemberRow() {
   return (
     <div className="flex items-center gap-4">
-      <Skeleton className="size-10 rounded-full" />
+      <Skeleton className="size-10 rounded-pill" />
       <div className="space-y-2">
         <Skeleton className="h-4 w-48" />
         <Skeleton className="h-4 w-32" />
@@ -28,7 +28,7 @@ function PlanPanel() {
         <Skeleton className="h-5 w-24" />
         <Skeleton className="h-4 w-40" />
         <Skeleton className="h-8 w-28" />
-        <Skeleton className="h-9 w-full rounded-full" />
+        <Skeleton className="h-9 w-full rounded-pill" />
       </RuleGridCell>
     </RuleGrid>
   );

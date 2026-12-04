@@ -28,10 +28,10 @@ export function InstallationSection({
       <div className="bg-card ring-1 ring-border">
         {inRegistry ? (
           <Tabs defaultValue="package" className="gap-0">
-            <div className="flex flex-wrap items-end justify-between gap-x-3 border-b pr-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 border-b pr-4 sm:pr-5">
               <TabsList
                 variant="line"
-                className="justify-start px-3 pt-1 group-data-[orientation=horizontal]/tabs:border-b-0"
+                className="justify-start px-2 pt-1 group-data-[orientation=horizontal]/tabs:border-b-0 sm:px-3"
               >
                 <TabsTrigger value="package" className="flex-none">
                   Package
@@ -43,7 +43,7 @@ export function InstallationSection({
                   Manual
                 </TabsTrigger>
               </TabsList>
-              <div className="pb-1.5 max-sm:pl-3">
+              <div className="max-sm:pb-2 max-sm:pl-4">
                 <PackageManagerSwitch />
               </div>
             </div>

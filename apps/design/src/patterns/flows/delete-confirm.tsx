@@ -75,7 +75,7 @@ function DeletedNotice({
   const canUndo = secondsLeft > 0;
   return (
     <div className="flex w-full max-w-xl flex-wrap items-center gap-x-3 gap-y-2 bg-card px-4 py-3 text-sm ring-1 ring-border">
-      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-destructive" />
+      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-pill bg-destructive" />
       <span role="status" className="min-w-0 flex-1 text-muted-foreground">
         {summary} from <span className="font-mono text-foreground">{name}</span>.
       </span>

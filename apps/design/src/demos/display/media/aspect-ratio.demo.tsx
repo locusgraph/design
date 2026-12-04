@@ -16,7 +16,7 @@ function VideoThumbnail() {
         ratio={16 / 9}
         className="flex items-center justify-center overflow-hidden bg-muted ring-1 ring-border"
       >
-        <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <span className="flex size-12 items-center justify-center rounded-pill bg-primary text-primary-foreground">
           <PlayIcon weight="bold" aria-hidden className="size-5" />
         </span>
       </AspectRatio>

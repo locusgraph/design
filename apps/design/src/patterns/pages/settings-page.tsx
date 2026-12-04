@@ -41,7 +41,7 @@ function MemberAvatars({ members, total }: { members: WorkspaceMember[]; total: 
         </Avatar>
       ))}
       {hidden > 0 && (
-        <span className="flex size-8 items-center justify-center rounded-full bg-muted text-xs font-medium tabular-nums ring-2 ring-card">
+        <span className="flex size-8 items-center justify-center rounded-pill bg-muted text-xs font-medium tabular-nums ring-2 ring-card">
           +{hidden}
         </span>
       )}

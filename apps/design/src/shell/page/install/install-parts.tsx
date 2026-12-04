@@ -21,10 +21,10 @@ export function PackageManagerSwitch() {
           tabIndex={packageManager === active ? 0 : -1}
           onClick={() => selectPackageManager(packageManager)}
           className={cn(
-            "h-7 rounded-full px-2.5 font-mono text-xs locus-focus-ring",
+            "h-control-xs rounded-pill px-2.5 font-mono text-xs transition-colors duration-150 ease-out locus-focus-ring",
             packageManager === active
               ? "bg-muted text-foreground"
-              : "text-muted-foreground hover:text-foreground"
+              : "text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground"
           )}
         >
           {packageManager}

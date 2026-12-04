@@ -48,7 +48,7 @@ export function ShellsPreview() {
       </div>
       <div className="flex flex-1 flex-col">
         <div className="flex h-7 items-center justify-end gap-1.5 border-b px-3">
-          <span className="size-2.5 rounded-full bg-skeleton" />
+          <span className="size-2.5 rounded-pill bg-skeleton" />
           <span className="h-1.5 w-8 bg-skeleton" />
         </div>
         <div className="flex flex-1 flex-col gap-2 p-3">
