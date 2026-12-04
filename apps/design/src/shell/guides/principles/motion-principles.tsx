@@ -123,8 +123,8 @@ export function MotionPrinciples() {
         <Prose>
           <p>
             Reduced motion means less motion, not none. Swaps become a plain crossfade, nothing
-            slides, scales or blurs, nothing you press shrinks, and colour and state changes stay. Every theme, Reading
-            included, uses the same motion; the palette does the calming.
+            slides, scales or blurs, nothing you press shrinks, and colour and state changes stay.
+            Every theme, Reading included, uses the same motion; the palette does the calming.
           </p>
         </Prose>
       </GuideSection>
@@ -139,8 +139,8 @@ export function MotionPrinciples() {
               when none is left. It never falls back to the page.
             </li>
             <li>
-              Keys wait while an input method is composing a word, and a shortcut never takes a
-              key that types a character on the person's layout.
+              Keys wait while an input method is composing a word, and a shortcut never takes a key
+              that types a character on the person's layout.
             </li>
             <li>
               A request that fails leaves the control ready to try again and says so, in words and
