@@ -1,7 +1,8 @@
-import { useDocumentTheme } from "../shell/theme";
+import { useDocumentTheme } from "../shell/theme/document-theme";
 import { findShellEntry } from "../shells/load-shells";
+import type { Theme } from "../url-state";
 
-type FrameShellProps = { id: string; theme: "light" | "dark" };
+type FrameShellProps = { id: string; theme: Theme };
 
 export function FrameShell({ id, theme }: FrameShellProps) {
   useDocumentTheme(theme);

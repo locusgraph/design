@@ -1,0 +1,181 @@
+@keyframes emil-spinner {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg[role="status"][aria-label="Loading"] {
+      animation-duration: 2s;
+    }
+}
+
+.morph-search {
+  --morph-size: 34px;
+  --morph-open: min(var(--morph-width, 240px), calc(100vw - 2rem));
+  position: relative;
+  flex-shrink: 0;
+  width: var(--morph-size);
+  height: var(--morph-size);
+
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.04));
+  z-index: 10;
+}
+
+.morph-search-bar {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: var(--morph-open);
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--locus-background) 92%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  clip-path: inset(0 0 0 calc(100% - var(--morph-size)) round calc(var(--morph-size) / 2));
+  pointer-events: none;
+  transition: clip-path 200ms var(--ease-locus-out);
+}
+
+.dark .morph-search-bar {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.morph-search[data-open="true"] .morph-search-bar {
+  clip-path: inset(0 round calc(var(--morph-size) / 2));
+  pointer-events: auto;
+  transition-duration: 280ms;
+}
+
+.morph-search-bar:focus-within {
+  box-shadow: inset 0 0 0 1px var(--emil-focus);
+}
+
+.morph-search-input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  padding-inline: 34px 8px;
+  background: transparent;
+  font-size: 14px;
+  color: var(--locus-foreground);
+  outline: none;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity 120ms var(--ease-locus-out),
+    filter 120ms var(--ease-locus-out);
+}
+
+.morph-search-input::placeholder {
+  color: var(--locus-faint);
+}
+
+.morph-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.morph-search-hint {
+  margin-right: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--locus-faint);
+  opacity: 0;
+  transition: opacity 120ms var(--ease-locus-out);
+}
+
+.morph-search[data-open="true"] :is(.morph-search-input, .morph-search-hint) {
+  opacity: 1;
+  filter: none;
+  transition-duration: 200ms;
+  transition-delay: 60ms;
+}
+
+.morph-search-trigger {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--morph-size);
+  height: var(--morph-size);
+  border-radius: 999px;
+  color: var(--emil-ink-2);
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-locus-out),
+    scale 150ms var(--ease-locus-out),
+    color 150ms var(--ease-locus-out);
+}
+
+.morph-search-trigger > svg {
+  width: 16px;
+  height: 16px;
+}
+
+.morph-search-trigger:focus-visible {
+  outline: 2px solid var(--emil-focus);
+  outline-offset: 2px;
+}
+
+.morph-search-trigger:active {
+  scale: 0.94;
+}
+
+.morph-search[data-open="true"] .morph-search-trigger {
+  transform: translateX(calc(var(--morph-size) - var(--morph-open)));
+  pointer-events: none;
+  transition-duration: 280ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .morph-search[data-open="false"] .morph-search-trigger:hover {
+      color: var(--locus-foreground);
+    }
+}
+
+.morph-search[data-instant] :is(.morph-search-bar, .morph-search-input, .morph-search-hint, .morph-search-trigger) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-search-bar,
+    .morph-search-trigger {
+      transition: opacity 150ms ease;
+    }
+  .morph-search[data-open="true"] :is(.morph-search-bar, .morph-search-trigger) {
+      transition-duration: 150ms;
+    }
+  .morph-search-input {
+      filter: none;
+    }
+}
+
+:is(.search-pill, .morph-search-bar)::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.7) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-12deg);
+  opacity: 0;
+}
+
+.dark :is(.search-pill, .morph-search-bar)::after {
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.1) 50%, transparent 100%);
+}
+
+.search-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}

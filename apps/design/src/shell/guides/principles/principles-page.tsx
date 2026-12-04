@@ -1,5 +1,9 @@
 import type { PageSection } from "@locusgraph/components";
 import { DocLink, GuideArticle, GuideSection, Prose } from "../guide-layout";
+import { DesignRules, designRulesSections } from "./design-rules/design-rules";
+import { IconPrinciples, iconPrinciplesSections } from "./icon-principles";
+import { MorphPrinciples, morphPrinciplesSections } from "./morph-principles";
+import { MotionPrinciples, motionPrinciplesSections } from "./motion-principles";
 
 export const principlesSections: PageSection[] = [
   { id: "people-decide", title: "People decide" },
@@ -8,6 +12,10 @@ export const principlesSections: PageSection[] = [
   { id: "three-typefaces", title: "Three typefaces" },
   { id: "quiet-by-default", title: "Quiet by default" },
   { id: "dark-first", title: "Dark first, light equal" },
+  ...motionPrinciplesSections,
+  ...morphPrinciplesSections,
+  ...iconPrinciplesSections,
+  ...designRulesSections,
 ];
 
 export function PrinciplesPage() {
@@ -29,7 +37,8 @@ export function PrinciplesPage() {
       <GuideSection id="square-and-ruled" title="Square and ruled">
         <Prose>
           <p>
-            Containers, fields, menus and code have no radius. Group with ruled lines from{" "}
+            Containers, fields, menus and code are square by default; an app that sets{" "}
+            <code>--radius</code> rounds them all through one scale. Group with ruled lines from{" "}
             <DocLink href="/display/rule-grid/rule-grid">Rule Grid</DocLink>, not cards and shadows.
             A line that splits a cell runs edge to edge. Anything you press that has a fill is a
             pill: buttons, segmented tabs, toggles, badges, chips, avatars and bars. Line tabs have
@@ -67,8 +76,8 @@ export function PrinciplesPage() {
         <Prose>
           <p>
             One primary action per view. Status lives in an icon or a word, not a tinted panel.
-            Motion is short and stops under reduced motion. Every text tone passes WCAG AA on the
-            page, on cards and on muted fills.
+            Motion is short and has a purpose; the motion principles below explain how. Every text
+            tone passes WCAG AA on the page, on cards and on muted fills.
           </p>
         </Prose>
       </GuideSection>
@@ -81,6 +90,10 @@ export function PrinciplesPage() {
           </p>
         </Prose>
       </GuideSection>
+      <MotionPrinciples />
+      <MorphPrinciples />
+      <IconPrinciples />
+      <DesignRules />
     </GuideArticle>
   );
 }

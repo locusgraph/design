@@ -1,6 +1,6 @@
 import { Button, cn } from "@locusgraph/components";
-import { Check as CheckIcon, Copy as CopyIcon } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
+import { CopyButton } from "../../feedback/copy-button";
 import { type CodeLanguage, useHighlightedHtml } from "./highlighter";
 
 export type { CodeLanguage } from "./highlighter";
@@ -8,34 +8,6 @@ export type { CodeLanguage } from "./highlighter";
 const collapsedLineCount = 20;
 const collapsedHeight =
   "max-h-[calc(20lh+2rem)] overflow-y-hidden [mask-image:linear-gradient(to_bottom,black_75%,transparent)]";
-
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      setCopied(false);
-    }
-  };
-  return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      aria-label={copied ? "Copied" : "Copy code"}
-      onClick={copy}
-      className="m-2 shrink-0 hover:bg-accent"
-    >
-      {copied ? (
-        <CheckIcon weight="bold" aria-hidden className="text-good" />
-      ) : (
-        <CopyIcon weight="bold" aria-hidden />
-      )}
-    </Button>
-  );
-}
 
 function UnhighlightedCode({ code }: { code: string }) {
   return (
@@ -90,7 +62,9 @@ export function CodeBlock({
             <UnhighlightedCode code={code} />
           </div>
         )}
-        {showCopy && <CopyButton text={code} />}
+        {showCopy && (
+          <CopyButton text={code} aria-label="Copy code" className="m-2 shrink-0 hover:bg-accent" />
+        )}
       </div>
       {canCollapse && (
         <ExpandToggle

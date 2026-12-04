@@ -2,11 +2,9 @@ import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@locusgraph/com
 import {
   ArrowLeft as ArrowLeftIcon,
   ArrowRight as ArrowRightIcon,
-  Check as CheckIcon,
-  Copy as CopyIcon,
 } from "@phosphor-icons/react/ssr";
-import { useState } from "react";
 import type { DemoIndexEntry } from "../../registry/load-demos";
+import { CopyButton } from "../feedback/copy-button";
 import { PlaygroundLink } from "../nav/playground-nav";
 import { withInlineCode } from "./prose/inline-code";
 
@@ -19,17 +17,14 @@ type PageHeaderProps = {
 };
 
 function CopyPageButton({ markdown }: { markdown: string }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(markdown);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
   return (
-    <Button variant="secondary" size="sm" onClick={copy}>
-      {copied ? <CheckIcon weight="bold" aria-hidden /> : <CopyIcon weight="bold" aria-hidden />}
-      <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy page"}</span>
-    </Button>
+    <CopyButton
+      variant="secondary"
+      size="sm"
+      text={markdown}
+      label="Copy page"
+      labelClassName="sr-only sm:not-sr-only"
+    />
   );
 }
 
@@ -53,7 +48,11 @@ function NeighborButton({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button asChild variant="secondary" size="icon-sm">
-          <PlaygroundLink href={`/${entry.path}`} aria-label={`${label}: ${entry.title}`}>
+          <PlaygroundLink
+            href={`/${entry.path}`}
+            direction={direction === "previous" ? "back" : "forward"}
+            aria-label={`${label}: ${entry.title}`}
+          >
             <Icon weight="bold" aria-hidden />
           </PlaygroundLink>
         </Button>

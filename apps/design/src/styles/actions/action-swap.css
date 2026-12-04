@@ -1,0 +1,96 @@
+.action-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.action-swap > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--state-out) var(--state-ease);
+}
+
+.action-swap > span > svg {
+  scale: var(--state-scale);
+  transition:
+    scale var(--state-out) var(--state-ease),
+    rotate var(--state-out) var(--state-ease),
+    transform 200ms var(--ease-locus-out);
+}
+
+.action-button[data-phase="idle"] [data-layer="idle"],
+.action-button[data-phase="removing"] [data-layer="idle"],
+.action-button[data-phase="adding"] [data-layer="adding"],
+.action-button[data-phase="added"] [data-layer="added"],
+.action-button[data-phase="removed"] [data-layer="removed"] {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: var(--state-in);
+  transition-delay: var(--state-out);
+}
+
+.action-button[data-phase="idle"] [data-layer="idle"] > svg,
+.action-button[data-phase="removing"] [data-layer="idle"] > svg,
+.action-button[data-phase="adding"] [data-layer="adding"] > svg,
+.action-button[data-phase="added"] [data-layer="added"] > svg,
+.action-button[data-phase="removed"] [data-layer="removed"] > svg {
+  scale: 1;
+  rotate: 0deg;
+  transition-duration: var(--state-in), var(--state-in), 200ms;
+  transition-delay: var(--state-out), var(--state-out), 0ms;
+}
+
+.add-button:not([data-phase="idle"]) .add-plus {
+  rotate: 90deg;
+  transition-delay: 0ms;
+}
+
+.action-button:not([data-phase="added"], [data-phase="removed"]) :is([data-layer="added"], [data-layer="removed"]) > svg {
+  rotate: -45deg;
+}
+
+@keyframes action-success-ring {
+  from {
+    outline-offset: 0;
+    outline-color: color-mix(in oklch, var(--locus-good) 60%, transparent);
+  }
+  to {
+    outline-offset: 6px;
+    outline-color: color-mix(in oklch, var(--locus-good) 0%, transparent);
+  }
+}
+
+.add-button[data-phase="added"] {
+  outline: 2px solid transparent;
+  animation: action-success-ring 520ms var(--ease-locus-out) var(--state-out) forwards;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action-button:not(:disabled):hover .action-swap > span > svg {
+    transform: scale(1.08);
+  }
+
+  .add-button[data-phase="idle"]:hover .add-plus {
+    rotate: 90deg;
+    transition-delay: var(--state-out), 0ms, 0ms;
+  }
+}
+
+.action-button:not(:disabled):active .action-swap > span > svg {
+  transform: scale(0.9);
+  transition-duration: var(--state-in), var(--state-in), 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-swap > span > svg {
+    rotate: 0deg !important;
+    transform: none !important;
+  }
+
+  .add-button[data-phase="added"] {
+    animation-name: none;
+  }
+}

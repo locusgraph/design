@@ -1,0 +1,106 @@
+[data-slot="button-group"] > :is(:is([data-slot="button"], [data-slot$="-trigger"][data-size]), [data-slot="input"], [data-slot="select-trigger"]) {
+  position: relative;
+}
+
+[data-slot="button-group"] > :is([data-slot="button"], [data-slot$="-trigger"][data-size]):active:not(:disabled, [aria-disabled="true"]) {
+  scale: 1;
+}
+
+[data-slot="button-group"] > :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:active:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--locus-muted);
+}
+
+[data-slot="button-group"]
+  > :is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"]):active:not(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+  filter: brightness(0.92);
+}
+
+[data-slot="button-group"] > :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"][aria-pressed="true"] {
+  z-index: 1;
+  background-color: var(--locus-muted);
+  color: var(--locus-foreground);
+}
+
+[data-slot="button-group"] > :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"][aria-pressed] {
+  transition-property: color, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-locus-out);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size]) > svg[data-icon-motion] {
+  transition:
+    transform 200ms var(--ease-locus-out),
+    translate 200ms var(--ease-locus-out),
+    rotate 240ms var(--ease-locus-out);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size]) .done-swap > span > svg[data-icon-motion] {
+  transition-property: scale, transform, translate, rotate;
+  transition-duration: var(--state-out), 200ms, 200ms, 240ms;
+  transition-timing-function: var(--state-ease), var(--ease-locus-out), var(--ease-locus-out), var(--ease-locus-out);
+  transition-delay: 0ms, 0ms, 0ms, 0ms;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size]) .done-swap:not([data-done]) .done-swap-idle > svg[data-icon-motion] {
+  transition-duration: var(--state-in), 200ms, 200ms, 240ms;
+  transition-delay: var(--state-out), 0ms, 0ms, 0ms;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-state="open"] svg[data-icon-motion="disclose"] {
+  rotate: 180deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="button-group"] > :is(:is([data-slot="button"], [data-slot$="-trigger"][data-size]), [data-slot="input"], [data-slot="select-trigger"]):hover {
+    z-index: 2;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):not(:disabled, [aria-disabled="true"], [data-state="open"]):hover svg[data-icon-motion="disclose"] {
+    translate: 0 1px;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):not(:disabled, [aria-disabled="true"]):hover svg[data-icon-motion="lean-left"] {
+    translate: -2px 0;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):not(:disabled, [aria-disabled="true"]):hover svg[data-icon-motion="lean-right"] {
+    translate: 2px 0;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):not(:disabled, [aria-disabled="true"]):hover svg[data-icon-motion="lean-up"] {
+    translate: 0 -2px;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):not(:disabled, [aria-disabled="true"]):hover svg[data-icon-motion="lean-down"] {
+    translate: 0 2px;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):not(:disabled, [aria-disabled="true"]):hover svg[data-icon-motion="turn"] {
+    rotate: 45deg;
+  }
+}
+
+@keyframes icon-turn-once {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.rotate-key[data-phase="rotating"] svg[data-icon-motion="turn"] {
+  animation: icon-turn-once 700ms var(--ease-locus-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]) svg[data-icon-motion] {
+    translate: none !important;
+    animation: none !important;
+    transition-property: scale;
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]) svg[data-icon-motion="turn"] {
+    rotate: none !important;
+  }
+}

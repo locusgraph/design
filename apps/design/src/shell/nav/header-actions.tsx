@@ -1,34 +1,17 @@
-import {
-  Button,
-  Separator,
-  ThemeToggle,
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@locusgraph/components";
-import {
-  Monitor as MonitorIcon,
-  MagnifyingGlass as SearchIcon,
-  DeviceMobile as SmartphoneIcon,
-} from "@phosphor-icons/react/ssr";
+import { Separator, ToggleGroup, ToggleGroupItem } from "@locusgraph/components";
+import { Monitor as MonitorIcon, DeviceMobile as SmartphoneIcon } from "@phosphor-icons/react/ssr";
 import { type ShellSettings, setParam } from "../../url-state";
+import { MorphSearch } from "./header/morph-search";
+import { SearchPill } from "./header/search-pill";
+import { ThemeToggle } from "./header/theme-toggle";
 
-type HeaderActionsProps = { settings: ShellSettings; onSearch: () => void };
+type HeaderActionsProps = { settings: ShellSettings; onSearch: (query?: string) => void };
 
 export function HeaderActions({ settings, onSearch }: HeaderActionsProps) {
   return (
     <>
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={onSearch}
-        className="w-8 justify-start bg-surface font-sans font-normal text-muted-foreground shadow-none hover:bg-surface/80 sm:w-64"
-      >
-        <SearchIcon weight="bold" aria-hidden />
-        <span className="hidden sm:inline">Search the docs…</span>
-        <kbd className="ml-auto hidden border bg-background px-1.5 font-mono text-2xs sm:inline">
-          ⌘K
-        </kbd>
-      </Button>
+      <SearchPill onClick={() => onSearch()} className="hidden sm:inline-flex" />
+      <MorphSearch className="sm:hidden" width={220} onSubmit={onSearch} />
       <Separator orientation="vertical" className="ml-2 hidden sm:block" />
       <ToggleGroup
         type="single"
@@ -48,10 +31,7 @@ export function HeaderActions({ settings, onSearch }: HeaderActionsProps) {
         </ToggleGroupItem>
       </ToggleGroup>
       <Separator orientation="vertical" />
-      <ThemeToggle
-        theme={settings.theme}
-        onThemeChange={(theme) => setParam("theme", theme === "dark" ? null : theme)}
-      />
+      <ThemeToggle theme={settings.theme} />
     </>
   );
 }

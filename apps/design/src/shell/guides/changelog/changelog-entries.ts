@@ -1,3 +1,5 @@
+import { octoberEntries } from "./changelog-october";
+
 export type ChangelogEntry = {
   id: string;
   date: string;
@@ -7,6 +9,83 @@ export type ChangelogEntry = {
 };
 
 export const changelogEntries: ChangelogEntry[] = [
+  {
+    id: "2026-12-04-wiki-inbox",
+    date: "2026-12-04",
+    title: "Wiki, Notification and a livelier Activity Timeline",
+    packages: ["tokens 0.7.0", "components 0.9.0"],
+    changes: [
+      "New Wiki, from @locusgraph/components/wiki: a block editor with headings, lists, to-dos, toggles, quotes, callouts, code, page links, videos and a page list. Type / for blocks, @ to mention someone and [[ to link a page; Markdown shortcuts and paste work, and blocks drag by their handle.",
+      "Wiki pages come with a cover, an icon picker, an editable title and description, properties with a Verified date that turns amber after 60 days, three text sizes, full width and two-column sections.",
+      "New Notification: a bell that tips on hover and rings once when something lands, and a center with Needs you, Updates and Done tabs, day groups, one inline action per row and empty states. Arrow keys move, Enter opens and E marks done.",
+      "Archiving a notification opens the box lid, drops the item in, closes it and fills it green before the row collapses. The E shortcut stays instant.",
+      "Activity Timeline rows tint on hover, show a focus ring from the keyboard, and open with the list rising in behind the session. The timeline snaps day by day and fades at its edges.",
+      "Tokens add the bell ring, count pop and archive keyframes.",
+    ],
+  },
+  {
+    id: "2026-12-04-consistency",
+    date: "2026-12-04",
+    title: "One motion language from Display to Overlay",
+    packages: ["tokens 0.7.0", "components 0.9.0"],
+    changes: [
+      "Toggle and Toggle Group read as grey until chosen. A single-choice group slides one fill between options, and Tabs now share that sliding fill.",
+      "Checkbox and Radio Group light up when you hover the control or its label, ease their fill, dip when pressed, and grow their mark in from half size. Checkbox shows an invalid state.",
+      "Switch dips when pressed. Menubar triggers tint instead of shrinking, and their hover waits for a mouse.",
+      "The command palette opens and closes with no animation, because it is opened from the keyboard many times a day.",
+      "With reduced motion on, overlays fade without scaling or sliding, and nothing shrinks when pressed.",
+      "No transition-all is left in Accordion, Switch, Progress or the Sidebar rail, and the Tooltip arrow takes its radius from the scale.",
+    ],
+  },
+  {
+    id: "2026-12-04-light",
+    date: "2026-12-04",
+    title: "Cell Treemap, Window Light and calmer morphing keys",
+    packages: ["components 0.9.0"],
+    changes: [
+      "New Cell Treemap: tiles sized by value, filled with lit cells that rise from the bottom when the data arrives. Tiles can be selected, and values roll as they change.",
+      "New Window Light: a wall in the shade of blinds and a tree that follows the viewer's local time, from dawn to night. Hold the clock to play the day as a time-lapse.",
+      "Quantity Stepper, Focus Timer, Create Group and Invite Field are drawn like a joined button group: one hairline pill, ghost keys and rules between them. Only the key that finishes the flow is filled.",
+      "Their widths move together on the drawer curve, so a tray only grows or shrinks and never jitters. Contents fade in once their space opens, and rolling numbers move less, with less blur.",
+      "cn knows rounded-pill, so a class like rounded-none now overrides a pill corner.",
+    ],
+  },
+  {
+    id: "2026-12-04-morph",
+    date: "2026-12-04",
+    title: "Keys that grow in place: Quantity Stepper, Create Group and more",
+    packages: ["tokens 0.7.0", "components 0.9.0"],
+    changes: [
+      "New Quantity Stepper, Invite Field, Focus Timer and Create Group: one key opens into the controls for a short task and folds back when it is done.",
+      "New Status Pill: idle, working, done and failed in one pill, with a retry key that grows out beside it.",
+      "Select has a pill variant that opens out of its trigger, with an optional label inside the trigger.",
+      "Success is a check with no colour and failure a red glyph and word, as the principles ask.",
+      "Tokens add the morph and stagger utilities; content follows its parent rising 4 px out of a 2 px blur.",
+    ],
+  },
+  {
+    id: "2026-12-04-peers",
+    date: "2026-12-04",
+    title: "Blocks, Loop, Marketing and json-render accept components 0.9",
+    packages: ["blocks 0.10.1", "loop 0.8.1", "marketing 0.1.1", "json-render 0.4.1"],
+    changes: [
+      "The components peer range moves to ^0.9.0, so an app on components 0.9 gets one copy and no peer warnings.",
+    ],
+  },
+  {
+    id: "2026-12-04-motion",
+    date: "2026-12-04",
+    title: "Activity Timeline, the On This Page rail and motion that feels right",
+    packages: ["tokens 0.7.0", "components 0.9.0"],
+    changes: [
+      "New Activity Timeline: days side by side with today centred on the right, sessions that open in place to show the pages they touched, kept highlights and a preview.",
+      "On This Page has a rail variant with a pill preview on hover, reading time left and a ticking clock, and works inside a scroll container.",
+      "Tokens add a strong ease-out, an in-out and a drawer curve as --ease-locus-out, --ease-locus-in-out and --ease-locus-drawer (ease-locus-* classes); Tailwind's own ease-out and ease-in-out are left alone. Overlays, menus and selects open on ease-locus-out, and Select opens from its trigger.",
+      "Tokens add text-3xs (0.625rem) to the type scale for initials and badge counts.",
+      "Buttons scale on press, follow-up tooltips open instantly, sheets are faster and exits ease out.",
+      "ButtonGroupText and the accordion label have their own data-slot, so they can be styled.",
+    ],
+  },
   {
     id: "2026-11-13-marketing",
     date: "2026-11-13",
@@ -78,96 +157,5 @@ export const changelogEntries: ChangelogEntry[] = [
       "Approval and Decision Log times show in the viewer's time zone after hydration, UTC before.",
     ],
   },
-  {
-    id: "2026-10-28-actions",
-    date: "2026-10-28",
-    title: "One click, one run",
-    packages: ["blocks 0.8.0", "json-render 0.2.0"],
-    changes: [
-      "Plans and Keys take pending, which locks every action and spins the one that runs.",
-      "Plans and Keys take settled, which shows the outcome in place of the buttons.",
-      "guardAction runs one action at a time and writes /pending, then /settled, to state.",
-      "/locked freezes an older turn so its buttons cannot fire again.",
-      "Generative UI page: an Extend tab for adding, replacing and removing catalog components.",
-    ],
-  },
-  {
-    id: "2026-10-28",
-    date: "2026-10-28",
-    title: "Human in the loop, IBM Plex and a quieter light theme",
-    packages: [
-      "tokens 0.5.0",
-      "components 0.6.0",
-      "loop 0.6.0",
-      "blocks 0.7.1",
-      "email 0.2.1",
-      "brand 0.3.0",
-      "json-render 0.1.0",
-    ],
-    changes: [
-      "Approval Gate, change preview, Allow for this run and Decision Log with a timeline rail.",
-      "@locusgraph/json-render: a catalog and registry so a model can lay out Locus Design screens.",
-      "IBM Plex Sans and Plex Mono replace Inter and Fira Code; Archivo for labels and buttons.",
-      "Deeper light palette, good and warn fill tokens for bars, pointer cursor on controls.",
-      "Toaster as a quiet card with a status icon, a detail line and one action.",
-      "Segmented tabs are pills; vertical tabs drop the track and mark the active tab with a muted pill.",
-      "Chat fades at its scroll edges, the composer is shorter and a disabled send stays a solid pill.",
-      "Approval inputs and changes stack label over value in narrow containers.",
-      "Docs sidebar and On this page titles in semibold foreground, so groups stand out from links.",
-      "Guides for principles, human in the loop and agents, each also served as Markdown.",
-    ],
-  },
-  {
-    id: "2026-10-27",
-    date: "2026-10-27",
-    title: "Actions as data",
-    packages: ["blocks 0.7.0", "loop 0.5.0"],
-    changes: [
-      "Plans and Keys take actions as data through onAction, so a spec can drive them.",
-      "Turn renders data parts through renderData.",
-    ],
-  },
-  {
-    id: "2026-10-26",
-    date: "2026-10-26",
-    title: "Nav tabs and usage alerts",
-    packages: ["components 0.5.0", "blocks 0.6.1", "blocks 0.6.0", "loop 0.4.1"],
-    changes: [
-      "Nav Tabs link the pages of one place.",
-      "Usage Alert takes a low balance threshold and states quotas as used of included.",
-      "Quota is a client component, so server pages can render it.",
-    ],
-  },
-  {
-    id: "2026-10-24",
-    date: "2026-10-24",
-    title: "Text-first chat and readable role colors",
-    packages: ["tokens 0.4.0", "components 0.4.0", "blocks 0.5.0", "loop 0.4.0", "email 0.2.0"],
-    changes: [
-      "Loop chat leads with text: no frames or panels in the thread.",
-      "Role colors renamed for their meaning and darkened to pass WCAG AA.",
-      "One type scale, four control heights and the locus focus ring.",
-      "Every theme variable, class and keyframe is prefixed with locus.",
-    ],
-  },
-  {
-    id: "2026-10-20",
-    date: "2026-10-20",
-    title: "React Compiler",
-    packages: ["components 0.3.1", "loop 0.3.1"],
-    changes: [
-      "Client components are memoized by the React Compiler.",
-      "Vertical line tabs tint the active tab instead of drawing a side bar.",
-    ],
-  },
-  {
-    id: "2026-10-17",
-    date: "2026-10-17",
-    title: "Surface depth and virtualized lists",
-    packages: ["tokens 0.2.0", "brand 0.2.0", "components 0.2.1", "blocks 0.3.1", "loop 0.2.0"],
-    changes: [
-      "Cells sit one step above the page in both themes.",
-      "Chat, history and inbox virtualize long lists, and dist is built with the React Compiler.",
-    ],
-  },
+  ...octoberEntries,
 ];

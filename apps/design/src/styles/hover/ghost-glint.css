@@ -1,0 +1,53 @@
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not([data-size^="icon"], :has(.done-swap, .action-swap)) {
+  background-image:
+    linear-gradient(100deg, currentColor 40%, var(--text-glint) 50%, currentColor 60%),
+    linear-gradient(transparent, transparent);
+  background-repeat: no-repeat;
+  background-size:
+    300% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not([data-size^="icon"], :has(.done-swap, .action-swap)) code {
+  -webkit-text-fill-color: currentColor;
+}
+
+@keyframes ghost-glint {
+  from {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 0,
+      0 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not(
+      [data-size^="icon"],
+      :has(.done-swap, .action-swap),
+      :disabled,
+      [aria-disabled="true"]
+    ):hover {
+    -webkit-text-fill-color: transparent;
+    background-position:
+      0 0,
+      0 0;
+    animation: ghost-glint var(--hover-sweep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"] {
+    animation: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}

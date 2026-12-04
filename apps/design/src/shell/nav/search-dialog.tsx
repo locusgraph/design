@@ -6,12 +6,16 @@ import {
   CommandItem,
   CommandList,
 } from "@locusgraph/components";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { DemoIndexEntry } from "../../registry/load-demos";
 import { navigate } from "../../url-state";
 import { groupTitle, libraries, libraryGroups } from "./libraries";
 
-type SearchDialogProps = { open: boolean; onOpenChange: (open: boolean) => void };
+type SearchDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  initialQuery?: string;
+};
 
 const searchSections = libraries.map((library) => ({
   library,
@@ -48,7 +52,18 @@ function SearchItem({
   );
 }
 
-export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
+function useOpeningQuery(open: boolean, initialQuery: string) {
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    if (!open) return setQuery("");
+    const frame = requestAnimationFrame(() => setQuery(initialQuery));
+    return () => cancelAnimationFrame(frame);
+  }, [open, initialQuery]);
+  return [query, setQuery] as const;
+}
+
+export function SearchDialog({ open, onOpenChange, initialQuery = "" }: SearchDialogProps) {
+  const [query, setQuery] = useOpeningQuery(open, initialQuery);
   const choose = (path: string) => {
     navigate(path);
     onOpenChange(false);
@@ -60,7 +75,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       title="Search the docs"
       description="Find a component, block, agent component, pattern or brand asset."
     >
-      <CommandInput placeholder="Search the docs…" />
+      <CommandInput placeholder="Search the docs…" value={query} onValueChange={setQuery} />
       <CommandList>
         <CommandEmpty>Nothing matches.</CommandEmpty>
         {searchSections.map(({ library, groups }) => (

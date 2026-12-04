@@ -39,8 +39,9 @@ function lowestPopupBottom() {
   let bottom = 0;
   for (const popup of document.querySelectorAll(popupSelector)) {
     const rendered = popup.getBoundingClientRect();
-    if (rendered.height === 0) continue;
-    const height = naturalPopupHeight(popup, rendered.height);
+    const layoutHeight = popup instanceof HTMLElement ? popup.offsetHeight : rendered.height;
+    if (layoutHeight === 0) continue;
+    const height = naturalPopupHeight(popup, layoutHeight);
     if (popup.closest(viewportPinnedSelector)) {
       bottom = Math.max(bottom, height + popupMargin * 2);
       continue;

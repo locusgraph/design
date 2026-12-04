@@ -1,6 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 
-export type Theme = "light" | "dark";
+export type Theme = "light" | "dark" | "reading";
+export const themes: readonly Theme[] = ["dark", "light", "reading"];
 export type Viewport = "desktop" | "mobile";
 export type PreviewBackground = "surface" | "plain" | "checker";
 export type ShellSettings = { theme: Theme; viewport: Viewport; background: PreviewBackground };
@@ -27,7 +28,7 @@ function pickOne<Option extends string>(value: string | null, options: readonly 
 
 export function readShellSettings(params: URLSearchParams): ShellSettings {
   return {
-    theme: pickOne(params.get("theme"), ["dark", "light"]),
+    theme: pickOne(params.get("theme"), themes),
     viewport: pickOne(params.get("viewport"), ["desktop", "mobile"]),
     background: pickOne(params.get("background"), ["surface", "plain", "checker"]),
   };

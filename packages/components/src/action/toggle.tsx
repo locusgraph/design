@@ -6,13 +6,12 @@ import * as React from "react";
 import { cn } from "../cn";
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-pill font-heading text-sm font-medium whitespace-nowrap transition-[color,box-shadow] locus-focus-ring hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=on]:bg-foreground/10 data-[state=on]:text-foreground dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex items-center justify-center gap-2 rounded-pill font-heading text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,border-color,scale] duration-150 ease-locus-out locus-focus-ring active:not-disabled:scale-[0.97] motion-reduce:active:scale-100 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[state=on]:bg-foreground/10 data-[state=on]:text-foreground dark:data-[state=on]:bg-foreground/10 dark:aria-invalid:ring-destructive/40 [@media(hover:hover)_and_(pointer:fine)]:data-[state=on]:hover:bg-foreground/15 motion-reduce:active:not-disabled:scale-100 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-transparent",
-        outline:
-          "border border-input bg-transparent shadow-xs hover:bg-muted hover:text-foreground data-[state=on]:border-foreground/30",
+        outline: "border border-input bg-transparent dark:bg-input/30",
       },
       size: {
         default: "h-control min-w-control px-2.5",

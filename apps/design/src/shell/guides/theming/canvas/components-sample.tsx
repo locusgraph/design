@@ -28,7 +28,7 @@ function PreviewRow({ label, children }: { label: string; children: React.ReactN
 function StateSwatch({ label, color }: { label: string; color: string }) {
   return (
     <span className="flex flex-col items-center gap-1.5">
-      <span className="h-8 w-16 rounded-full ring-1 ring-border" style={{ background: color }} />
+      <span className="h-8 w-16 rounded-pill ring-1 ring-border" style={{ background: color }} />
       <span className="text-xs text-muted-foreground">{label}</span>
     </span>
   );

@@ -1,0 +1,135 @@
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant]:not(.absolute, .fixed, .sticky) {
+  position: relative;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"][data-size^="icon"] {
+  isolation: isolate;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"][data-size^="icon"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--locus-muted);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 150ms var(--ease-locus-out),
+    transform 200ms var(--ease-locus-out);
+  pointer-events: none;
+}
+
+:is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
+    [data-slot="context-menu-item"],
+    [data-slot="context-menu-checkbox-item"],
+    [data-slot="context-menu-radio-item"],
+    [data-slot="context-menu-sub-trigger"],
+    [data-slot="menubar-item"],
+    [data-slot="menubar-checkbox-item"],
+    [data-slot="menubar-radio-item"],
+    [data-slot="menubar-sub-trigger"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"],
+    [data-slot="command-item"],
+    [data-slot="navigation-menu-link"],
+    [data-slot="sidebar-menu-button"],
+    [data-slot="sidebar-menu-sub-button"],
+    [data-slot="item"],
+    [data-slot="table-row"],
+    [data-slot="toggle-group-item"],
+    [data-slot="pagination-link"],
+    [data-slot="docs-sidebar"] a
+  ) {
+  transition-property: background-color, color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-locus-out);
+}
+
+:is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="dropdown-menu-checkbox-item"],
+    [data-slot="dropdown-menu-radio-item"],
+    [data-slot="dropdown-menu-sub-trigger"],
+    [data-slot="context-menu-item"],
+    [data-slot="context-menu-checkbox-item"],
+    [data-slot="context-menu-radio-item"],
+    [data-slot="context-menu-sub-trigger"],
+    [data-slot="menubar-item"],
+    [data-slot="menubar-checkbox-item"],
+    [data-slot="menubar-radio-item"],
+    [data-slot="menubar-sub-trigger"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"]
+  ):is(:focus, [data-highlighted]),
+[data-slot="command-item"][data-selected="true"] {
+  transition-duration: 0ms;
+}
+
+:is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="context-menu-item"],
+    [data-slot="menubar-item"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"],
+    [data-slot="command-item"],
+    [data-slot="sidebar-menu-button"],
+    [data-slot="sidebar-menu-sub-button"],
+    [data-slot="navigation-menu-link"]
+  )
+  > svg {
+  transition: color 180ms var(--ease-locus-out);
+}
+
+:is(
+    [data-slot="dropdown-menu-item"],
+    [data-slot="context-menu-item"],
+    [data-slot="menubar-item"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"]
+  ):is(:focus, [data-highlighted])
+  > svg,
+[data-slot="command-item"][data-selected="true"] > svg {
+  color: var(--locus-foreground);
+  transition-duration: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(.search-pill):not(:disabled):hover::after {
+      opacity: 1;
+      transform: translateX(260%) skewX(-12deg);
+      transition:
+        transform var(--hover-sweep),
+        opacity 200ms ease;
+    }
+  [data-slot="button"][data-size^="icon"]:is([data-variant="outline"], [data-variant="default"], [data-variant="destructive"]):not(:disabled):hover::after {
+      transform: translateX(200%) skewX(-12deg);
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"][data-size^="icon"]:not(:disabled):hover {
+      background-color: transparent;
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"][data-size^="icon"]:not(:disabled):hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+  :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"], [data-slot="navigation-menu-link"]):hover > svg {
+      color: var(--locus-foreground);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]::after {
+      display: none;
+    }
+  [data-slot="button"] > svg {
+      transform: none !important;
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"][data-size^="icon"]::before {
+      transform: none;
+    }
+}

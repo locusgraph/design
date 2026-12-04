@@ -39,6 +39,8 @@
     "@fontsource/archivo": "catalog:",
     "@fontsource/ibm-plex-mono": "catalog:",
     "@fontsource/ibm-plex-sans": "catalog:",
+    "@fontsource-variable/inter": "catalog:",
+    "@fontsource-variable/literata": "catalog:",
     "@locusgraph/config": "workspace:*",
     "@resvg/resvg-js": "catalog:",
     "@tailwindcss/vite": "catalog:",

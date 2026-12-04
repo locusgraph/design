@@ -1,0 +1,74 @@
+@keyframes locus-morph-in {
+  from {
+    clip-path: var(--locus-morph-from, inset(0 round var(--locus-morph-radius, 0)));
+  }
+  to {
+    clip-path: inset(-1.5rem round calc(var(--locus-morph-radius, 0px) + 1.5rem));
+  }
+}
+
+@keyframes locus-morph-out {
+  from {
+    clip-path: inset(-1.5rem round calc(var(--locus-morph-radius, 0px) + 1.5rem));
+    opacity: 1;
+  }
+  to {
+    clip-path: var(--locus-morph-from, inset(0 round var(--locus-morph-radius, 0)));
+    opacity: 0;
+  }
+}
+
+@keyframes locus-stagger {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+    filter: blur(2px);
+  }
+}
+
+@utility locus-morph-in {
+  animation: locus-morph-in 240ms var(--ease-locus-out) both;
+}
+
+@utility locus-morph-out {
+  animation: locus-morph-out 150ms var(--ease-locus-out) both;
+}
+
+@utility locus-stagger-children {
+  & > * {
+    animation: locus-stagger 200ms var(--ease-locus-out) both;
+    animation-delay: calc(40ms + var(--locus-stagger-step, 4) * 20ms);
+  }
+  & > :nth-child(1) {
+    --locus-stagger-step: 0;
+  }
+  & > :nth-child(2) {
+    --locus-stagger-step: 1;
+  }
+  & > :nth-child(3) {
+    --locus-stagger-step: 2;
+  }
+  & > :nth-child(4) {
+    --locus-stagger-step: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes locus-morph-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes locus-morph-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes locus-stagger {
+    from {
+      opacity: 0;
+    }
+  }
+}

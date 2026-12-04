@@ -95,3 +95,42 @@
     }
   }
 }
+
+@keyframes locus-ring {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  15% {
+    rotate: 16deg;
+  }
+  30% {
+    rotate: -13deg;
+  }
+  45% {
+    rotate: 9deg;
+  }
+  60% {
+    rotate: -5deg;
+  }
+  75% {
+    rotate: 2deg;
+  }
+}
+
+@keyframes locus-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes locus-ring {
+  }
+  @keyframes locus-pop {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "@locusgraph/components",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Radix and shadcn based React components, shells and theme for LocusGraph apps.",
   "license": "MIT",
   "repository": {
@@ -27,6 +27,7 @@
     "./input-otp": "./src/entries/form/input-otp.ts",
     "./resizable": "./src/entries/layout/resizable.ts",
     "./toaster": "./src/entries/overlay/toaster.ts",
+    "./wiki": "./src/entries/editor/wiki.ts",
     "./theme.css": "./src/styles/theme.css",
     "./core.css": "./src/styles/core.css",
     "./fonts.css": "./src/styles/fonts.css",
@@ -82,6 +83,10 @@
         "types": "./dist/entries/overlay/toaster.d.ts",
         "default": "./dist/entries/overlay/toaster.js"
       },
+      "./wiki": {
+        "types": "./dist/entries/editor/wiki.d.ts",
+        "default": "./dist/entries/editor/wiki.js"
+      },
       "./theme.css": "./dist/styles/theme.css",
       "./core.css": "./dist/styles/core.css",
       "./fonts.css": "./dist/styles/fonts.css",
@@ -122,6 +127,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "happy-dom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "typescript": "catalog:",

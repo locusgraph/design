@@ -1,0 +1,184 @@
+:root {
+
+  --locus-radius: 10px;
+
+
+  --emil-shadow-border: 0 0 0 1px rgb(0 0 0 / 0.08);
+  --emil-shadow-border-small: 0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 2px rgb(0 0 0 / 0.04);
+  --emil-shadow-border-medium: 0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 2px rgb(0 0 0 / 0.04),
+    0 8px 8px -8px rgb(0 0 0 / 0.04);
+  --emil-shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.02),
+    0 4px 8px -4px rgb(0 0 0 / 0.04), 0 16px 24px -8px rgb(0 0 0 / 0.06);
+  --emil-shadow-modal: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.02),
+    0 8px 16px -4px rgb(0 0 0 / 0.04), 0 24px 32px -8px rgb(0 0 0 / 0.06);
+  --emil-shadow-tooltip: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.02), 0 4px 8px rgb(0 0 0 / 0.04);
+
+
+  --emil-glass: rgb(255 255 255 / 0.68);
+
+  --emil-ink-2: #43423d;
+
+
+  --emil-focus: #0082fb;
+  --emil-select: #e6f4fe;
+  --emil-mark: #c2e5ff;
+
+  --emil-cta-top: #1a86f7;
+  --emil-cta-bottom: #0068d6;
+  --emil-cta-ring: #1278e8;
+}
+
+:root:not(.dark) {
+  --locus-muted: #f1f0ef;
+  --locus-interactive: #0d74ce;
+  --locus-scrim: rgb(0 0 0 / 0.1);
+  --locus-overlay-shadow: var(--emil-shadow-menu);
+}
+
+.dark {
+  --locus-background: #111110;
+  --locus-surface: #161615;
+  --locus-popover: #191918;
+  --locus-foreground: #eeeeec;
+  --locus-muted-foreground: #b5b3ad;
+  --locus-faint: #8f8e88;
+  --locus-muted: #2a2a28;
+  --locus-btn: #eeeeec;
+  --locus-btn-ink: #111110;
+  --locus-interactive: #70b8ff;
+  --locus-scrim: rgb(0 0 0 / 0.5);
+  --locus-overlay-shadow: var(--emil-shadow-menu);
+
+  --emil-shadow-border: 0 0 0 1px rgb(255 255 255 / 0.1);
+  --emil-shadow-border-small: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 2px rgb(0 0 0 / 0.16);
+  --emil-shadow-border-medium: 0 0 0 1px rgb(255 255 255 / 0.12), 0 2px 2px rgb(0 0 0 / 0.16),
+    0 8px 8px -8px rgb(0 0 0 / 0.16);
+  --emil-shadow-menu: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 1px rgb(0 0 0 / 0.02),
+    0 4px 8px -4px rgb(0 0 0 / 0.04), 0 16px 24px -8px rgb(0 0 0 / 0.06);
+  --emil-shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1px 1px rgb(0 0 0 / 0.02),
+    0 8px 16px -4px rgb(0 0 0 / 0.04), 0 24px 32px -8px rgb(0 0 0 / 0.06);
+  --emil-shadow-tooltip: 0 0 0 1px rgb(255 255 255 / 0.1), 0 4px 8px rgb(0 0 0 / 0.2);
+  --emil-glass: rgb(17 17 16 / 0.68);
+  --emil-ink-2: #b5b3ad;
+  --emil-focus: #41a4ff;
+  --emil-select: #0d2847;
+  --emil-mark: #104d87;
+}
+
+:focus-visible {
+  outline-color: var(--emil-focus);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:not(:disabled) {
+  background-color: var(--emil-cta-bottom);
+  background-image: linear-gradient(var(--emil-cta-top), var(--emil-cta-bottom));
+  color: #fff;
+  text-shadow: 0 0.5px rgb(0 30 66 / 0.32);
+  box-shadow:
+    inset 0 0 1px 1px rgb(255 255 255 / 0.18),
+    0 0 0 1px var(--emil-cta-ring),
+    0 2px 2px rgb(0 0 0 / 0.04);
+  transition-property: filter, transform;
+  transition-duration: 200ms, 150ms;
+  transition-timing-function: ease, var(--ease-locus-out);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"] {
+  border-color: transparent;
+  background-color: var(--emil-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--emil-shadow-border-small);
+  color: var(--emil-ink-2);
+  transition-property: color, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-locus-out);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:disabled {
+  box-shadow: var(--emil-shadow-border);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="secondary"] {
+  color: var(--emil-ink-2);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="destructive"]:not(:disabled) {
+  background-image: linear-gradient(#e5484d, #c81e1e);
+  color: #fff;
+  text-shadow: 0 0.5px rgb(66 0 0 / 0.32);
+  box-shadow:
+    inset 0 0 1px 1px rgb(255 255 255 / 0.18),
+    0 0 0 1px #c42127,
+    0 2px 2px rgb(0 0 0 / 0.04);
+  transition-property: filter, transform;
+  transition-duration: 200ms, 150ms;
+  transition-timing-function: ease, var(--ease-locus-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"]):not(:disabled):hover {
+      filter: brightness(1.05);
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="secondary"]:not(:disabled):hover {
+      background-color: #e9e9e7;
+      color: var(--locus-foreground);
+    }
+  .dark :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="secondary"]:not(:disabled):hover {
+      background-color: #31312e;
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:not(:disabled):hover {
+      filter: brightness(1.05);
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(:disabled):hover {
+      background-color: var(--emil-glass);
+      box-shadow: var(--emil-shadow-border-medium);
+      color: var(--locus-foreground);
+    }
+}
+
+[data-slot="rule-grid"] {
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-slot="rule-grid-cell"] {
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--color-card);
+  box-shadow: var(--emil-shadow-border-small);
+  transition:
+    box-shadow 200ms var(--ease-locus-out),
+    background-color 200ms var(--ease-locus-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button)[data-slot="rule-grid-cell"]:hover {
+      background-color: var(--color-card);
+      box-shadow: var(--emil-shadow-border-medium);
+    }
+}
+
+.locus-typeset-docs [data-slot="code"] {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+:is(
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="context-menu-content"],
+    [data-slot="context-menu-sub-content"],
+    [data-slot="menubar-content"],
+    [data-slot="select-content"],
+    [data-slot="navigation-menu-viewport"],
+    [data-slot="combobox-content"]
+  ) {
+  border-color: transparent;
+  border-radius: 12px;
+  box-shadow: var(--emil-shadow-menu);
+}

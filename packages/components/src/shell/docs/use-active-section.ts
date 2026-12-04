@@ -1,29 +1,26 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  readScrollRoot,
+  type ScrollRootOptions,
+  watchScrollRoot,
+} from "./on-this-page/scroll-root";
 
 const SMOOTH_SCROLL_MS = 800;
 
-function isWindowScrolledToBottom() {
-  const pageHeight = document.documentElement.scrollHeight;
-  const canScroll = pageHeight > window.innerHeight + 2;
-  return canScroll && window.innerHeight + window.scrollY >= pageHeight - 2;
-}
-
-const ACTIVE_LINE_PX = 120;
-
-function lastSectionAboveLine(ids: string[]) {
+function lastSectionAboveLine(ids: string[], activeLineY: number) {
   let current = ids[0];
   for (const id of ids) {
     const top = document.getElementById(id)?.getBoundingClientRect().top;
-    if (top !== undefined && top <= ACTIVE_LINE_PX) {
+    if (top !== undefined && top <= activeLineY) {
       current = id;
     }
   }
   return current;
 }
 
-function useActiveSection(sectionIds: string[]) {
+function useActiveSection(sectionIds: string[], options: ScrollRootOptions = {}) {
   const [activeId, setActiveId] = useState(sectionIds[0] ?? "");
   const pinnedUntil = useRef(0);
   const followScroll = useCallback((id: string) => {
@@ -36,27 +33,31 @@ function useActiveSection(sectionIds: string[]) {
     setActiveId(id);
   }, []);
   const idsKey = sectionIds.join(" ");
+  const { scrollContainerId, activeLine } = options;
 
   useEffect(() => {
     const ids = idsKey.split(" ").filter(Boolean);
+    const rootOptions = { scrollContainerId, activeLine };
     let frame = 0;
     const updateActiveSection = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        const root = readScrollRoot(rootOptions);
         const lastId = ids.at(-1);
-        const current = isWindowScrolledToBottom() && lastId ? lastId : lastSectionAboveLine(ids);
+        const current =
+          root.isScrolledToEnd && lastId ? lastId : lastSectionAboveLine(ids, root.activeLineY);
         if (current) {
           followScroll(current);
         }
       });
     };
     updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    const stopWatching = watchScrollRoot(rootOptions, updateActiveSection);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateActiveSection);
+      stopWatching();
     };
-  }, [idsKey, followScroll]);
+  }, [idsKey, scrollContainerId, activeLine, followScroll]);
 
   return [activeId, pinSection] as const;
 }

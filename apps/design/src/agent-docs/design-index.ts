@@ -24,7 +24,7 @@ pnpm add @locusgraph/components @locusgraph/blocks @locusgraph/loop @locusgraph/
 @import "@locusgraph/brand/sources.css";
 \`\`\`
 
-Components built on a large library also have their own import path: \`@locusgraph/components/chart\`, \`/calendar\`, \`/carousel\`, \`/combobox\`, \`/command\`, \`/drawer\`, \`/hook-form\`, \`/input-otp\`, \`/resizable\` and \`/toaster\`. Prefer them over the main entry for those components.
+Components built on a large library also have their own import path: \`@locusgraph/components/chart\`, \`/calendar\`, \`/carousel\`, \`/combobox\`, \`/command\`, \`/drawer\`, \`/hook-form\`, \`/input-otp\`, \`/resizable\`, \`/toaster\` and \`/wiki\`. Prefer them over the main entry for those components.
 
 For a landing page, add \`@locusgraph/marketing\` and \`@import "@locusgraph/marketing/sources.css";\`: \`Navbar\`, \`Hero\`, \`Features\`, \`FeatureRows\`, \`LogoCloud\`, \`Testimonials\`, \`Pricing\`, \`Faq\`, \`CtaBand\`, \`Waitlist\` and \`Footer\` take their content as props and stay server components; only the navbar menu, the pricing toggle and the waitlist form run on the client.
 
@@ -62,12 +62,19 @@ Every item is listed at https://design.locusgraph.com/r/registry.json. Files lan
 - The chat area (\`@locusgraph/loop\`): no rules, frames or panels. Hierarchy comes from text weight and tone, spacing and color that means state. Only fields (the composer) and overlays (menus, popovers) keep a frame.
 - Overlays cast no shadow either. Dialogs, alert dialogs, sheets, drawers, popovers, hover cards, menus, selects, comboboxes, chart tooltips and toasts are \`bg-popover\` with a \`border\` or \`ring-1 ring-border\`; modal ones sit on the \`bg-scrim\` backdrop. Never add \`shadow-overlay\` or another shadow to one.
 - Small labels use the \`locus-eyebrow\` class (Archivo, \`text-xs\`, medium, sentence case, muted). Headings (\`h1\` to \`h3\`) are Archivo too, and buttons and toggles are Archivo medium; body text, inputs and menus are IBM Plex Sans; code and ids are IBM Plex Mono.
-- Type sizes come from the scale only: \`text-2xs\` (0.6875rem, mono meta and tiny counts), \`text-xs\`, \`text-code\` (0.8125rem, mono names and commands), \`text-sm\` (UI and chat), \`text-base\` and up. No \`text-[13px]\`.
+- Type sizes come from the scale only: \`text-3xs\` (0.625rem, initials and badge counts), \`text-2xs\` (0.6875rem, mono meta and tiny counts), \`text-xs\`, \`text-code\` (0.8125rem, mono names and commands), \`text-sm\` (UI and chat), \`text-base\` and up. No \`text-[13px]\`.
 - Controls share four heights: \`h-control-xs\` (1.5rem, 25.5px), \`h-control-sm\` (2rem, 34px), \`h-control\` (2.25rem, 38.25px), \`h-control-lg\` (2.5rem, 42.5px), with matching \`size-control-*\` for icon buttons.
 - One primary action per view. Color means state: \`text-interactive\` (clickable, on hover), \`text-memory\` (remembered), \`text-good\`, \`text-warn\` (waiting), \`text-destructive\`. Bars and meter fills use \`bg-good-fill\` and \`bg-warn-fill\` (brighter, not for text) on a \`bg-foreground/10\` track. Chart series use \`--locus-s1\` to \`--locus-s8\` and never carry meaning.
 - Text tones: \`text-foreground\` for values, \`text-muted-foreground\` for labels, \`text-faint\` for meta and hints. All three pass WCAG AA.
 - Surfaces: the page is \`bg-background\` (light gray, near-black in dark); cells and panels are a solid \`bg-card\` one step above it. Action strips are \`RuleGridFooter\` (\`border-t bg-muted/70\`), header strips \`RuleGridHeader\` (\`border-b bg-muted/35\`). One tint per strip; never tint content.
 - Use tokens (\`bg-card\`, \`bg-muted\`, \`text-muted-foreground\`, \`border-input\`), never raw hex.
+- Motion: enter, leave and respond on \`ease-locus-out\` (\`cubic-bezier(0.23, 1, 0.32, 1)\`), move across the screen on \`ease-locus-in-out\`, sheets and morphing trays on \`ease-locus-drawer\`. Never Tailwind's \`ease-out\` in kit code. Keep it under 300 ms; only sheets, drawers and rare destructive sequences run longer. Keyboard shortcuts, the command menu and menu items never animate.
+- Nothing grows from zero: overlays start at 95% and open out of their trigger (dialogs stay centred), swapped glyphs start at 50%. Pressable fills dip with \`active:not-disabled:scale-[0.97] motion-reduce:active:scale-100\`; joined keys tint instead.
+- Answer in place: copy, save and download swap their glyph for a check (150 ms out, 150 ms in, held 2 s). Success has no colour; failure is a red glyph and word. Toasts only for work that finishes away from the pointer.
+- Hover changes colour, rings and lines only, never moves text, and applies only under \`(hover: hover) and (pointer: fine)\`. Lines draw in from the left and leave to the right.
+- Reduced motion: swaps crossfade, nothing slides, scales or blurs, colour and state changes stay.
+- Focus: an overlay list opens on its first row; when a row leaves, focus moves to the next row or the empty state, never to the page. Key handlers skip input-method composition and AltGr characters. A failed request leaves the control ready to retry and marks it invalid.
+- Time and locale text (relative times, dates, clocks) renders in the browser after hydration; on the server write nothing or UTC in \`en-US\`, so the page hydrates without a mismatch.
 - In CSS the theme variables are \`--locus-*\` (\`var(--locus-surface)\`, \`var(--locus-border)\`, \`var(--locus-muted)\`) and the theme's own classes are \`locus-*\`. The shadcn names (\`--background\`, \`--muted-foreground\`) are defined only when the app imports \`@locusgraph/components/shadcn.css\` or sets them itself; the components read them when they exist and fall back to the \`--locus-*\` values.`;
 
 function firstSentence(text: string) {

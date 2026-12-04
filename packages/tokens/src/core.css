@@ -1,8 +1,11 @@
 @import "./variables/palette.css";
 @import "./variables/mapping.css";
 @import "./base/elements.css";
+@import "./effects/motion/motion.css";
 @import "./effects/keyframes.css";
+@import "./effects/micro/archive.css";
 @import "./effects/utilities.css";
 @import "./effects/scroll-fade.css";
 @import "./effects/enter.css";
+@import "./effects/motion/morph.css";
 @import "./effects/brand.css";

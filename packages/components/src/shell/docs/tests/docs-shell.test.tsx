@@ -83,4 +83,20 @@ describe("OnThisPage", () => {
     expect(html).toMatch(/aria-current="location"[^>]*>Usage</);
     expect(html).toMatch(/pl-4[^>]*>Basic</);
   });
+
+  it("renders the rail variant hidden and inert until a section is reached", () => {
+    const html = renderToStaticMarkup(
+      <OnThisPage
+        variant="rail"
+        sections={[
+          { id: "usage", title: "Usage" },
+          { id: "basic", title: "Basic" },
+        ]}
+      />
+    );
+    expect(html).toContain('data-variant="rail"');
+    expect(html).toContain('data-visible="false"');
+    expect(html).toContain("inert");
+    expect(html).toMatch(/aria-label="Basic"/);
+  });
 });

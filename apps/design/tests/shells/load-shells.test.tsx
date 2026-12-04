@@ -9,8 +9,12 @@ describe("shellIdFromFile", () => {
 });
 
 describe("shellEntries", () => {
-  it("registers the app and docs shells in title order", () => {
-    expect(shellEntries.map((shell) => shell.id)).toEqual(["app-shell", "docs-shell"]);
+  it("registers the app, article and docs shells in title order", () => {
+    expect(shellEntries.map((shell) => shell.id)).toEqual([
+      "app-shell",
+      "blog-article",
+      "docs-shell",
+    ]);
   });
 
   it.each(shellEntries.map((shell) => [shell.id, shell] as const))(

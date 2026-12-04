@@ -1,0 +1,193 @@
+:root {
+  --text-glint: color-mix(in oklch, currentColor 30%, var(--locus-background));
+}
+
+.dark {
+  --text-glint: color-mix(in oklch, currentColor 45%, var(--locus-background));
+}
+
+:is(
+    :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
+    a[data-slot="badge"][data-variant="link"],
+    .locus-typeset-docs a:not([data-slot]),
+    :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+    [data-slot="marker"] a,
+    [data-slot="accordion-label"],
+    .line-link
+  ) {
+  --line-ink: currentColor;
+  --line-rest: transparent;
+  --line-y: 100%;
+  text-decoration-line: none;
+  background-image:
+    linear-gradient(100deg, currentColor 40%, var(--text-glint) 50%, currentColor 60%),
+    linear-gradient(var(--line-ink), var(--line-ink)),
+    linear-gradient(var(--line-rest), var(--line-rest));
+  background-repeat: no-repeat;
+  background-size:
+    300% 100%,
+    0% 1px,
+    100% 1px;
+  background-position:
+    100% 0,
+    100% var(--line-y),
+    0 var(--line-y);
+  -webkit-background-clip: text, border-box, border-box;
+  background-clip: text, border-box, border-box;
+  transition:
+    color var(--hover-ink),
+    background-size 150ms var(--ease-locus-out),
+    scale 150ms var(--ease-locus-out),
+    transform 150ms var(--ease-locus-out);
+}
+
+:is(.line-link, [data-slot="accordion-label"], [data-slot="marker"] a) {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"] {
+  --line-y: calc(50% + 0.72em);
+  background-origin: content-box;
+}
+
+.locus-typeset-docs a:not([data-slot]) {
+  --line-rest: var(--docs-link-underline);
+}
+
+:is(
+    :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+    [data-slot="marker"] a,
+    .line-link.underline
+  ) {
+  --line-rest: color-mix(in oklch, currentColor 40%, transparent);
+}
+
+[data-slot="accordion-label"] {
+  --line-ink: color-mix(in oklch, currentColor 40%, transparent);
+}
+
+:is(
+    :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
+    a[data-slot="badge"][data-variant="link"],
+    .locus-typeset-docs a:not([data-slot]),
+    :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+    [data-slot="marker"] a,
+    .line-link
+  )
+  code {
+  -webkit-text-fill-color: currentColor;
+}
+
+:is(
+    :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
+    a[data-slot="badge"][data-variant="link"],
+    .locus-typeset-docs a:not([data-slot]),
+    :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+    [data-slot="marker"] a,
+    .line-link
+  ):focus-visible {
+  background-size:
+    300% 100%,
+    100% 1px,
+    100% 1px;
+  background-position:
+    100% 0,
+    0 var(--line-y),
+    0 var(--line-y);
+  transition-duration: 0ms;
+}
+
+@keyframes text-glint {
+  from {
+    background-position:
+      100% 0,
+      0 var(--line-y),
+      0 var(--line-y);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(
+      :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
+      a[data-slot="badge"][data-variant="link"],
+      .locus-typeset-docs a:not([data-slot]),
+      :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+      [data-slot="marker"] a,
+      .line-link
+    ):not(:disabled, [aria-disabled="true"]):hover,
+  [data-slot="accordion-trigger"]:not(:disabled):hover [data-slot="accordion-label"] {
+    background-size:
+      300% 100%,
+      100% 1px,
+      100% 1px;
+    background-position:
+      0 0,
+      0 var(--line-y),
+      0 var(--line-y);
+    transition:
+      color var(--hover-ink),
+      background-size 200ms var(--ease-locus-out),
+      scale 150ms var(--ease-locus-out),
+      transform 150ms var(--ease-locus-out);
+  }
+
+  :is(
+      :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
+      a[data-slot="badge"][data-variant="link"],
+      .locus-typeset-docs a:not([data-slot]),
+      :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+      [data-slot="marker"] a,
+      .line-link
+    ):not(:disabled, [aria-disabled="true"]):hover {
+    -webkit-text-fill-color: transparent;
+    animation: text-glint var(--hover-sweep);
+  }
+}
+
+[data-slot="nav-tab"]::after,
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]::after {
+  transform-origin: right;
+  scale: 0 1;
+  transition:
+    scale 150ms var(--ease-locus-out),
+    opacity 150ms var(--ease-locus-out);
+}
+
+[data-slot="nav-tab"][aria-current="page"]::after,
+[data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"][data-state="active"]::after {
+  transform-origin: left;
+  scale: 1 1;
+  transition-duration: 200ms, 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="nav-tab"]:not([aria-current="page"]):hover::after {
+    transform-origin: left;
+    scale: 1 1;
+    opacity: 0.18;
+    transition-duration: 200ms, 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+      :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"],
+      a[data-slot="badge"][data-variant="link"],
+      .locus-typeset-docs a:not([data-slot]),
+      :is([data-slot="field-description"], [data-slot="item-description"], [data-slot="empty-description"]) > a,
+      [data-slot="marker"] a,
+      [data-slot="accordion-label"],
+      .line-link
+    ) {
+    transition-property: color;
+    animation: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  [data-slot="nav-tab"]::after,
+  [data-slot="tabs-list"][data-variant="line"] [data-slot="tabs-trigger"]::after {
+    transition-property: opacity;
+  }
+}

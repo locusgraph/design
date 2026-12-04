@@ -16,7 +16,7 @@ function ContrastRow({ label, theme }: { label: string; theme: ResolvedTheme }) 
   return (
     <div className="flex items-center gap-3 px-3 py-2.5">
       <span
-        className="flex h-7 w-12 shrink-0 items-center justify-center rounded-full text-xs font-medium ring-1 ring-border"
+        className="flex h-7 w-12 shrink-0 items-center justify-center rounded-pill text-xs font-medium ring-1 ring-border"
         style={{ background: theme.primary, color: theme.primaryInk }}
       >
         Aa

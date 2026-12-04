@@ -23,10 +23,11 @@ export function SpecEditor({ source, error, elementCount, onSourceChange }: Spec
     <div className="flex min-h-0 flex-1 flex-col">
       <Textarea
         aria-label="Spec JSON"
+        data-field-embedded=""
         value={source}
         spellCheck={false}
         onChange={(event) => onSourceChange(event.target.value)}
-        className="min-h-96 flex-1 resize-none border-0 bg-transparent p-4 font-mono text-xs leading-relaxed focus-visible:ring-0 sm:text-xs dark:bg-transparent"
+        className="min-h-96 flex-1 resize-none rounded-none border-0 bg-transparent p-4 font-mono text-xs leading-relaxed shadow-none focus-visible:ring-0 sm:text-xs dark:bg-transparent"
       />
       <div className="flex min-h-12 items-center gap-2 border-t bg-muted/70 px-4 text-xs">
         {error ? (
@@ -39,7 +40,7 @@ export function SpecEditor({ source, error, elementCount, onSourceChange }: Spec
         >
           {error ? `Showing the last valid spec. ${error}` : `Valid · ${elementCount} elements`}
         </span>
-        <Button variant="ghost" size="xs" className="ml-auto" onClick={copy}>
+        <Button variant="ghost" size="xs" className="-mr-2 ml-auto" onClick={copy}>
           <CopyIcon weight="bold" aria-hidden />
           {copied ? "Copied" : "Copy"}
         </Button>

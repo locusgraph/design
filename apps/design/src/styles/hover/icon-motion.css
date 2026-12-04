@@ -1,0 +1,138 @@
+:is(
+    [data-slot="button"],
+    [data-slot="input-group-button"],
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="sidebar-trigger"],
+    [data-slot="sidebar-menu-action"],
+    [data-slot="sidebar-group-action"],
+    [data-slot="message-scroller-button"],
+    [data-slot="dialog-close"],
+    [data-slot="sheet-close"],
+    [data-slot="drawer-close"]
+  ) > svg:not([role="status"]) {
+  transition: transform 200ms var(--ease-locus-out);
+}
+
+[data-slot="button"] .done-swap > span > svg {
+  transition-property: scale, transform;
+  transition-duration: var(--state-out), 200ms;
+  transition-timing-function: var(--state-ease), var(--ease-locus-out);
+  transition-delay: 0ms, 0ms;
+}
+
+[data-slot="button"] .done-swap:not([data-done]) .done-swap-idle > svg,
+[data-slot="button"] .done-swap[data-done] .done-swap-done > svg {
+  transition-duration: var(--state-in), 200ms;
+  transition-delay: var(--state-out), 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(
+      [data-slot="button"],
+      [data-slot="input-group-button"],
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="sidebar-trigger"],
+      [data-slot="sidebar-menu-action"],
+      [data-slot="sidebar-group-action"],
+      [data-slot="message-scroller-button"],
+      [data-slot="dialog-close"],
+      [data-slot="sheet-close"],
+      [data-slot="drawer-close"]
+    ):not(:disabled, [aria-disabled="true"]):not(.theme-toggle):hover > svg:not([role="status"]),
+  :is(
+      [data-slot="button"],
+      [data-slot="input-group-button"],
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="sidebar-trigger"],
+      [data-slot="sidebar-menu-action"],
+      [data-slot="sidebar-group-action"],
+      [data-slot="message-scroller-button"],
+      [data-slot="dialog-close"],
+      [data-slot="sheet-close"],
+      [data-slot="drawer-close"]
+    ):not(:disabled, [aria-disabled="true"]):not(.theme-toggle):hover .done-swap > span > svg {
+    transform: scale(1.08);
+  }
+
+  :is([data-slot="button"], [data-slot="input-group-button"])[data-size^="icon"]:not(:disabled, [aria-disabled="true"]):not(.theme-toggle):hover > svg:not([role="status"]),
+  :is([data-slot="button"], [data-slot="input-group-button"])[data-size^="icon"]:not(:disabled, [aria-disabled="true"]):not(.theme-toggle):hover .done-swap > span > svg {
+    transform: scale(1.12);
+  }
+
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="link"]:not(:disabled, [aria-disabled="true"]):hover > svg:last-child {
+    transform: translateX(2px);
+  }
+}
+
+:is(
+    [data-slot="button"],
+    [data-slot="input-group-button"],
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="sidebar-trigger"],
+    [data-slot="sidebar-menu-action"],
+    [data-slot="sidebar-group-action"],
+    [data-slot="message-scroller-button"],
+    [data-slot="dialog-close"],
+    [data-slot="sheet-close"],
+    [data-slot="drawer-close"]
+  ):not(:disabled, [aria-disabled="true"]):active > svg:not([role="status"]),
+:is(
+    [data-slot="button"],
+    [data-slot="input-group-button"],
+    [data-slot="toggle"],
+    [data-slot="toggle-group-item"],
+    [data-slot="sidebar-trigger"],
+    [data-slot="sidebar-menu-action"],
+    [data-slot="sidebar-group-action"],
+    [data-slot="message-scroller-button"],
+    [data-slot="dialog-close"],
+    [data-slot="sheet-close"],
+    [data-slot="drawer-close"]
+  ):not(:disabled, [aria-disabled="true"]):active .done-swap > span > svg {
+  transform: scale(0.9);
+  transition-duration: 100ms;
+}
+
+:is([data-slot="button"], [data-slot="input-group-button"])[data-size^="icon"]:not(:disabled, [aria-disabled="true"]):active > svg:not([role="status"]),
+:is([data-slot="button"], [data-slot="input-group-button"])[data-size^="icon"]:not(:disabled, [aria-disabled="true"]):active .done-swap > span > svg {
+  transform: scale(0.84);
+}
+
+[data-slot="button"]:not(:disabled, [aria-disabled="true"]):active .done-swap > span > svg {
+  transition-duration: var(--state-in), 100ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+      [data-slot="button"],
+      [data-slot="input-group-button"],
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="sidebar-trigger"],
+      [data-slot="sidebar-menu-action"],
+      [data-slot="sidebar-group-action"],
+      [data-slot="message-scroller-button"],
+      [data-slot="dialog-close"],
+      [data-slot="sheet-close"],
+      [data-slot="drawer-close"]
+    ) > svg,
+  :is(
+      [data-slot="button"],
+      [data-slot="input-group-button"],
+      [data-slot="toggle"],
+      [data-slot="toggle-group-item"],
+      [data-slot="sidebar-trigger"],
+      [data-slot="sidebar-menu-action"],
+      [data-slot="sidebar-group-action"],
+      [data-slot="message-scroller-button"],
+      [data-slot="dialog-close"],
+      [data-slot="sheet-close"],
+      [data-slot="drawer-close"]
+    ) .done-swap > span > svg {
+    transform: none !important;
+  }
+}

@@ -21,7 +21,7 @@ type NavTabsProps = Omit<React.ComponentProps<"nav">, "children"> & {
 };
 
 const navTabClassName =
-  "relative inline-flex h-control items-center gap-1.5 px-2 text-sm font-medium whitespace-nowrap text-foreground/60 transition-colors duration-150 ease-out hover:text-foreground locus-focus-ring aria-[current=page]:text-foreground dark:text-muted-foreground dark:hover:text-foreground dark:aria-[current=page]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 after:absolute after:inset-x-0 after:bottom-[-4px] after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity aria-[current=page]:after:opacity-100";
+  "relative inline-flex h-control items-center gap-1.5 px-2 text-sm font-medium whitespace-nowrap text-foreground/60 transition-colors duration-150 ease-locus-out hover:text-foreground locus-focus-ring aria-[current=page]:text-foreground dark:text-muted-foreground dark:hover:text-foreground dark:aria-[current=page]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 after:absolute after:inset-x-0 after:bottom-[-4px] after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity aria-[current=page]:after:opacity-100";
 
 function isNavTabActive(item: NavTabItem, activeHref: string) {
   if (item.exact) return activeHref === item.href;

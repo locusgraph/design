@@ -32,7 +32,7 @@ function FooterStatus(props: FooterStatusProps) {
       role="status"
       className="flex w-full items-center gap-2 text-sm text-muted-foreground sm:ml-2 sm:w-auto"
     >
-      {saved ? <span aria-hidden="true" className="size-1.5 rounded-full bg-good" /> : null}
+      {saved ? <span aria-hidden="true" className="size-1.5 rounded-pill bg-good" /> : null}
       {footerStatusText(props)}
     </p>
   );

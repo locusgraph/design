@@ -65,7 +65,7 @@ function Disabled() {
 export default defineDemo({
   title: "Toggle",
   description:
-    "A two-state button that stays pressed or unpressed. Use it to switch a single option on or off, like starring an organization.",
+    "A two-state button that stays pressed or unpressed. Off is muted ink; on is a grey fill with full ink. Use it to switch a single option on or off, like starring an organization.",
   controls: {
     variant: select(variants),
     size: select(sizes),

@@ -26,7 +26,7 @@ function DocStep({
   return (
     <section className="flex flex-col gap-3">
       <h2 className="flex items-center gap-2.5 text-sm font-medium">
-        <span className="flex size-5 items-center justify-center rounded-full bg-muted text-xs tabular-nums text-muted-foreground">
+        <span className="flex size-5 items-center justify-center rounded-pill bg-muted text-xs tabular-nums text-muted-foreground">
           {number}
         </span>
         {title}

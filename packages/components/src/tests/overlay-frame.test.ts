@@ -18,7 +18,7 @@ const overlaySurfaces = [
   "navigation/menubar/menubar.tsx",
   "navigation/menubar/menubar-sub.tsx",
   "navigation/navigation-menu.tsx",
-  "form/choice/select.tsx",
+  "form/choice/select/select.tsx",
   "form/advanced/combobox/combobox.tsx",
   "display/chart/chart-tooltip.tsx",
 ];

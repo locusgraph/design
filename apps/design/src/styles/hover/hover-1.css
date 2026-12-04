@@ -1,0 +1,148 @@
+:root {
+  --hover-ink: 150ms var(--ease-locus-out);
+  --hover-lift: 200ms var(--ease-locus-out);
+  --hover-sweep: 700ms var(--ease-locus-out);
+  --emil-shadow-border-hover: 0 0 0 1px rgb(0 0 0 / 0.14), 0 2px 2px rgb(0 0 0 / 0.04);
+}
+
+.dark {
+  --emil-shadow-border-hover: 0 0 0 1px rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.16);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"]) {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"])::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.32) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg);
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"]):not(:disabled):hover::after {
+      opacity: 1;
+      transform: translateX(260%) skewX(-12deg);
+      transition:
+        transform var(--hover-sweep),
+        opacity 200ms ease;
+    }
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="ghost"]:not(:disabled):hover {
+      transition-duration: 200ms;
+    }
+  :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]):not(
+        [aria-invalid="true"],
+        [data-select-variant="pill"],
+        [data-field-embedded],
+        :focus-visible,
+        :focus-within,
+        :disabled,
+        [data-disabled]
+      ):hover {
+      box-shadow: var(--emil-shadow-border-hover);
+    }
+  [data-slot="switch"][data-state="unchecked"]:not(:disabled):hover {
+      background-color: color-mix(in oklch, var(--locus-foreground) 34%, var(--locus-surface));
+    }
+  [data-slot="slider-thumb"]:hover {
+      box-shadow: 0 0 0 5px color-mix(in oklch, var(--locus-foreground) 9%, transparent);
+    }
+  [data-slot="tabs-trigger"][data-state="inactive"]:not(:disabled):hover {
+      color: var(--locus-foreground);
+    }
+  [data-slot="accordion-trigger"]:not(:disabled):hover {
+      color: var(--locus-foreground);
+    }
+  [data-slot="accordion-trigger"]:not(:disabled):hover > svg {
+      color: var(--locus-foreground);
+      translate: 0 calc(0.125rem + 1px);
+    }
+  :is([data-slot="table-row"], a[data-slot="item"], [data-slot="item"] > a) {
+      transition-duration: 200ms;
+    }
+}
+
+[data-slot="slider-thumb"] {
+  transition: box-shadow var(--hover-lift);
+}
+
+:is([data-slot="input-group"]) {
+  transition: box-shadow var(--hover-ink);
+}
+
+[data-slot="tabs-trigger"] {
+  transition-property: color, background-color, box-shadow, transform;
+  transition-duration: 150ms;
+}
+
+[data-slot="accordion-trigger"] {
+  color: var(--emil-ink-2);
+  text-decoration-line: none;
+  transition: color 200ms var(--ease-locus-out);
+}
+
+[data-slot="accordion-trigger"][data-state="open"] {
+  color: var(--locus-foreground);
+}
+
+[data-slot="accordion-trigger"] > svg {
+  transition:
+    translate var(--hover-ink),
+    rotate var(--acc-open),
+    transform var(--acc-open),
+    color var(--hover-ink);
+}
+
+[data-slot="accordion-trigger"][data-state="closed"] > svg {
+  transition-duration: 150ms, 240ms, 240ms, 150ms;
+}
+
+[data-slot="input-group"]:not([aria-invalid="true"]) {
+  border-color: transparent;
+  background-color: var(--color-card);
+  box-shadow: var(--emil-shadow-border-small);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="default"], [data-variant="destructive"])::after {
+      display: none;
+    }
+  [data-slot="accordion-trigger"]:hover > svg {
+      translate: 0 0.125rem;
+    }
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(.search-pill) {
+  overflow: hidden;
+  isolation: isolate;
+  transition-property: color, box-shadow, transform;
+  transition-duration: 200ms, 200ms, 150ms;
+  transition-timing-function: var(--ease-locus-out);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(.search-pill)::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.7) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg);
+  opacity: 0;
+}
+
+.dark :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(.search-pill)::after {
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.1) 50%, transparent 100%);
+}
+
+:is([data-slot="button"], [data-slot$="-trigger"][data-size]):is([data-variant="outline"], [data-variant="default"], [data-variant="destructive"])[data-size^="icon"]::after {
+  width: 70%;
+}

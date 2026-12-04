@@ -8,9 +8,9 @@ function NewLoopPill() {
   return (
     <PlaygroundLink
       href="/loop"
-      className="group flex items-center gap-2 rounded-full bg-card py-1 pr-3 pl-1 text-xs ring-1 ring-border locus-focus-ring hover:bg-accent"
+      className="group flex items-center gap-2 rounded-pill bg-card py-1 pr-3 pl-1 text-xs ring-1 ring-border locus-focus-ring hover:bg-accent"
     >
-      <span className="rounded-full bg-foreground px-2 py-0.5 font-medium text-background">
+      <span className="rounded-pill bg-foreground px-2 py-0.5 font-medium text-background">
         New
       </span>
       <span>Loop, the agent kit</span>
@@ -51,7 +51,7 @@ export function LandingHero() {
           </div>
           <PlaygroundLink
             href="/installation#copy-with-shadcn"
-            className="text-sm font-medium text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground hover:underline"
+            className="text-sm font-medium text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground line-link"
           >
             Registry →
           </PlaygroundLink>

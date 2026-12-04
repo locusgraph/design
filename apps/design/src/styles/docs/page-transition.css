@@ -1,0 +1,88 @@
+:root[data-page-switching] [data-slot="docs-body"] {
+  view-transition-name: docs-page;
+}
+
+:root[data-page-switching] [data-slot="docs-aside"] {
+  view-transition-name: docs-aside;
+}
+
+:root[data-page-switching]::view-transition-old(root),
+:root[data-page-switching]::view-transition-new(root),
+:root[data-page-switching]::view-transition-group(root),
+:root[data-page-switching]::view-transition-group(docs-page),
+:root[data-page-switching]::view-transition-group(docs-aside) {
+  animation: none;
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-leave-forward {
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes page-leave-back {
+  to {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes page-arrive-forward {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes page-arrive-back {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+    filter: blur(2px);
+  }
+}
+
+:root[data-page-switching]::view-transition-old(docs-page),
+:root[data-page-switching]::view-transition-old(docs-aside) {
+  animation: page-leave 120ms var(--ease-locus-out) both;
+}
+
+:root[data-page-switching]::view-transition-new(docs-page) {
+  animation: page-arrive 240ms var(--ease-locus-out) both;
+}
+
+:root[data-page-switching]::view-transition-new(docs-aside) {
+  animation: page-arrive 240ms var(--ease-locus-out) 40ms both;
+}
+
+:root[data-page-switching="forward"]::view-transition-old(docs-page) {
+  animation-name: page-leave-forward;
+}
+
+:root[data-page-switching="back"]::view-transition-old(docs-page) {
+  animation-name: page-leave-back;
+}
+
+:root[data-page-switching="forward"]::view-transition-new(docs-page) {
+  animation-name: page-arrive-forward;
+}
+
+:root[data-page-switching="back"]::view-transition-new(docs-page) {
+  animation-name: page-arrive-back;
+}

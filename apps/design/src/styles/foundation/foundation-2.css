@@ -1,0 +1,91 @@
+:is(
+    [data-slot="checkbox"],
+    [data-slot="radio-group-item"],
+    [data-slot="slider-thumb"],
+    [data-slot="cite"],
+    [data-slot="tooltip-trigger"]:not([data-slot="button"])
+  )::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+[data-slot="switch"]::after {
+  content: "";
+  position: absolute;
+  inset: -5px -2px;
+}
+
+:is(
+    [data-slot="approval"] button:not([data-slot="button"]),
+    [data-slot="marketing-footer"] a,
+    [data-slot="marketing-navbar"] nav a
+  )::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+[data-slot="inbox-open"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.relative:has(> * [data-slot="inbox-open"], > [data-slot="inbox-open"])
+  :is(button, a, input, [role="checkbox"]):not([data-slot="inbox-open"]) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-slot="nav-tabs"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+
+  padding-bottom: 4px;
+  margin-bottom: -4px;
+}
+
+[data-slot="nav-tab"] {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 639px) {
+  [data-slot="carousel-previous"][class~="-left-12"] {
+      left: 0.5rem;
+    }
+  [data-slot="carousel-next"][class~="-right-12"] {
+      right: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state],
+    [data-motion] {
+      --tw-enter-scale: 1;
+      --tw-exit-scale: 1;
+      --tw-enter-translate-x: 0;
+      --tw-enter-translate-y: 0;
+      --tw-exit-translate-x: 0;
+      --tw-exit-translate-y: 0;
+      --tw-enter-rotate: 0;
+      --tw-exit-rotate: 0;
+    }
+  [data-slot="sheet-content"] {
+      --tw-enter-opacity: 0;
+      --tw-exit-opacity: 0;
+      --tw-duration: 150ms;
+    }
+  [data-slot="accordion-content"] {
+      animation: none;
+    }
+  :is([data-slot="button"], [data-slot="toggle"], [data-slot="tabs-trigger"]):active {
+      transform: none;
+    }
+  [data-slot="navigation-menu-trigger"] > svg {
+      transition: none;
+    }
+}
