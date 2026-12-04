@@ -36,7 +36,8 @@ function CommandDialog({
   return (
     <Dialog {...props}>
       <DialogContent
-        className={cn("overflow-hidden p-0", className)}
+        className={cn("overflow-hidden p-0 data-[state]:animate-none", className)}
+        overlayClassName="data-[state]:animate-none"
         showCloseButton={showCloseButton}
       >
         <DialogHeader className="sr-only">

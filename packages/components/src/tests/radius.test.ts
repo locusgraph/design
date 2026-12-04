@@ -27,8 +27,6 @@ describe("radius classes", () => {
   });
 
   it("never fixes a radius in pixels or rem", () => {
-    expect(filesMatching(/\brounded-([lrtbse]{1,2}-)?\[\d/)).toEqual([
-      "components/src/overlay/tooltip.tsx",
-    ]);
+    expect(filesMatching(/\brounded-([lrtbse]{1,2}-)?\[\d/)).toEqual([]);
   });
 });

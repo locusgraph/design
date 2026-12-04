@@ -56,8 +56,9 @@ function PersonRow({
           <CheckIcon
             weight="bold"
             className={cn(
-              "size-2.5 transition-[opacity,scale,filter] duration-200 ease-out",
-              !picked && "scale-75 opacity-0 blur-[1px]"
+              "size-2.5 transition-[opacity,scale,filter] duration-200 ease-out motion-reduce:transition-opacity",
+              !picked &&
+                "scale-50 opacity-0 blur-[1px] motion-reduce:scale-100 motion-reduce:blur-none"
             )}
           />
         </span>

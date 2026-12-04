@@ -4,8 +4,8 @@ import { type VariantProps } from "class-variance-authority";
 import * as ToggleGroupPrimitive from "radix-ui/toggle-group";
 import * as React from "react";
 import { cn } from "../cn";
+import { SlidingIndicator, useSlidingIndicator } from "../motion/sliding-indicator";
 import { toggleVariants } from "./toggle";
-import { ToggleGroupIndicator, useSlidingIndicator } from "./toggle-group-indicator";
 
 type ToggleGroupLayout = "segmented" | "joined" | "spaced";
 
@@ -27,6 +27,8 @@ const segmentedHeights = {
   lg: "h-control-lg",
 };
 
+const chosenItem = ':scope > [data-slot="toggle-group-item"][data-state="on"]';
+
 function layoutOf(type: string, spacing: number): ToggleGroupLayout {
   if (spacing > 0) return "spaced";
   return type === "single" ? "segmented" : "joined";
@@ -46,7 +48,7 @@ function ToggleGroup({
   const group = React.useRef<HTMLDivElement>(null);
   const layout = layoutOf(props.type, spacing);
   const segmented = layout === "segmented";
-  const indicator = useSlidingIndicator(group, segmented);
+  const indicator = useSlidingIndicator(group, chosenItem, segmented);
 
   return (
     <ToggleGroupPrimitive.Root
@@ -65,7 +67,7 @@ function ToggleGroup({
       )}
       {...props}
     >
-      {segmented ? <ToggleGroupIndicator indicatorRef={indicator} /> : null}
+      {segmented ? <SlidingIndicator indicatorRef={indicator} /> : null}
       <ToggleGroupContext.Provider value={{ variant, size, spacing, layout }}>
         {children}
       </ToggleGroupContext.Provider>
