@@ -40,6 +40,7 @@ export * from "./display/status/progress";
 export * from "./display/status/skeleton";
 export * from "./display/status/spinner";
 export * from "./display/table";
+export * from "./display/window-light/window-light";
 export * from "./feedback/status-pill/status-pill";
 export * from "./feedback/toaster";
 export * from "./form/advanced/calendar";
