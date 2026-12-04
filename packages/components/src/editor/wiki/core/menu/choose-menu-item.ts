@@ -86,7 +86,8 @@ function chooseMenuItem(context: WikiHandlerContext, index: number) {
   context.menu.close();
   if (!menu || !item || !element) return;
   const caret = caretOffset(element);
-  selectRange(element, menu.start, Math.max(caret, menu.start + 1))?.deleteContents();
+  const typedEnd = menu.asBlock ? caret : Math.max(caret, menu.start + 1);
+  selectRange(element, menu.start, typedEnd)?.deleteContents();
   if (menu.kind === "slash" && item.key === "link") {
     announceInput(element);
     context.menu.open("page", menu.blockId, caretOffset(element), true);

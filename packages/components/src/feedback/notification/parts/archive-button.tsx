@@ -59,7 +59,7 @@ function ArchiveGlyph() {
         rx="8"
         className={cn(
           inViewBox,
-          "origin-[224px_96px] fill-popover transition-[rotate,translate] duration-200 ease-(--ease-out) motion-reduce:transition-none",
+          "origin-[224px_96px] fill-popover transition-[rotate,translate] duration-200 ease-(--ease-locus-out) motion-reduce:transition-none",
           "[@media(hover:hover)_and_(pointer:fine)]:group-hover/archive:-translate-y-[10px] [@media(hover:hover)_and_(pointer:fine)]:group-hover/archive:-rotate-6",
           "in-data-archiving:animate-[locus-archive-lid_560ms_both,locus-archive-ink_560ms_ease_both] motion-reduce:group-hover/archive:translate-y-0 motion-reduce:group-hover/archive:rotate-0"
         )}

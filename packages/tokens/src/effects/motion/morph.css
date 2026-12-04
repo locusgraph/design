@@ -27,16 +27,16 @@
 }
 
 @utility locus-morph-in {
-  animation: locus-morph-in 240ms var(--ease-out) both;
+  animation: locus-morph-in 240ms var(--ease-locus-out) both;
 }
 
 @utility locus-morph-out {
-  animation: locus-morph-out 150ms var(--ease-out) both;
+  animation: locus-morph-out 150ms var(--ease-locus-out) both;
 }
 
 @utility locus-stagger-children {
   & > * {
-    animation: locus-stagger 200ms var(--ease-out) both;
+    animation: locus-stagger 200ms var(--ease-locus-out) both;
     animation-delay: calc(40ms + var(--locus-stagger-step, 4) * 20ms);
   }
   & > :nth-child(1) {

@@ -18,7 +18,7 @@
   transition:
     scale var(--state-out) var(--state-ease),
     rotate var(--state-out) var(--state-ease),
-    transform 200ms var(--ease-out);
+    transform 200ms var(--ease-locus-out);
 }
 
 .action-button[data-phase="idle"] [data-layer="idle"],
@@ -65,7 +65,7 @@
 
 .add-button[data-phase="added"] {
   outline: 2px solid transparent;
-  animation: action-success-ring 520ms var(--ease-out) var(--state-out) forwards;
+  animation: action-success-ring 520ms var(--ease-locus-out) var(--state-out) forwards;
 }
 
 @media (hover: hover) and (pointer: fine) {

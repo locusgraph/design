@@ -80,7 +80,7 @@
     0 2px 2px rgb(0 0 0 / 0.04);
   transition-property: filter, transform;
   transition-duration: 200ms, 150ms;
-  transition-timing-function: ease, var(--ease-out);
+  transition-timing-function: ease, var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"] {
@@ -92,7 +92,7 @@
   color: var(--emil-ink-2);
   transition-property: color, box-shadow, transform;
   transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:disabled {
@@ -113,7 +113,7 @@
     0 2px 2px rgb(0 0 0 / 0.04);
   transition-property: filter, transform;
   transition-duration: 200ms, 150ms;
-  transition-timing-function: ease, var(--ease-out);
+  transition-timing-function: ease, var(--ease-locus-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -150,8 +150,8 @@
   background-color: var(--color-card);
   box-shadow: var(--emil-shadow-border-small);
   transition:
-    box-shadow 200ms var(--ease-out),
-    background-color 200ms var(--ease-out);
+    box-shadow 200ms var(--ease-locus-out),
+    background-color 200ms var(--ease-locus-out);
 }
 
 @media (hover: hover) and (pointer: fine) {

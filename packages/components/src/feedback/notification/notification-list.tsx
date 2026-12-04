@@ -2,6 +2,7 @@
 
 import { BellSlash as QuietIcon } from "@phosphor-icons/react/ssr";
 import * as React from "react";
+import { useIsClient } from "../../client/use-is-client";
 import { groupByDay, type Notification, type NotificationEmpty } from "./model/notification-model";
 import { NotificationItem } from "./notification-item";
 
@@ -24,14 +25,26 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function NotificationEmptyState({ empty }: { empty?: NotificationEmpty }) {
+function rowsIn(list: HTMLElement | null) {
+  return [...(list?.querySelectorAll<HTMLElement>("[data-notification-row]") ?? [])];
+}
+
+function NotificationEmptyState({
+  empty,
+  ref,
+}: {
+  empty?: NotificationEmpty;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
   const EmptyIcon = empty?.icon ?? QuietIcon;
   return (
     <div
+      ref={ref}
+      tabIndex={-1}
       data-slot="notification-empty"
-      className="flex flex-col items-center gap-2 px-6 py-10 text-center"
+      className="flex flex-col items-center gap-2 px-6 py-10 text-center outline-none"
     >
-      <span className="grid size-9 animate-[locus-pop_300ms_var(--ease-out)] place-items-center rounded-pill bg-muted text-muted-foreground">
+      <span className="grid size-9 animate-[locus-pop_300ms_var(--ease-locus-out)] place-items-center rounded-pill bg-muted text-muted-foreground">
         <EmptyIcon weight="bold" aria-hidden className="size-4" />
       </span>
       <p className="text-sm font-medium">{empty?.title ?? "You're up to date"}</p>
@@ -57,15 +70,29 @@ function NotificationList({
   onRestore,
 }: NotificationListProps) {
   const now = nowProp ?? new Date();
+  const onClient = useIsClient();
   const list = React.useRef<HTMLUListElement>(null);
+  const emptyState = React.useRef<HTMLDivElement>(null);
+  const refocusAfter = React.useRef<{ id: string; index: number } | null>(null);
   const [leaving, setLeaving] = React.useState<string[]>([]);
-  const groups = grouped
-    ? groupByDay(items, now)
-    : [{ label: "", items: [...items].sort((a, b) => b.at.getTime() - a.at.getTime()) }];
+  const groups =
+    grouped && onClient
+      ? groupByDay(items, now)
+      : [{ label: "", items: [...items].sort((a, b) => b.at.getTime() - a.at.getTime()) }];
   const ordered = groups.flatMap((group) => group.items);
+
+  React.useEffect(() => {
+    const pending = refocusAfter.current;
+    if (!pending || items.some((item) => item.id === pending.id)) return;
+    refocusAfter.current = null;
+    const rows = rowsIn(list.current);
+    (rows[Math.min(pending.index, rows.length - 1)] ?? emptyState.current)?.focus();
+  }, [items]);
 
   const finish = (item: Notification, immediate: boolean) => {
     if (!onDone) return;
+    if (list.current?.contains(document.activeElement))
+      refocusAfter.current = { id: item.id, index: ordered.indexOf(item) };
     if (immediate || prefersReducedMotion()) {
       onDone(item);
       return;
@@ -78,9 +105,7 @@ function NotificationList({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
-    const rows = [
-      ...(list.current?.querySelectorAll<HTMLElement>("[data-notification-row]") ?? []),
-    ];
+    const rows = rowsIn(list.current);
     const index = rows.indexOf(document.activeElement as HTMLElement);
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
@@ -92,11 +117,10 @@ function NotificationList({
     if (event.key.toLowerCase() === "e" && item && !done && onDone) {
       event.preventDefault();
       finish(item, true);
-      requestAnimationFrame(() => rows[Math.min(index + 1, rows.length - 1)]?.focus());
     }
   };
 
-  if (items.length === 0) return <NotificationEmptyState empty={empty} />;
+  if (items.length === 0) return <NotificationEmptyState ref={emptyState} empty={empty} />;
 
   return (
     <ul
@@ -109,7 +133,7 @@ function NotificationList({
       {groups.map((group) => (
         <li key={group.label || "all"} className="contents">
           {group.label ? (
-            <p className="sticky top-0 z-1 bg-popover px-4 pt-2.5 pb-1 text-[0.6875rem] font-medium text-faint">
+            <p className="sticky top-0 z-1 bg-popover px-4 pt-2.5 pb-1 text-2xs font-medium text-faint">
               {group.label}
             </p>
           ) : null}

@@ -41,7 +41,7 @@ function Progress({
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(
-          "h-full w-full flex-1 transition-[translate,transform,background-color] duration-300 ease-(--ease-out) motion-reduce:transition-colors",
+          "h-full w-full flex-1 transition-[translate,transform,background-color] duration-300 ease-(--ease-locus-out) motion-reduce:transition-colors",
           indicatorToneClass[resolvedTone]
         )}
         style={{ transform: `translateX(-${100 - Math.min(percent, 100)}%)` }}

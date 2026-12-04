@@ -31,7 +31,7 @@ export function PagerExample() {
         </span>
         <span
           aria-hidden
-          className="absolute inset-x-0 -bottom-px z-10 h-px origin-left bg-foreground/60 transition-[scale] duration-200 ease-(--ease-out) motion-reduce:transition-none"
+          className="absolute inset-x-0 -bottom-px z-10 h-px origin-left bg-foreground/60 transition-[scale] duration-200 ease-(--ease-locus-out) motion-reduce:transition-none"
           style={{ scale: `${page / pageCount} 1` }}
         />
       </ButtonGroupText>

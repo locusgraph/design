@@ -44,7 +44,7 @@ function PeerMarker({ peers }: { peers: WikiPeer[] }) {
       style={{ background: first.color }}
     >
       <span
-        className="absolute -top-[1.1rem] left-0 rounded-xs rounded-bl-none px-1.5 text-[0.65rem] leading-[1.1rem] font-semibold whitespace-nowrap text-white"
+        className="absolute -top-[1.1rem] left-0 rounded-xs rounded-bl-none px-1.5 text-3xs leading-[1.1rem] font-semibold whitespace-nowrap text-white"
         style={{ background: first.color }}
       >
         {first.name.split(" ")[0]}
@@ -113,7 +113,7 @@ function WikiRow(props: WikiRowProps) {
           onClick={() => handlers.addChild(block)}
           style={{ marginLeft: `${(indent + 1) * 1.6 + 1.6}rem` }}
           className={cn(
-            "block px-0.5 py-[3px] text-left text-[0.95em] text-faint transition-colors duration-150 ease-out locus-focus-ring",
+            "block px-0.5 py-[3px] text-left text-[0.95em] text-faint transition-colors duration-150 ease-locus-out locus-focus-ring",
             `[@media(hover:hover)_and_(pointer:fine)]:hover:text-muted-foreground`
           )}
         >

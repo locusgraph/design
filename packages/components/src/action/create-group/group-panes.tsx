@@ -4,11 +4,11 @@ import { Check as CheckIcon, PencilSimple as PencilIcon } from "@phosphor-icons/
 import type * as React from "react";
 import { cn } from "../../cn";
 import { RollingText } from "../../motion/rolling-text";
-import { type GroupColor, type GroupPerson, initialsOf, personColor } from "./group-parts";
+import { type GroupColor, type GroupPerson, initialsOf, personColor } from "./create-group-parts";
 
 function paneClasses(shown: boolean) {
   return cn(
-    "w-full transition-[opacity,filter,scale] ease-out motion-reduce:transition-opacity",
+    "w-full transition-[opacity,filter,scale] ease-locus-out motion-reduce:transition-opacity",
     shown
       ? "delay-100 duration-200"
       : "pointer-events-none absolute inset-x-0 top-0 scale-[0.99] opacity-0 blur-[2px] duration-150 motion-reduce:scale-100 motion-reduce:blur-none"
@@ -30,7 +30,7 @@ function PersonRow({
         type="button"
         aria-pressed={picked}
         onClick={onToggle}
-        className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left locus-focus-ring-inset transition-colors duration-150 ease-out active:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent/50"
+        className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left locus-focus-ring-inset transition-colors duration-150 ease-locus-out active:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent/50"
       >
         <span
           data-avatar-source={person.id}
@@ -49,14 +49,14 @@ function PersonRow({
         <span
           aria-hidden
           className={cn(
-            "flex size-4.5 shrink-0 items-center justify-center rounded-pill ring-1 transition-[background-color,box-shadow] duration-200 ease-out",
+            "flex size-4.5 shrink-0 items-center justify-center rounded-pill ring-1 transition-[background-color,box-shadow] duration-200 ease-locus-out",
             picked ? "bg-foreground text-background ring-foreground" : "ring-input"
           )}
         >
           <CheckIcon
             weight="bold"
             className={cn(
-              "size-2.5 transition-[opacity,scale,filter] duration-200 ease-out motion-reduce:transition-opacity",
+              "size-2.5 transition-[opacity,scale,filter] duration-200 ease-locus-out motion-reduce:transition-opacity",
               !picked &&
                 "scale-50 opacity-0 blur-[1px] motion-reduce:scale-100 motion-reduce:blur-none"
             )}
@@ -133,7 +133,7 @@ function NamePane(props: NamePaneProps) {
           />
           <span
             aria-hidden
-            className="flex size-control-xs shrink-0 items-center justify-center rounded-pill text-[0.625rem] font-semibold text-foreground/70 transition-[background-color] duration-300 ease-out"
+            className="flex size-control-xs shrink-0 items-center justify-center rounded-pill text-3xs font-semibold text-foreground/70 transition-[background-color] duration-300 ease-locus-out"
             style={{ backgroundColor: colors[color]?.value }}
           >
             <RollingText text={initials} direction={1} />
@@ -149,7 +149,7 @@ function NamePane(props: NamePaneProps) {
               aria-label={swatch.name}
               onClick={() => props.onColorChange(index)}
               className={cn(
-                "size-6 rounded-pill outline-none ring-offset-2 ring-offset-surface transition-[box-shadow,scale] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]",
+                "size-6 rounded-pill outline-none ring-offset-2 ring-offset-surface transition-[box-shadow,scale] duration-200 ease-locus-out focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]",
                 index === color && "ring-1 ring-foreground"
               )}
               style={{ backgroundColor: swatch.value }}

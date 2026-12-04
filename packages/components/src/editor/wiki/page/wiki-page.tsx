@@ -4,9 +4,9 @@ import { cn } from "../../../cn";
 type WikiPageSize = "s" | "m" | "l";
 
 const sizeClasses: Record<WikiPageSize, string> = {
-  s: "text-[14px]",
-  m: "text-[15px]",
-  l: "text-[16.5px]",
+  s: "text-code",
+  m: "text-sm",
+  l: "text-base",
 };
 
 type WikiPageProps = React.ComponentProps<"article"> & {

@@ -36,9 +36,9 @@
   background-clip: text, border-box, border-box;
   transition:
     color var(--hover-ink),
-    background-size 150ms var(--ease-out),
-    scale 150ms var(--ease-out),
-    transform 150ms var(--ease-out);
+    background-size 150ms var(--ease-locus-out),
+    scale 150ms var(--ease-locus-out),
+    transform 150ms var(--ease-locus-out);
 }
 
 :is(.line-link, [data-slot="accordion-label"], [data-slot="marker"] a) {
@@ -128,9 +128,9 @@
       0 var(--line-y);
     transition:
       color var(--hover-ink),
-      background-size 200ms var(--ease-out),
-      scale 150ms var(--ease-out),
-      transform 150ms var(--ease-out);
+      background-size 200ms var(--ease-locus-out),
+      scale 150ms var(--ease-locus-out),
+      transform 150ms var(--ease-locus-out);
   }
 
   :is(
@@ -151,8 +151,8 @@
   transform-origin: right;
   scale: 0 1;
   transition:
-    scale 150ms var(--ease-out),
-    opacity 150ms var(--ease-out);
+    scale 150ms var(--ease-locus-out),
+    opacity 150ms var(--ease-locus-out);
 }
 
 [data-slot="nav-tab"][aria-current="page"]::after,

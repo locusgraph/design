@@ -1,6 +1,7 @@
 "use client";
 
 import { Clock as ClockIcon, FastForward as FastForwardIcon } from "@phosphor-icons/react/ssr";
+import { useIsClient } from "../../client/use-is-client";
 import { cn } from "../../cn";
 import { faceClasses } from "../../motion/morph-tray";
 import { RollingText } from "../../motion/rolling-text";
@@ -15,7 +16,8 @@ type DayClockProps = {
 };
 
 function DayClock({ minutes, look, lapsing, onHold, onRelease }: DayClockProps) {
-  const time = minutes === null ? "--:--" : formatMinutes(minutes);
+  const onClient = useIsClient();
+  const time = minutes === null || !onClient ? "--:--" : formatMinutes(minutes);
   return (
     <button
       type="button"
@@ -42,7 +44,7 @@ function DayClock({ minutes, look, lapsing, onHold, onRelease }: DayClockProps) 
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
         "inline-flex h-control cursor-pointer touch-none items-center gap-2.5 rounded-pill bg-current/8 px-4 text-sm whitespace-nowrap ring-1 ring-current/15 backdrop-blur-md outline-none select-none locus-focus-ring",
-        "transition-[scale] duration-160 ease-(--ease-out) active:scale-[0.97] data-lapsing:scale-[0.97]"
+        "transition-[scale] duration-160 ease-(--ease-locus-out) active:scale-[0.97] data-lapsing:scale-[0.97]"
       )}
     >
       <span className="grid size-4 [&_svg]:size-4">

@@ -25,7 +25,7 @@ const textClasses: Partial<Record<WikiBlockType, string>> = {
   h3: "font-heading text-[1.1em] leading-snug font-semibold",
   quote: "text-[1.04em]",
   code: "font-mono text-[0.86em] leading-[1.55] [tab-size:2] overflow-x-auto [&_code]:bg-transparent [&_code]:p-0",
-  todo: "transition-[color,text-decoration-color] duration-150 ease-out data-checked:text-faint data-checked:line-through data-checked:decoration-faint",
+  todo: "transition-[color,text-decoration-color] duration-150 ease-locus-out data-checked:text-faint data-checked:line-through data-checked:decoration-faint",
 };
 
 const bodyClasses: Partial<Record<WikiBlockType, string>> = {
@@ -53,7 +53,7 @@ const inlineClasses = [
   "[&_::selection]:bg-interactive/20",
 ].join(" ");
 
-const smallControl = `rounded-sm text-faint transition-[background-color,color,scale] duration-150 ease-out locus-focus-ring active:not-disabled:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/6 [@media(hover:hover)_and_(pointer:fine)]:hover:text-muted-foreground`;
+const smallControl = `rounded-sm text-faint transition-[background-color,color,scale] duration-150 ease-locus-out locus-focus-ring active:not-disabled:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/6 [@media(hover:hover)_and_(pointer:fine)]:hover:text-muted-foreground`;
 
 const menuSurface = "z-50 rounded-md border bg-popover p-1 text-popover-foreground";
 

@@ -29,7 +29,7 @@ function nextCover(cover: string) {
 }
 
 const coverAction = cn(
-  "rounded-sm bg-background/85 px-2 py-1 text-xs text-foreground backdrop-blur-sm transition-[background-color,scale] duration-150 ease-out active:scale-[0.97] locus-focus-ring",
+  "rounded-sm bg-background/85 px-2 py-1 text-xs text-foreground backdrop-blur-sm transition-[background-color,scale] duration-150 ease-locus-out active:scale-[0.97] locus-focus-ring",
   `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background`
 );
 
@@ -57,7 +57,7 @@ function WikiPageCover({
       {readOnly || !onCoverChange ? null : (
         <div
           className={cn(
-            "absolute right-4 bottom-3 flex gap-1.5 opacity-0 transition-opacity duration-150 ease-out focus-within:opacity-100 pointer-coarse:opacity-100",
+            "absolute right-4 bottom-3 flex gap-1.5 opacity-0 transition-opacity duration-150 ease-locus-out focus-within:opacity-100 pointer-coarse:opacity-100",
             `[@media(hover:hover)_and_(pointer:fine)]:group-hover/cover:opacity-100`
           )}
         >

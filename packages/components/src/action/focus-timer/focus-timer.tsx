@@ -85,7 +85,7 @@ function FocusTimer({
       <MorphCell shown={active} width="var(--spacing-control)">
         <span
           className={cn(
-            "flex size-control items-center justify-center text-foreground transition-opacity duration-300 ease-out",
+            "flex size-control items-center justify-center text-foreground transition-opacity duration-300 ease-locus-out",
             paused && "opacity-60"
           )}
         >
@@ -97,7 +97,7 @@ function FocusTimer({
           role="timer"
           aria-label={`${formatClock(duration - spent)} left`}
           className={cn(
-            "flex h-control w-[5.25rem] items-center justify-center font-heading text-sm font-medium transition-colors duration-300 ease-out",
+            "flex h-control w-[5.25rem] items-center justify-center font-heading text-sm font-medium transition-colors duration-300 ease-locus-out",
             paused ? "text-muted-foreground" : "text-foreground"
           )}
         >

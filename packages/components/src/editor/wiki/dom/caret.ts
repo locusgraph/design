@@ -49,6 +49,12 @@ function caretOffset(element: HTMLElement) {
   return textNodes(before.cloneContents()).reduce((sum, node) => sum + lengthOf(node), 0);
 }
 
+function plainText(element: HTMLElement) {
+  return textNodes(element)
+    .map((node) => (isLineBreak(node) ? "\n" : (node.textContent ?? "")))
+    .join("");
+}
+
 function textLength(element: HTMLElement) {
   return textNodes(element).reduce((sum, node) => sum + lengthOf(node), 0);
 }
@@ -149,6 +155,7 @@ export {
   caretOffset,
   caretOnEdgeLine,
   caretRect,
+  plainText,
   selectionIn,
   selectRange,
   setCaret,

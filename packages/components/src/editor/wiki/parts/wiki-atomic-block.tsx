@@ -17,7 +17,7 @@ type WikiAtomicBlockProps = {
 
 const linkClasses = cn(
   "-ml-1 inline-flex max-w-full items-center gap-[0.45em] rounded-sm px-1 py-[0.18em] font-medium text-foreground select-none locus-focus-ring",
-  "transition-colors duration-150 ease-out",
+  "transition-colors duration-150 ease-locus-out",
   `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/6 [@media(hover:hover)_and_(pointer:fine)]:[&:hover_[data-slot=wiki-link-title]]:decoration-current`
 );
 

@@ -8,6 +8,7 @@ import {
 import type * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../../action/button";
+import { settled } from "../../client/settled";
 import { cn } from "../../cn";
 import { faceClasses, MorphCell, MorphTray, trayKey } from "../../motion/morph-tray";
 import { RollingText } from "../../motion/rolling-text";
@@ -53,6 +54,7 @@ function InviteField({
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [invalid, setInvalid] = useState(false);
+  const [sending, setSending] = useState(false);
   const [labelRef, closedWidth] = useMeasuredWidth<HTMLSpanElement>();
   const input = useRef<HTMLInputElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -73,13 +75,17 @@ function InviteField({
   }, [sent]);
 
   const send = async () => {
+    if (sending || sent) return;
     if (!valid) {
       setInvalid(true);
       nudge(field.current);
       return;
     }
-    await onInvite?.(email.trim());
-    setSent(true);
+    setSending(true);
+    const delivered = await settled(() => onInvite?.(email.trim()));
+    setSending(false);
+    if (delivered) setSent(true);
+    else nudge(field.current);
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -130,7 +136,7 @@ function InviteField({
             />
             <Button
               size="sm"
-              disabled={!valid && !sent}
+              disabled={!valid || sending || sent}
               onClick={send}
               className="shrink-0 gap-1.5"
             >

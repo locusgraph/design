@@ -50,7 +50,7 @@ function RuleGridCell({
       className={cn(
         "flex min-w-0 flex-col gap-2 bg-card p-6 text-card-foreground ring-1 ring-border",
         interactive &&
-          "transition-colors duration-150 ease-out locus-focus-ring-inset hover:bg-accent/60 active:bg-accent",
+          "transition-colors duration-150 ease-locus-out locus-focus-ring-inset hover:bg-accent/60 active:bg-accent",
         className
       )}
       {...props}

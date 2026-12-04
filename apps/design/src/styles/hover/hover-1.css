@@ -1,7 +1,7 @@
 :root {
-  --hover-ink: 150ms var(--ease-out);
-  --hover-lift: 200ms var(--ease-out);
-  --hover-sweep: 700ms var(--ease-out);
+  --hover-ink: 150ms var(--ease-locus-out);
+  --hover-lift: 200ms var(--ease-locus-out);
+  --hover-sweep: 700ms var(--ease-locus-out);
   --emil-shadow-border-hover: 0 0 0 1px rgb(0 0 0 / 0.14), 0 2px 2px rgb(0 0 0 / 0.04);
 }
 
@@ -85,7 +85,7 @@
 [data-slot="accordion-trigger"] {
   color: var(--emil-ink-2);
   text-decoration-line: none;
-  transition: color 200ms var(--ease-out);
+  transition: color 200ms var(--ease-locus-out);
 }
 
 [data-slot="accordion-trigger"][data-state="open"] {
@@ -124,7 +124,7 @@
   isolation: isolate;
   transition-property: color, box-shadow, transform;
   transition-duration: 200ms, 200ms, 150ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"]:not(.search-pill)::after {

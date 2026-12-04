@@ -38,7 +38,7 @@ function InviteAvatars({
           key={person.id}
           title={person.name}
           className={cn(
-            "flex size-control shrink-0 items-center justify-center rounded-pill text-xs font-medium text-foreground/70 ring-2 ring-surface transition-[margin,opacity,scale,filter] duration-[280ms] ease-out starting:scale-50 starting:opacity-0 starting:blur-[4px] motion-reduce:starting:scale-100 motion-reduce:starting:blur-none",
+            "flex size-control shrink-0 items-center justify-center rounded-pill text-xs font-medium text-foreground/70 ring-2 ring-surface transition-[margin,opacity,scale,filter] duration-[280ms] ease-locus-out starting:scale-50 starting:opacity-0 starting:blur-[4px] motion-reduce:starting:scale-100 motion-reduce:starting:blur-none",
             tints[index % tints.length],
             index > 0 && (open ? "-ml-6" : "-ml-3")
           )}

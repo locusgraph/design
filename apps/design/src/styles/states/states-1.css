@@ -1,7 +1,7 @@
 :root {
   --state-out: 150ms;
   --state-in: 150ms;
-  --state-ease: var(--ease-out);
+  --state-ease: var(--ease-locus-out);
   --state-scale: 0.5;
 }
 

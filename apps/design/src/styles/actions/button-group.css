@@ -27,20 +27,20 @@
 [data-slot="button-group"] > :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="outline"][aria-pressed] {
   transition-property: color, background-color, box-shadow;
   transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot$="-trigger"][data-size]) > svg[data-icon-motion] {
   transition:
-    transform 200ms var(--ease-out),
-    translate 200ms var(--ease-out),
-    rotate 240ms var(--ease-out);
+    transform 200ms var(--ease-locus-out),
+    translate 200ms var(--ease-locus-out),
+    rotate 240ms var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot$="-trigger"][data-size]) .done-swap > span > svg[data-icon-motion] {
   transition-property: scale, transform, translate, rotate;
   transition-duration: var(--state-out), 200ms, 200ms, 240ms;
-  transition-timing-function: var(--state-ease), var(--ease-out), var(--ease-out), var(--ease-out);
+  transition-timing-function: var(--state-ease), var(--ease-locus-out), var(--ease-locus-out), var(--ease-locus-out);
   transition-delay: 0ms, 0ms, 0ms, 0ms;
 }
 
@@ -90,7 +90,7 @@
 }
 
 .rotate-key[data-phase="rotating"] svg[data-icon-motion="turn"] {
-  animation: icon-turn-once 700ms var(--ease-in-out);
+  animation: icon-turn-once 700ms var(--ease-locus-in-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

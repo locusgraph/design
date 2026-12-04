@@ -35,7 +35,7 @@ type CellTileProps = {
 const labelReserve = { width: 112, height: 40 };
 
 const tileMotion =
-  "[transition:left_380ms_var(--ease-drawer),top_380ms_var(--ease-drawer),width_380ms_var(--ease-drawer),height_380ms_var(--ease-drawer),opacity_150ms_ease,scale_160ms_var(--ease-out)] motion-reduce:[transition:opacity_150ms_ease]";
+  "[transition:left_380ms_var(--ease-locus-drawer),top_380ms_var(--ease-locus-drawer),width_380ms_var(--ease-locus-drawer),height_380ms_var(--ease-locus-drawer),opacity_150ms_ease,scale_160ms_var(--ease-locus-out)] motion-reduce:[transition:opacity_150ms_ease]";
 
 function percent(part: number, whole: number) {
   return whole > 0 ? `${(part / whole) * 100}%` : "0%";
@@ -89,7 +89,7 @@ function CellTile({
             {item.icon}
             <span className="truncate">{item.label}</span>
           </span>
-          <span className="font-mono text-[0.6875rem] text-muted-foreground">
+          <span className="font-mono text-2xs text-muted-foreground">
             <RollingText text={valueText} direction={shown.direction} />
           </span>
         </span>
@@ -135,7 +135,7 @@ function CellTile({
     >
       {face}
       {selected ? (
-        <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-pill bg-foreground text-background transition-[scale,opacity,filter] duration-200 ease-(--ease-out) starting:scale-50 starting:opacity-0 starting:blur-[4px] motion-reduce:starting:scale-100 motion-reduce:starting:blur-none">
+        <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-pill bg-foreground text-background transition-[scale,opacity,filter] duration-200 ease-(--ease-locus-out) starting:scale-50 starting:opacity-0 starting:blur-[4px] motion-reduce:starting:scale-100 motion-reduce:starting:blur-none">
           <CheckIcon weight="bold" aria-hidden className="size-2.5" />
         </span>
       ) : null}

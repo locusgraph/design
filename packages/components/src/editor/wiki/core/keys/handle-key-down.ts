@@ -12,6 +12,7 @@ function handleKeyDown(
   element: HTMLDivElement,
   event: React.KeyboardEvent
 ) {
+  if (event.nativeEvent.isComposing || event.keyCode === 229) return;
   if (handleMenuKey(context, block, event)) return;
   if (handleShortcutKey(context, block, element, event)) return;
   if (handleMarkdownPrefix(context, block, element, event)) return;

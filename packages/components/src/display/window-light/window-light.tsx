@@ -63,7 +63,7 @@ function WindowLight({
   const moving = lapsing || gliding;
   const ready = minutes !== null;
   const colorMotion =
-    !moving && "transition-colors duration-[3s] ease-in-out motion-reduce:duration-500";
+    !moving && "transition-colors duration-[3s] ease-locus-in-out motion-reduce:duration-500";
 
   return (
     <div
@@ -77,7 +77,7 @@ function WindowLight({
         ref={box}
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-0 -z-10 overflow-clip transition-opacity duration-[1.2s] ease-out",
+          "pointer-events-none absolute inset-0 -z-10 overflow-clip transition-opacity duration-[1.2s] ease-locus-out",
           !ready && "opacity-0"
         )}
       >

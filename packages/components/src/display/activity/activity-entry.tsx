@@ -13,7 +13,7 @@ function ActivityEntry({ title, href, icon, className, children, ...props }: Act
     <li
       data-slot="activity-entry"
       className={cn(
-        "group/entry relative rounded-lg py-2 pl-3 transition-colors duration-150 ease-out has-focus-visible:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent active:bg-foreground/10",
+        "group/entry relative rounded-lg py-2 pl-3 transition-colors duration-150 ease-locus-out has-focus-visible:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent active:bg-foreground/10",
         className
       )}
       {...props}
@@ -25,7 +25,7 @@ function ActivityEntry({ title, href, icon, className, children, ...props }: Act
       >
         <span
           aria-hidden
-          className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-xs text-foreground/45 transition-colors duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover/entry:text-foreground/80 [&_img]:size-4 [&_svg]:size-4"
+          className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-xs text-foreground/45 transition-colors duration-150 ease-locus-out [@media(hover:hover)_and_(pointer:fine)]:group-hover/entry:text-foreground/80 [&_img]:size-4 [&_svg]:size-4"
         >
           {icon ?? <GlobeIcon weight="bold" />}
         </span>
@@ -51,7 +51,7 @@ function ActivityHighlights({ className, ...props }: React.ComponentProps<"div">
 function ActivityHighlight({ className, children, ...props }: React.ComponentProps<"p">) {
   return (
     <p data-slot="activity-highlight" className={cn("m-0", className)} {...props}>
-      <mark className="box-decoration-clone bg-[color-mix(in_oklch,oklch(0.97_0.17_108)_40%,var(--locus-background))] text-[13px] leading-5 text-foreground">
+      <mark className="box-decoration-clone bg-[color-mix(in_oklch,oklch(0.97_0.17_108)_40%,var(--locus-background))] text-code leading-5 text-foreground">
         {children}
       </mark>
     </p>
@@ -63,7 +63,7 @@ function ActivityPreview({ className, children, ...props }: React.ComponentProps
     <div
       data-slot="activity-preview"
       className={cn(
-        "mt-2 ml-7 aspect-[16/10] overflow-hidden rounded-lg border bg-background transition-colors duration-150 ease-out group-has-focus-visible/entry:border-foreground/20 [@media(hover:hover)_and_(pointer:fine)]:group-hover/entry:border-foreground/20 [&_img]:size-full [&_img]:object-cover",
+        "mt-2 ml-7 aspect-[16/10] overflow-hidden rounded-lg border bg-background transition-colors duration-150 ease-locus-out group-has-focus-visible/entry:border-foreground/20 [@media(hover:hover)_and_(pointer:fine)]:group-hover/entry:border-foreground/20 [&_img]:size-full [&_img]:object-cover",
         className
       )}
       {...props}

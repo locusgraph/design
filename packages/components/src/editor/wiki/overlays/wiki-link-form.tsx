@@ -33,7 +33,7 @@ function WikiLinkForm({ range, onDone }: WikiLinkFormProps) {
         onKeyDown={(event) => event.key === "Escape" && onDone()}
         placeholder="Paste a link…"
         aria-label="Link URL"
-        className="h-7 w-56 rounded-sm border bg-background px-2 text-[0.82rem] outline-none focus-visible:border-ring"
+        className="h-7 w-56 rounded-sm border bg-background px-2 text-code outline-none focus-visible:border-ring"
       />
       <Button type="submit" size="xs" variant="ghost">
         Link

@@ -59,7 +59,7 @@ function SlidingIndicator({
       aria-hidden
       data-slot="sliding-indicator"
       className={cn(
-        "pointer-events-none absolute top-0 left-0 -z-10 rounded-pill bg-foreground/10 opacity-0 data-ready:[transition:transform_240ms_var(--ease-in-out),width_240ms_var(--ease-in-out),height_240ms_var(--ease-in-out),opacity_150ms_var(--ease-out)] motion-reduce:transition-none",
+        "pointer-events-none absolute top-0 left-0 -z-10 rounded-pill bg-foreground/10 opacity-0 data-ready:[transition:transform_240ms_var(--ease-locus-in-out),width_240ms_var(--ease-locus-in-out),height_240ms_var(--ease-locus-in-out),opacity_150ms_var(--ease-locus-out)] motion-reduce:transition-none",
         className
       )}
     />

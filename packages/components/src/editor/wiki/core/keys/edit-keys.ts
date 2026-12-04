@@ -55,7 +55,19 @@ function handleBackspace(context: WikiHandlerContext, block: WikiBlock, element:
   else mergeIntoPrevious(context, block, element);
 }
 
+const embedTypes = new Set(["pages", "link", "video"]);
+
 function handleDelete(context: WikiHandlerContext, block: WikiBlock, element: HTMLDivElement) {
+  const doc = context.store.docRef.current;
+  const following = doc[indexOf(context.store, block.id) + 1];
+  if (following?.type === "divider") {
+    context.store.commit(
+      doc.filter((item) => item.id !== following.id),
+      { structural: true, focus: { id: block.id, at: textLength(element) } }
+    );
+    return true;
+  }
+  if (following && embedTypes.has(following.type)) return true;
   const next = visibleNeighbour(context, block.id, 1);
   if (!next) return false;
   const at = textLength(element);

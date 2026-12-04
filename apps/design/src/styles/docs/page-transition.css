@@ -60,15 +60,15 @@
 
 :root[data-page-switching]::view-transition-old(docs-page),
 :root[data-page-switching]::view-transition-old(docs-aside) {
-  animation: page-leave 120ms var(--ease-out) both;
+  animation: page-leave 120ms var(--ease-locus-out) both;
 }
 
 :root[data-page-switching]::view-transition-new(docs-page) {
-  animation: page-arrive 240ms var(--ease-out) both;
+  animation: page-arrive 240ms var(--ease-locus-out) both;
 }
 
 :root[data-page-switching]::view-transition-new(docs-aside) {
-  animation: page-arrive 240ms var(--ease-out) 40ms both;
+  animation: page-arrive 240ms var(--ease-locus-out) 40ms both;
 }
 
 :root[data-page-switching="forward"]::view-transition-old(docs-page) {

@@ -1,14 +1,14 @@
 [data-slot="switch"] {
   transition-property: background-color, box-shadow, border-color;
   transition-duration: 200ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 [data-slot="switch-thumb"] {
   transition:
-    translate 200ms var(--ease-out),
-    width 150ms var(--ease-out),
-    margin 150ms var(--ease-out);
+    translate 200ms var(--ease-locus-out),
+    width 150ms var(--ease-locus-out),
+    margin 150ms var(--ease-locus-out);
 }
 
 [data-slot="switch"]:not(:disabled):active [data-slot="switch-thumb"] {
@@ -21,8 +21,8 @@
 
 [data-slot="slider-thumb"] {
   transition:
-    box-shadow 200ms var(--ease-out),
-    scale 150ms var(--ease-out);
+    box-shadow 200ms var(--ease-locus-out),
+    scale 150ms var(--ease-locus-out);
 }
 
 [data-slot="slider-thumb"]:active {
@@ -33,7 +33,7 @@
 [data-slot="select-trigger"] > svg:last-child,
 [data-slot="combobox-trigger-icon"],
 [data-slot="native-select-icon"] {
-  transition: rotate 200ms var(--ease-out);
+  transition: rotate 200ms var(--ease-locus-out);
 }
 
 [data-slot="select-trigger"][data-state="open"] > svg:last-child,
@@ -42,7 +42,7 @@
 }
 
 [data-slot="progress-indicator"] {
-  transition: transform 300ms var(--ease-out);
+  transition: transform 300ms var(--ease-locus-out);
 }
 
 [data-slot="tabs-trigger"][data-state="active"] {
@@ -51,23 +51,23 @@
 
 :is([data-slot="pagination-link"], [data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[data-active="true"],
 [data-slot="pagination-link"][aria-current="page"] {
-  animation: state-fade 200ms var(--ease-out);
+  animation: state-fade 200ms var(--ease-locus-out);
 }
 
 [data-slot="avatar-image"] {
-  animation: state-fade 240ms var(--ease-out);
+  animation: state-fade 240ms var(--ease-locus-out);
 }
 
 :is([data-slot="field-error"], [data-slot="form-message"]) {
-  animation: locus-child-in var(--child-in, 240ms var(--ease-out)) both;
+  animation: locus-child-in var(--child-in, 240ms var(--ease-locus-out)) both;
 }
 
 :is([data-slot="memorized-item"], [data-slot="memory-review-item"], [data-slot="block-action-outcome"], [data-slot="waitlist-success"], [data-slot="decision-summary"]) {
-  animation: state-fade 240ms var(--ease-out);
+  animation: state-fade 240ms var(--ease-locus-out);
 }
 
 [data-slot="memorized-item"][data-status] {
   transition:
-    opacity 200ms var(--ease-out),
-    color 200ms var(--ease-out);
+    opacity 200ms var(--ease-locus-out),
+    color 200ms var(--ease-locus-out);
 }

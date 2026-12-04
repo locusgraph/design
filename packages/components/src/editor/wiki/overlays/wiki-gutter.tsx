@@ -45,7 +45,7 @@ function WikiGutter({ block, handlers, columns }: WikiGutterProps) {
     <div
       contentEditable={false}
       className={cn(
-        "absolute right-full flex gap-px pr-1 opacity-0 transition-opacity duration-150 ease-out select-none pointer-coarse:hidden",
+        "absolute right-full flex gap-px pr-1 opacity-0 transition-opacity duration-150 ease-locus-out select-none pointer-coarse:hidden",
         "group-focus-within/row:opacity-60 has-data-[state=open]:opacity-100",
         `[@media(hover:hover)_and_(pointer:fine)]:group-hover/row:opacity-100`,
         gutterOffset[block.type] ?? "top-[0.2em]"
@@ -125,7 +125,7 @@ function WikiGutter({ block, handlers, columns }: WikiGutterProps) {
             <DropdownMenuItem key={kind.type} onSelect={() => handlers.turnInto(block, kind.type)}>
               <span
                 aria-hidden
-                className="grid size-5 shrink-0 place-items-center rounded-xs border bg-background text-[0.6rem] font-semibold text-muted-foreground"
+                className="grid size-5 shrink-0 place-items-center rounded-xs border bg-background text-3xs font-semibold text-muted-foreground"
               >
                 {kind.glyph}
               </span>

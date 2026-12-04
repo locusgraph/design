@@ -34,7 +34,7 @@ function MenubarTrigger({
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex items-center px-2 py-1 text-sm font-medium select-none transition-[color,background-color] duration-150 ease-out locus-focus-ring-inset [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        "flex items-center px-2 py-1 text-sm font-medium select-none transition-[color,background-color] duration-150 ease-locus-out locus-focus-ring-inset [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
         className
       )}
       {...props}

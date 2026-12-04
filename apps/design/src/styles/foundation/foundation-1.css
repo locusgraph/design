@@ -34,9 +34,9 @@ html {
 }
 
 :root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-locus-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-locus-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-locus-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :is(
@@ -56,7 +56,7 @@ html {
     [data-slot="navigation-menu-viewport"],
     [data-slot="navigation-menu-content"]
   ) {
-  --tw-ease: var(--ease-out);
+  --tw-ease: var(--ease-locus-out);
 }
 
 :is(
@@ -69,8 +69,8 @@ html {
 }
 
 [data-slot="sheet-content"] {
-  --tw-ease: var(--ease-drawer);
-  transition-timing-function: var(--ease-drawer);
+  --tw-ease: var(--ease-locus-drawer);
+  transition-timing-function: var(--ease-locus-drawer);
 }
 
 [data-slot="sheet-content"][data-state="open"] {
@@ -99,7 +99,7 @@ html {
 }
 
 [data-slot="navigation-menu-trigger"] > svg {
-  transition: rotate 200ms var(--ease-out);
+  transition: rotate 200ms var(--ease-locus-out);
 }
 
 [data-slot="dialog-content"]:has([cmdk-root]),
@@ -110,7 +110,7 @@ body:has([data-slot="dialog-content"] [cmdk-root]) [data-slot="dialog-overlay"] 
 [data-slot="switch"] {
   transition-property: background-color, border-color, box-shadow;
   transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 [data-slot="accordion-trigger"] {
@@ -120,7 +120,7 @@ body:has([data-slot="dialog-content"] [cmdk-root]) [data-slot="dialog-overlay"] 
 [data-slot="progress-indicator"] {
   transition-property: transform, translate;
   transition-duration: 300ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 [data-slot="navigation-menu-link"] {
@@ -137,12 +137,12 @@ body:has([data-slot="dialog-content"] [cmdk-root]) [data-slot="dialog-overlay"] 
 
 [data-slot="sidebar-container"],
 [data-slot="sidebar-gap"] {
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot="toggle"], [data-slot="tabs-trigger"]) {
   transition-property: color, background-color, border-color, box-shadow, transform, scale;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 :is([data-slot="button"], [data-slot="toggle"], [data-slot="tabs-trigger"]):active:not(

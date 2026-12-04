@@ -8,7 +8,7 @@ import {
   initialsOf,
   personColor,
   prefersReducedMotion,
-} from "./group-parts";
+} from "./create-group-parts";
 
 function centreOf(rect: DOMRect) {
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
@@ -104,7 +104,7 @@ function HeaderAvatar({
       data-avatar-chip={person.id}
       title={person.name}
       className={cn(
-        "flex size-control-xs shrink-0 items-center justify-center rounded-pill text-[0.625rem] font-semibold text-foreground/70 ring-2 ring-surface",
+        "flex size-control-xs shrink-0 items-center justify-center rounded-pill text-3xs font-semibold text-foreground/70 ring-2 ring-surface",
         index > 0 && "-ml-2"
       )}
       style={{ backgroundColor: personColor(person), zIndex: index + 1 }}

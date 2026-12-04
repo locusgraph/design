@@ -7,7 +7,7 @@ const cellSize = 4;
 const twinkleShare = 0.05;
 const noReserve = { width: 0, height: 0 };
 
-type CellOrder = { columns: number; rows: number; open: number; order: Uint16Array };
+type CellOrder = { columns: number; rows: number; open: number; order: Uint32Array };
 type Reserve = { width: number; height: number };
 
 function noiseAt(seed: number, index: number) {
@@ -32,7 +32,7 @@ function orderCells(seed: number, columns: number, rows: number, reserve: Reserv
   const sorted = Array.from({ length: count }, (_, index) => index).sort(
     (first, second) => (ranks[first] ?? 0) - (ranks[second] ?? 0)
   );
-  return { columns, rows, open, order: Uint16Array.from(sorted) };
+  return { columns, rows, open, order: Uint32Array.from(sorted) };
 }
 
 function easeOutQuart(progress: number) {

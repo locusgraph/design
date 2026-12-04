@@ -4,7 +4,6 @@ import { createBlock, indentOf } from "../model/blocks";
 import { calloutEmoji } from "../model/kinds";
 import type { WikiBlock, WikiBlockType, WikiVideo } from "../model/types";
 import { elementOf, visibleNeighbour, type WikiHandlerContext } from "./handler-context";
-import { handleInput, handlePaste } from "./input";
 import { handleKeyDown } from "./keys/handle-key-down";
 import {
   addChild,
@@ -16,6 +15,7 @@ import {
   removeBlock,
   turnInto,
 } from "./operations";
+import { handleInput, handlePaste } from "./wiki-input";
 
 type DropTarget = { id: string; position: "before" | "after" };
 

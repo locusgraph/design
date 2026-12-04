@@ -41,7 +41,7 @@ function WikiIconPicker({
           aria-label="Change page icon"
           disabled={disabled}
           className={cn(
-            "grid size-[1.6em] shrink-0 place-items-center rounded-md text-[1.75em] leading-none transition-[background-color,scale] duration-150 ease-out active:not-disabled:scale-[0.97] locus-focus-ring",
+            "grid size-[1.6em] shrink-0 place-items-center rounded-md text-[1.75em] leading-none transition-[background-color,scale] duration-150 ease-locus-out active:not-disabled:scale-[0.97] locus-focus-ring",
             `[@media(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-accent`,
             !icon && "text-[1.2em] text-faint",
             className
@@ -70,7 +70,7 @@ function WikiIconPicker({
               aria-pressed={option === icon}
               onClick={() => pick(option)}
               className={cn(
-                "grid aspect-square place-items-center rounded-sm text-xl transition-[background-color,scale] duration-150 ease-out active:scale-[0.97] aria-pressed:bg-accent locus-focus-ring",
+                "grid aspect-square place-items-center rounded-sm text-xl transition-[background-color,scale] duration-150 ease-locus-out active:scale-[0.97] aria-pressed:bg-accent locus-focus-ring",
                 `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent`
               )}
             >

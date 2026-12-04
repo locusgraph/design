@@ -63,7 +63,7 @@ function WikiRowMarker({ block, handlers, number, readOnly }: WikiRowMarkerProps
             weight="fill"
             aria-hidden
             className={cn(
-              "size-3 transition-[rotate] duration-150 ease-(--ease-out) motion-reduce:transition-none",
+              "size-3 transition-[rotate] duration-150 ease-(--ease-locus-out) motion-reduce:transition-none",
               block.open && "rotate-90"
             )}
           />

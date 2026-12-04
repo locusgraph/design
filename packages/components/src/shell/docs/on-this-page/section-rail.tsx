@@ -58,7 +58,7 @@ function SectionRail({
       data-placement={placement}
       data-visible={visible}
       className={cn(
-        "pointer-events-none z-30 flex w-[170px] items-start gap-[12px] transition-[opacity,translate] duration-220 ease-[ease-out] motion-reduce:transition-opacity",
+        "pointer-events-none z-30 flex w-[170px] items-start gap-[12px] transition-[opacity,translate] duration-220 ease-[ease-locus-out] motion-reduce:transition-opacity",
         isFixed && "fixed top-[calc(50%-64px)] -translate-y-1/2",
         placement === "left" && "left-[20px]",
         placement === "right" && "right-[20px] flex-row-reverse text-right",
@@ -84,7 +84,7 @@ function SectionRail({
                 onBlur={() => setPreviewIndex(null)}
                 className="group/pill -mx-[8px] flex px-[8px] locus-focus-ring"
               >
-                <span className="relative block h-[18px] w-[4px] overflow-hidden rounded-pill bg-foreground/15 transition-[scale,background-color] duration-150 ease-out group-hover/pill:scale-x-150 group-hover/pill:bg-foreground/30 group-focus-visible/pill:scale-x-150 group-active/pill:scale-y-90 motion-reduce:scale-100">
+                <span className="relative block h-[18px] w-[4px] overflow-hidden rounded-pill bg-foreground/15 transition-[scale,background-color] duration-150 ease-locus-out group-hover/pill:scale-x-150 group-hover/pill:bg-foreground/30 group-focus-visible/pill:scale-x-150 group-active/pill:scale-y-90 motion-reduce:scale-100">
                   <span
                     className={cn(
                       "absolute inset-0 origin-top [transition:scale_120ms_linear,background-color_200ms_ease-out]",

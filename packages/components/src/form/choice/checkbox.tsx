@@ -10,7 +10,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer size-4 shrink-0 rounded-sm border border-faint shadow-xs transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-out outline-none active:not-disabled:scale-[0.97]",
+        "peer size-4 shrink-0 rounded-sm border border-faint shadow-xs transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-locus-out outline-none active:not-disabled:scale-[0.97]",
         "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground",
         "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground",
         "locus-label-hover:data-[state=unchecked]:border-foreground/75 locus-label-hover:data-[state=unchecked]:bg-foreground/5",
@@ -22,7 +22,7 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="group/indicator flex items-center justify-center text-current transition-[opacity,scale] duration-150 ease-(--ease-out) starting:scale-50 starting:opacity-0 motion-reduce:starting:scale-100"
+        className="group/indicator flex items-center justify-center text-current transition-[opacity,scale] duration-150 ease-(--ease-locus-out) starting:scale-50 starting:opacity-0 motion-reduce:starting:scale-100"
       >
         <CheckIcon
           weight="bold"

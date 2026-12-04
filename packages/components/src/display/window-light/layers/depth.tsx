@@ -40,7 +40,7 @@ function WallFade({ look, narrow, moving }: { look: DayLook; narrow: boolean; mo
     <div
       className={cn(
         "absolute inset-0 bg-current",
-        !moving && "transition-colors duration-[3s] ease-in-out"
+        !moving && "transition-colors duration-[3s] ease-locus-in-out"
       )}
       style={{ color: look.lit, maskImage: fade, WebkitMaskImage: fade }}
     />

@@ -13,8 +13,8 @@ import { faceClasses, MorphCell, trayKey } from "../../motion/morph-tray";
 import { RollingText } from "../../motion/rolling-text";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
 import { Button } from "../button";
+import { type GroupPerson, type GroupStep, stepTitles } from "./create-group-parts";
 import { GroupAvatars } from "./group-avatars";
-import { type GroupPerson, type GroupStep, stepTitles } from "./group-parts";
 
 type GroupHeaderProps = {
   step: GroupStep;
@@ -44,13 +44,13 @@ function GroupHeader({
   return (
     <div
       className={cn(
-        "flex items-center transition-shadow duration-300 ease-out",
+        "flex items-center transition-shadow duration-300 ease-locus-out",
         open && "shadow-[inset_0_-1px_0_var(--locus-border)]"
       )}
     >
       <div
         className={cn(
-          "relative flex h-control min-w-0 flex-1 items-center gap-2 pr-2 pl-4 font-heading text-sm font-medium text-foreground transition-colors duration-150 ease-out",
+          "relative flex h-control min-w-0 flex-1 items-center gap-2 pr-2 pl-4 font-heading text-sm font-medium text-foreground transition-colors duration-150 ease-locus-out",
           !open &&
             "has-[>button:active:not(:disabled)]:bg-accent [@media(hover:hover)_and_(pointer:fine)]:has-[>button:hover:not(:disabled)]:bg-accent dark:[@media(hover:hover)_and_(pointer:fine)]:has-[>button:hover:not(:disabled)]:bg-accent/50"
         )}

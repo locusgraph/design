@@ -18,7 +18,7 @@ const menuWidth = 288;
 
 const glyphClasses: Record<WikiMenu["kind"], string> = {
   slash: "size-9 rounded-sm border bg-background text-xs font-semibold text-muted-foreground",
-  person: "size-6 rounded-pill bg-muted text-[0.6rem] font-semibold text-muted-foreground",
+  person: "size-6 rounded-pill bg-muted text-3xs font-semibold text-muted-foreground",
   page: "size-6 text-base",
 };
 

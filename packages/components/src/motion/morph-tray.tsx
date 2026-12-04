@@ -31,10 +31,10 @@ type MorphCellProps = React.ComponentProps<"span"> & {
 
 const cellMotion = {
   shown:
-    "[transition:width_320ms_var(--ease-drawer),opacity_220ms_var(--ease-out)_90ms,filter_220ms_var(--ease-out)_90ms,scale_220ms_var(--ease-out)_90ms]",
-  late: "[transition:width_320ms_var(--ease-drawer),opacity_220ms_var(--ease-out)_150ms,filter_220ms_var(--ease-out)_150ms,scale_220ms_var(--ease-out)_150ms]",
+    "[transition:width_320ms_var(--ease-locus-drawer),opacity_220ms_var(--ease-locus-out)_90ms,filter_220ms_var(--ease-locus-out)_90ms,scale_220ms_var(--ease-locus-out)_90ms]",
+  late: "[transition:width_320ms_var(--ease-locus-drawer),opacity_220ms_var(--ease-locus-out)_150ms,filter_220ms_var(--ease-locus-out)_150ms,scale_220ms_var(--ease-locus-out)_150ms]",
   hidden:
-    "[transition:width_320ms_var(--ease-drawer),opacity_120ms_var(--ease-out),filter_120ms_var(--ease-out),scale_120ms_var(--ease-out)]",
+    "[transition:width_320ms_var(--ease-locus-drawer),opacity_120ms_var(--ease-locus-out),filter_120ms_var(--ease-locus-out),scale_120ms_var(--ease-locus-out)]",
 };
 
 function MorphCell({ shown, width, spaced, late, className, style, ...props }: MorphCellProps) {
@@ -59,7 +59,7 @@ function MorphCell({ shown, width, spaced, late, className, style, ...props }: M
 
 function faceClasses(shown: boolean) {
   return cn(
-    "col-start-1 row-start-1 transition-[opacity,filter,scale] ease-out motion-reduce:transition-opacity",
+    "col-start-1 row-start-1 transition-[opacity,filter,scale] ease-locus-out motion-reduce:transition-opacity",
     shown ? "delay-75 duration-200" : "duration-150",
     !shown &&
       "pointer-events-none scale-[0.96] opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-none"

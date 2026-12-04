@@ -12,7 +12,7 @@ import { Spinner } from "../../display/status/spinner";
 type Status = "idle" | "working" | "done" | "error";
 
 const iconLayer =
-  "col-start-1 row-start-1 flex items-center justify-center transition-[opacity,scale,filter] duration-150 ease-out motion-reduce:transition-opacity";
+  "col-start-1 row-start-1 flex items-center justify-center transition-[opacity,scale,filter] duration-150 ease-locus-out motion-reduce:transition-opacity";
 const iconHidden = "scale-50 opacity-0 blur-[2px] motion-reduce:scale-100 motion-reduce:blur-none";
 
 function StatusIcon({ status, icon }: { status: Status; icon?: React.ReactNode }) {

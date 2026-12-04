@@ -50,7 +50,7 @@ function SelectTrigger({
       data-size={size}
       data-select-variant={variant}
       className={cn(
-        "group/select-trigger flex w-fit items-center justify-between gap-2 py-2 text-sm whitespace-nowrap transition-[color,background-color,box-shadow,scale] duration-150 ease-out outline-none active:not-disabled:scale-[0.97] focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "group/select-trigger flex w-fit items-center justify-between gap-2 py-2 text-sm whitespace-nowrap transition-[color,background-color,box-shadow,scale] duration-150 ease-locus-out outline-none active:not-disabled:scale-[0.97] focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-[placeholder]:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-2 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         triggerVariants[variant],
         className
       )}
@@ -59,7 +59,7 @@ function SelectTrigger({
       {label ? (
         <span
           data-slot="select-trigger-label"
-          className="font-normal text-muted-foreground transition-[opacity,filter] duration-150 ease-out group-data-[state=open]/select-trigger:opacity-0 group-data-[state=open]/select-trigger:blur-xs"
+          className="font-normal text-muted-foreground transition-[opacity,filter] duration-150 ease-locus-out group-data-[state=open]/select-trigger:opacity-0 group-data-[state=open]/select-trigger:blur-xs"
         >
           {label}
         </span>
@@ -78,7 +78,7 @@ function SelectTrigger({
 
 const contentVariants = {
   default: "rounded-md",
-  pill: "rounded-[min(var(--radius-pill),calc(var(--spacing-control)/2+0.25rem))] shadow-[0_1px_1px_color-mix(in_oklch,var(--locus-foreground)_4%,transparent),0_12px_32px_-12px_color-mix(in_oklch,var(--locus-foreground)_18%,transparent)]",
+  pill: "rounded-[min(var(--radius-pill),calc(var(--spacing-control)/2+0.25rem))]",
 };
 
 function SelectContent({

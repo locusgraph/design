@@ -45,7 +45,9 @@ function handleShortcutKey(
   if (key === "e") return run(() => toggleInlineCode(element));
   if (event.shiftKey && key === "s") return run(() => document.execCommand("strikeThrough"));
   if (key === "d") return run(() => duplicateBlock(context.store, block.id));
-  const heading = event.altKey ? headingByDigit[Number(event.key)] : undefined;
+  const heading = event.altKey
+    ? headingByDigit[Number(/^Digit(\d)$/.exec(event.code)?.[1])]
+    : undefined;
   if (heading) return run(() => turnInto(context.store, block.id, heading));
   return false;
 }

@@ -143,8 +143,8 @@ function Foliage({ look, size, moving }: { look: DayLook; size: Size; moving: bo
           "absolute inset-0",
           !moving &&
             (leafy > 0
-              ? "transition-opacity duration-1000 ease-out"
-              : "transition-opacity duration-500 ease-out")
+              ? "transition-opacity duration-1000 ease-locus-out"
+              : "transition-opacity duration-500 ease-locus-out")
         )}
         style={{ opacity: leafy }}
       >

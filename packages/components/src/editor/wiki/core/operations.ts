@@ -91,10 +91,9 @@ function moveBlock(store: WikiStore, id: string, targetId: string, position: "be
   const chunk = doc.slice(index, subtreeEnd(doc, index));
   if (chunk.some((block) => block.id === targetId)) return;
   const rest = [...doc.slice(0, index), ...doc.slice(index + chunk.length)];
-  let target = rest.findIndex((block) => block.id === targetId);
-  if (position === "after") target = subtreeEnd(rest, target);
-  const anchor = rest[position === "after" ? target - 1 : target];
-  const shift = indentOf(anchor) - indentOf(chunk[0]);
+  const anchorIndex = rest.findIndex((block) => block.id === targetId);
+  const target = position === "after" ? subtreeEnd(rest, anchorIndex) : anchorIndex;
+  const shift = indentOf(rest[anchorIndex]) - indentOf(chunk[0]);
   const moved = chunk.map((block) => ({ ...block, indent: Math.max(0, indentOf(block) + shift) }));
   store.commit([...rest.slice(0, target), ...moved, ...rest.slice(target)], { structural: true });
 }

@@ -91,7 +91,7 @@ function WikiSelectionToolbar({ root }: { root: React.RefObject<HTMLDivElement |
       }}
       className={cn(
         menuSurface,
-        "fixed flex -translate-x-1/2 -translate-y-[calc(100%+8px)] items-center gap-px p-0.5 transition-opacity duration-150 ease-out starting:opacity-0 motion-reduce:transition-none"
+        "fixed flex -translate-x-1/2 -translate-y-[calc(100%+8px)] items-center gap-px p-0.5 transition-opacity duration-150 ease-locus-out starting:opacity-0 motion-reduce:transition-none"
       )}
     >
       {linking ? (

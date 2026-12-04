@@ -14,7 +14,7 @@ type RailCaptionProps = {
 };
 
 const rollClassName =
-  "absolute inset-0 transition-[opacity,translate,color] duration-200 ease-[ease-out] motion-reduce:translate-y-0";
+  "absolute inset-0 transition-[opacity,translate,color] duration-200 ease-[ease-locus-out] motion-reduce:translate-y-0";
 
 function rollPosition(index: number, shownIndex: number) {
   return cn(
@@ -118,7 +118,7 @@ function RailCaption({
         ))}
       </div>
       {showReadingTime && (
-        <div className="flex h-4 items-center gap-[5px] text-[11px] text-muted-foreground tabular-nums in-data-[placement=right]:flex-row-reverse">
+        <div className="flex h-4 items-center gap-[5px] text-2xs text-muted-foreground tabular-nums in-data-[placement=right]:flex-row-reverse">
           <ReadingClock readFraction={readFraction} minutesLeft={minutesLeft} />
           <div className="relative h-4 min-w-0 flex-1 overflow-hidden">
             {steps.map((minutes, index) => (

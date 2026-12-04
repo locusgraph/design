@@ -1,5 +1,5 @@
 import type * as React from "react";
-import { caretOffset, splitAtCaret, textBeforeCaret } from "../dom/caret";
+import { caretOffset, plainText, splitAtCaret, textBeforeCaret } from "../dom/caret";
 import { applyClosedMark, isEmptyElement } from "../dom/inline-marks";
 import { createBlock } from "../model/blocks";
 import { sanitizeHtml } from "../model/html";
@@ -44,7 +44,7 @@ function followMenu(context: WikiHandlerContext, element: HTMLElement) {
     return;
   }
   const skip = menu.kind === "page" ? (menu.asBlock ? 0 : 2) : 1;
-  const query = (element.textContent ?? "").slice(menu.start + skip, caret);
+  const query = plainText(element).slice(menu.start + skip, caret);
   if (query.length > 24 || query.includes("\n") || /\s\s$/.test(query)) context.menu.close();
   else context.menu.update({ ...menu, query, index: 0 });
 }

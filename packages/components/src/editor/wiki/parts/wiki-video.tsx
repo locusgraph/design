@@ -51,7 +51,7 @@ function WikiVideoPlayer({ video, title = "YouTube video" }: { video: WikiVideo;
           <span
             aria-hidden
             className={cn(
-              "absolute top-1/2 left-1/2 grid size-14 -translate-1/2 place-items-center rounded-pill bg-background/90 text-foreground ring-1 ring-foreground/10 transition-[scale] duration-150 ease-out group-active/poster:scale-[0.97]",
+              "absolute top-1/2 left-1/2 grid size-14 -translate-1/2 place-items-center rounded-pill bg-background/90 text-foreground ring-1 ring-foreground/10 transition-[scale] duration-150 ease-locus-out group-active/poster:scale-[0.97]",
               `[@media(hover:hover)_and_(pointer:fine)]:group-hover/poster:bg-background`
             )}
           >

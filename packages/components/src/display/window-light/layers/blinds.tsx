@@ -26,13 +26,14 @@ function Blinds({ look, size, moving }: { look: DayLook; size: Size; moving: boo
   const reach = look.open * 10 + (0.5 - look.sweep) * 6;
   const slatMotion = moving
     ? undefined
-    : "[transition:top_0.5s_var(--ease-in-out),left_0.5s_var(--ease-in-out),height_0.5s_var(--ease-in-out),color_3s_ease-in-out] motion-reduce:transition-none";
+    : "[transition:top_0.5s_var(--ease-locus-in-out),left_0.5s_var(--ease-locus-in-out),height_0.5s_var(--ease-locus-in-out),color_3s_ease-in-out] motion-reduce:transition-none";
   return (
     <>
       <div
         className={cn(
           "absolute top-0 left-0 h-0 w-[100cqw] [perspective:50cqw]",
-          !moving && "transition-transform duration-[1.2s] ease-out motion-reduce:transition-none"
+          !moving &&
+            "transition-transform duration-[1.2s] ease-locus-out motion-reduce:transition-none"
         )}
         style={{ transform: `rotate(${swing}deg) translateX(${reach}cqw)` }}
       >
@@ -63,7 +64,7 @@ function Blinds({ look, size, moving }: { look: DayLook; size: Size; moving: boo
       <div
         className={cn(
           "absolute top-0 right-[30cqw] h-full w-6 blur-[6px]",
-          !moving && "transition-colors duration-[3s] ease-in-out"
+          !moving && "transition-colors duration-[3s] ease-locus-in-out"
         )}
         style={{ backgroundColor: look.shade }}
       />

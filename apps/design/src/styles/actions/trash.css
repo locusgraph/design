@@ -9,8 +9,8 @@
 .trash-lid {
   transform-origin: 216px 60px;
   transition:
-    rotate 200ms var(--ease-out),
-    translate 200ms var(--ease-out);
+    rotate 200ms var(--ease-locus-out),
+    translate 200ms var(--ease-locus-out);
 }
 
 .trash-paper {

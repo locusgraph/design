@@ -144,7 +144,7 @@ function NotificationCenter({
                 <ToggleGroupItem key={option.value} value={option.value} className="flex-1">
                   {option.label}
                   {count > 0 ? (
-                    <span className="ml-1.5 text-[0.6875rem] text-muted-foreground tabular-nums">
+                    <span className="ml-1.5 text-2xs text-muted-foreground tabular-nums">
                       {count}
                     </span>
                   ) : null}
@@ -170,7 +170,7 @@ function NotificationCenter({
         />
       </div>
       {footer !== undefined || hints ? (
-        <div className="flex items-center justify-between gap-2 border-t px-4 py-2 text-[0.6875rem] text-faint">
+        <div className="flex items-center justify-between gap-2 border-t px-4 py-2 text-2xs text-faint">
           {hints ? (
             <span className="flex items-center gap-1">
               <Kbd>↑</Kbd>

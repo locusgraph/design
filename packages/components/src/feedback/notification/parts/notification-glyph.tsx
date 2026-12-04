@@ -38,7 +38,7 @@ function NotificationGlyph({ item }: { item: Notification }) {
   return (
     <Avatar className="size-7">
       {item.actor.avatar ? <AvatarImage src={item.actor.avatar} alt="" /> : null}
-      <AvatarFallback className="text-[0.625rem]">
+      <AvatarFallback className="text-3xs">
         {item.actor.initials ?? initialsOf(item.actor.name)}
       </AvatarFallback>
     </Avatar>

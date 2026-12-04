@@ -37,7 +37,7 @@
   box-shadow: var(--emil-shadow-border-small);
   transition-property: color, box-shadow;
   transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
+  transition-timing-function: var(--ease-locus-out);
 }
 
 :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not(
@@ -72,8 +72,8 @@
   font-size: 14px;
   color: var(--emil-ink-2);
   transition:
-    color 150ms var(--ease-out),
-    background-color 150ms var(--ease-out);
+    color 150ms var(--ease-locus-out),
+    background-color 150ms var(--ease-locus-out);
 }
 
 [data-slot="docs-sidebar"] a[aria-current="page"] {

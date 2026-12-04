@@ -1,21 +1,23 @@
 "use client";
 
 import type * as React from "react";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
+import { settled } from "../../client/settled";
 import { cn } from "../../cn";
 import { trayRule } from "../../motion/morph-tray";
 import { useMeasuredHeight } from "../../motion/use-measured-height";
 import { useMeasuredWidth } from "../../motion/use-measured-width";
-import { flyBackToRow } from "./group-avatars";
-import { GroupFooter, GroupHeader } from "./group-bars";
-import { NamePane, PeoplePane } from "./group-panes";
 import {
   type GroupColor,
   type GroupPerson,
   type GroupStep,
   groupColors,
   type NewGroup,
-} from "./group-parts";
+} from "./create-group-parts";
+import { flyBackToRow } from "./group-avatars";
+import { GroupFooter, GroupHeader } from "./group-bars";
+import { NamePane, PeoplePane } from "./group-panes";
+import { useStepEffects } from "./steps/use-step-effects";
 
 type CreateGroupProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   people: GroupPerson[];
@@ -56,8 +58,8 @@ function CreateGroup({
   const trigger = useRef<HTMLButtonElement>(null);
   const section = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const shownStep = useRef(step);
   const latestPicked = useRef(picked);
+  const closeAfterCreated = useCallback(() => setStep("closed"), []);
 
   useLayoutEffect(() => {
     latestPicked.current = picked;
@@ -69,22 +71,7 @@ function CreateGroup({
   const ready = step === "people" ? members.length > 0 : name.trim().length > 0;
   const paneHeight = naming ? nameHeight : peopleHeight;
 
-  useEffect(() => {
-    if (shownStep.current === step) return;
-    shownStep.current = step;
-    const focusTarget = {
-      people: section.current?.querySelector("button"),
-      name: input.current,
-      closed: trigger.current,
-    }[step as "people" | "name" | "closed"];
-    focusTarget?.focus({ preventScroll: true });
-  }, [step]);
-
-  useEffect(() => {
-    if (step !== "created") return;
-    const timer = setTimeout(() => setStep("closed"), 1400);
-    return () => clearTimeout(timer);
-  }, [step]);
+  useStepEffects(step, closeAfterCreated, { section, input, trigger });
 
   const start = () => {
     setPicked([]);
@@ -108,10 +95,11 @@ function CreateGroup({
     onMembersChange?.(next.flatMap((each) => people.filter((person) => person.id === each)));
   };
   const create = async () => {
-    if (!name.trim()) return;
+    const trimmed = name.trim();
+    if (!trimmed) return;
     setStep("creating");
-    await onCreate?.({ name: name.trim(), members, color: colors[color] });
-    setStep("created");
+    const made = await settled(() => onCreate?.({ name: trimmed, members, color: colors[color] }));
+    setStep(made ? "created" : "name");
   };
   const advance = () => {
     if (!ready) return;
@@ -129,7 +117,7 @@ function CreateGroup({
         if (event.key === "Escape" && (step === "people" || step === "name")) cancel();
       }}
       className={cn(
-        "inline-flex flex-col overflow-clip [transition:width_340ms_var(--ease-drawer),border-radius_340ms_var(--ease-drawer)] motion-reduce:transition-none",
+        "inline-flex flex-col overflow-clip [transition:width_340ms_var(--ease-locus-drawer),border-radius_340ms_var(--ease-locus-drawer)] motion-reduce:transition-none",
         trayRule,
         open ? "rounded-xl" : "rounded-[calc(var(--spacing-control)/2+1px)]",
         className
@@ -152,7 +140,7 @@ function CreateGroup({
         id={sectionId}
         ref={section}
         inert={!open}
-        className="overflow-clip transition-[height] duration-[340ms] ease-(--ease-drawer) motion-reduce:transition-none"
+        className="overflow-clip transition-[height] duration-[340ms] ease-(--ease-locus-drawer) motion-reduce:transition-none"
         style={{ height: open ? `calc(${paneHeight}px + var(--spacing-control))` : "0px" }}
       >
         <div className="flex h-full w-[calc(18rem-2px)] flex-col">
@@ -195,5 +183,10 @@ function CreateGroup({
   );
 }
 
-export { type GroupColor, type GroupPerson, groupColors, type NewGroup } from "./group-parts";
+export {
+  type GroupColor,
+  type GroupPerson,
+  groupColors,
+  type NewGroup,
+} from "./create-group-parts";
 export { CreateGroup, type CreateGroupProps };

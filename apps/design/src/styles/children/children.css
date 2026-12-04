@@ -1,6 +1,6 @@
 :root {
-  --child-in: 240ms var(--ease-out);
-  --child-out: 140ms var(--ease-out);
+  --child-in: 240ms var(--ease-locus-out);
+  --child-out: 140ms var(--ease-locus-out);
   --child-rise: 4px;
   --child-blur: 2px;
 }
@@ -36,8 +36,8 @@
 }
 
 :root {
-  --acc-open: 320ms var(--ease-drawer);
-  --acc-close: 240ms var(--ease-in-out);
+  --acc-open: 320ms var(--ease-locus-drawer);
+  --acc-close: 240ms var(--ease-locus-in-out);
   --acc-drift: 6px;
   --acc-blur: 3px;
 }
@@ -92,11 +92,11 @@
 }
 
 [data-slot="accordion-content"][data-state="open"] > * {
-  animation: locus-acc-text-in 380ms var(--ease-out) 60ms both;
+  animation: locus-acc-text-in 380ms var(--ease-locus-out) 60ms both;
 }
 
 [data-slot="accordion-content"][data-state="closed"] > * {
-  animation: locus-acc-text-out 160ms var(--ease-out) both;
+  animation: locus-acc-text-out 160ms var(--ease-locus-out) both;
 }
 
 [data-slot="collapsible-content"] {
@@ -104,11 +104,11 @@
 }
 
 [data-slot="collapsible-content"][data-state="open"] {
-  animation: collapsible-down 200ms var(--ease-out);
+  animation: collapsible-down 200ms var(--ease-locus-out);
 }
 
 [data-slot="collapsible-content"][data-state="closed"] {
-  animation: collapsible-up 150ms var(--ease-out);
+  animation: collapsible-up 150ms var(--ease-locus-out);
 }
 
 [data-slot="collapsible-content"][data-state="open"] > * {
@@ -132,7 +132,7 @@
 }
 
 :is([data-slot="sheet-content"], [data-slot="drawer-content"])[data-state="open"] > * {
-  animation: locus-child-in 280ms var(--ease-out) 120ms both;
+  animation: locus-child-in 280ms var(--ease-locus-out) 120ms both;
 }
 
 :is([data-slot="sheet-content"], [data-slot="drawer-content"])[data-state="open"] > :nth-child(n + 3) {
@@ -140,11 +140,11 @@
 }
 
 :is([data-slot="popover-content"], [data-slot="hover-card-content"])[data-state="open"] > * {
-  animation: locus-child-in 200ms var(--ease-out) 40ms both;
+  animation: locus-child-in 200ms var(--ease-locus-out) 40ms both;
 }
 
 :is([data-slot="checkbox-indicator"], [data-slot="radio-group-indicator"]) {
-  animation: locus-mark-in 160ms var(--ease-out);
+  animation: locus-mark-in 160ms var(--ease-locus-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

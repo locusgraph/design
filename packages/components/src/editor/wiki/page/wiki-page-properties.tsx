@@ -1,7 +1,10 @@
+"use client";
+
 import type { Icon } from "@phosphor-icons/react";
 import { SealCheck as VerifiedIcon } from "@phosphor-icons/react/ssr";
 import type * as React from "react";
 import { Button } from "../../../action/button";
+import { useIsClient } from "../../../client/use-is-client";
 import { cn } from "../../../cn";
 
 function WikiPageProperties({ className, ...props }: React.ComponentProps<"dl">) {
@@ -51,6 +54,15 @@ type WikiPageVerifiedProps = {
 
 const dayMs = 86_400_000;
 
+function verifiedDate(date: Date, onClient: boolean) {
+  return date.toLocaleDateString(onClient ? undefined : "en-US", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: onClient ? undefined : "UTC",
+  });
+}
+
 function WikiPageVerified({
   date,
   label,
@@ -58,7 +70,8 @@ function WikiPageVerified({
   now: nowProp,
   onVerify,
 }: WikiPageVerifiedProps) {
-  const now = nowProp ?? new Date();
+  const onClient = useIsClient();
+  const now = nowProp ?? (onClient ? new Date() : date);
   const age = Math.floor((now.getTime() - date.getTime()) / dayMs);
   const stale = age > staleAfterDays;
   return (
@@ -68,10 +81,7 @@ function WikiPageVerified({
         aria-hidden
         className={cn("size-4", stale ? "text-warn" : "text-good")}
       />
-      <span>
-        {label ??
-          date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
-      </span>
+      <time dateTime={date.toISOString()}>{label ?? verifiedDate(date, onClient)}</time>
       {stale ? <span className="text-xs text-warn">due for a check</span> : null}
       {onVerify && age > 0 ? (
         <Button variant="link" size="xs" className="h-auto p-0 text-xs" onClick={onVerify}>

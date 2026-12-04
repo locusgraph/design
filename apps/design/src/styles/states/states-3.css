@@ -10,10 +10,10 @@
 
 :is([data-slot="kbd"], [data-slot$="-shortcut"], .morph-search-hint, .search-pill-kbd) {
   transition:
-    background-color 300ms var(--ease-out),
-    color 300ms var(--ease-out),
-    box-shadow 300ms var(--ease-out),
-    transform 200ms var(--ease-out);
+    background-color 300ms var(--ease-locus-out),
+    color 300ms var(--ease-locus-out),
+    box-shadow 300ms var(--ease-locus-out),
+    transform 200ms var(--ease-locus-out);
 }
 
 [data-slot="kbd-group"][data-pressed] [data-slot="kbd"],
@@ -32,8 +32,8 @@
 
 .search-pill {
   transition:
-    box-shadow 300ms var(--ease-out),
-    color 200ms var(--ease-out);
+    box-shadow 300ms var(--ease-locus-out),
+    color 200ms var(--ease-locus-out);
 }
 
 .search-pill:has(.search-pill-kbd[data-pressed]) {

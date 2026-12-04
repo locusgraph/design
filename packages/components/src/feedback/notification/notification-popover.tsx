@@ -17,6 +17,15 @@ type NotificationPopoverProps = NotificationCenterProps & {
   align?: "start" | "center" | "end";
 };
 
+function focusFirstRow(event: Event) {
+  const content = event.currentTarget;
+  if (!(content instanceof HTMLElement)) return;
+  const row = content.querySelector<HTMLElement>("[data-notification-row]");
+  if (!row) return;
+  event.preventDefault();
+  row.focus();
+}
+
 function NotificationPopover({
   open,
   defaultOpen,
@@ -55,6 +64,7 @@ function NotificationPopover({
       <PopoverContent
         align={align}
         sideOffset={8}
+        onOpenAutoFocus={focusFirstRow}
         className="w-[min(24rem,calc(100vw-1.5rem))] overflow-hidden p-0 [--notification-list-max:max(10rem,calc(var(--radix-popover-content-available-height)-9.5rem))]"
       >
         <NotificationCenter {...center} now={now} className={className} />

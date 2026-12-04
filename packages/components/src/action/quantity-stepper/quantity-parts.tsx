@@ -12,7 +12,7 @@ const keySizes = {
 } as const;
 
 const swapIcon =
-  "col-start-1 row-start-1 transition-[opacity,scale,filter] duration-200 ease-out motion-reduce:transition-opacity";
+  "col-start-1 row-start-1 transition-[opacity,scale,filter] duration-200 ease-locus-out motion-reduce:transition-opacity";
 const swapIconHidden =
   "scale-50 opacity-0 blur-[1px] motion-reduce:scale-100 motion-reduce:blur-none";
 

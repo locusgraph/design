@@ -50,7 +50,7 @@ function StatusPill({
         aria-busy={busy || undefined}
         disabled={disabled || busy}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center overflow-clip rounded-pill font-heading font-medium whitespace-nowrap locus-focus-ring transition-[width,background-color,color,scale] duration-[280ms] ease-out [overflow-clip-margin:0.25rem] active:not-disabled:scale-[0.97] disabled:cursor-default disabled:not-aria-busy:opacity-50 motion-reduce:transition-[background-color,color]",
+          "inline-flex shrink-0 items-center justify-center overflow-clip rounded-pill font-heading font-medium whitespace-nowrap locus-focus-ring transition-[width,background-color,color,scale] duration-[280ms] ease-locus-out [overflow-clip-margin:0.25rem] active:not-disabled:scale-[0.97] disabled:cursor-default disabled:not-aria-busy:opacity-50 motion-reduce:transition-[background-color,color]",
           tones[status],
           sizes[size],
           className
@@ -70,7 +70,7 @@ function StatusPill({
       {action ? (
         <span
           data-slot="status-pill-action"
-          className="grid grid-cols-[1fr] transition-[grid-template-columns,opacity,scale,filter] duration-[280ms] ease-out starting:grid-cols-[0fr] starting:scale-50 starting:opacity-0 starting:blur-[4px] motion-reduce:transition-opacity motion-reduce:starting:scale-100 motion-reduce:starting:blur-none"
+          className="grid grid-cols-[1fr] transition-[grid-template-columns,opacity,scale,filter] duration-[280ms] ease-locus-out starting:grid-cols-[0fr] starting:scale-50 starting:opacity-0 starting:blur-[4px] motion-reduce:transition-opacity motion-reduce:starting:scale-100 motion-reduce:starting:blur-none"
         >
           <span className="flex min-w-0 overflow-clip [overflow-clip-margin:0.25rem]">
             {action}

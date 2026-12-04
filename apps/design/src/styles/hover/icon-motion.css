@@ -11,13 +11,13 @@
     [data-slot="sheet-close"],
     [data-slot="drawer-close"]
   ) > svg:not([role="status"]) {
-  transition: transform 200ms var(--ease-out);
+  transition: transform 200ms var(--ease-locus-out);
 }
 
 [data-slot="button"] .done-swap > span > svg {
   transition-property: scale, transform;
   transition-duration: var(--state-out), 200ms;
-  transition-timing-function: var(--state-ease), var(--ease-out);
+  transition-timing-function: var(--state-ease), var(--ease-locus-out);
   transition-delay: 0ms, 0ms;
 }
 
