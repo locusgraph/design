@@ -24,7 +24,7 @@ pnpm add @locusgraph/components @locusgraph/blocks @locusgraph/loop @locusgraph/
 @import "@locusgraph/brand/sources.css";
 \`\`\`
 
-Components built on a large library also have their own import path: \`@locusgraph/components/chart\`, \`/calendar\`, \`/carousel\`, \`/combobox\`, \`/command\`, \`/drawer\`, \`/hook-form\`, \`/input-otp\`, \`/resizable\` and \`/toaster\`. Prefer them over the main entry for those components.
+Components built on a large library also have their own import path: \`@locusgraph/components/chart\`, \`/calendar\`, \`/carousel\`, \`/combobox\`, \`/command\`, \`/drawer\`, \`/hook-form\`, \`/input-otp\`, \`/resizable\`, \`/toaster\` and \`/wiki\`. Prefer them over the main entry for those components.
 
 For a landing page, add \`@locusgraph/marketing\` and \`@import "@locusgraph/marketing/sources.css";\`: \`Navbar\`, \`Hero\`, \`Features\`, \`FeatureRows\`, \`LogoCloud\`, \`Testimonials\`, \`Pricing\`, \`Faq\`, \`CtaBand\`, \`Waitlist\` and \`Footer\` take their content as props and stay server components; only the navbar menu, the pricing toggle and the waitlist form run on the client.
 
