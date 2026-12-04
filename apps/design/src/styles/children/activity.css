@@ -32,18 +32,9 @@
   }
 }
 
-[data-slot="activity-entry"] {
-  transition-property: background-color;
-}
-
-@media (hover: none), (pointer: coarse) {
-  [data-slot="activity-entry"]:hover {
-    background-color: transparent;
-  }
-}
 
 @media (hover: hover) and (pointer: fine) {
-  [data-slot="activity-entry-link"]:hover [data-slot="activity-entry-title"] {
+  [data-slot="activity-entry"]:hover [data-slot="activity-entry-title"] {
     -webkit-text-fill-color: transparent;
     background-size:
       300% 100%,
