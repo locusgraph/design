@@ -49,9 +49,8 @@ export function ComponentRules() {
               that you press is a pill.
             </li>
             <li>
-              Floating surfaces get a hairline, <code>ring-1 ring-foreground/10</code> or{" "}
-              <code>border</code>. Components never use <code>shadow-overlay</code>; the overlay
-              shell owns the shadow.
+              Floating surfaces get a hairline, <code>ring-1 ring-border</code> or{" "}
+              <code>border</code>, and cast no shadow.
             </li>
             <li>
               Colour is a token, never a hex. To tint something, mix tokens:{" "}
