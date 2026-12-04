@@ -10,6 +10,20 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-04-consistency",
+    date: "2026-12-04",
+    title: "One motion language from Display to Overlay",
+    packages: ["tokens 0.9.0", "components 0.11.1"],
+    changes: [
+      "Toggle and Toggle Group read as grey until chosen. A single-choice group slides one fill between options, and Tabs now share that sliding fill.",
+      "Checkbox and Radio Group light up when you hover the control or its label, ease their fill, dip when pressed, and grow their mark in from half size. Checkbox shows an invalid state.",
+      "Switch dips when pressed. Menubar triggers tint instead of shrinking, and their hover waits for a mouse.",
+      "The command palette opens and closes with no animation, because it is opened from the keyboard many times a day.",
+      "With reduced motion on, overlays fade without scaling or sliding, and nothing shrinks when pressed.",
+      "No transition-all is left in Accordion, Switch, Progress or the Sidebar rail, and the Tooltip arrow takes its radius from the scale.",
+    ],
+  },
+  {
     id: "2026-12-04-light",
     date: "2026-12-04",
     title: "Cell Treemap, Window Light and calmer morphing keys",

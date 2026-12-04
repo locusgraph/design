@@ -42,7 +42,7 @@
 }
 
 [data-slot="progress-indicator"] {
-  transition: transform 500ms var(--ease-out);
+  transition: transform 300ms var(--ease-out);
 }
 
 [data-slot="tabs-trigger"][data-state="active"] {

@@ -48,9 +48,6 @@
       ):hover {
       box-shadow: var(--emil-shadow-border-hover);
     }
-  :is([data-slot="checkbox"], [data-slot="radio-group-item"])[data-state="unchecked"]:not(:disabled):hover {
-      border-color: color-mix(in oklch, var(--locus-foreground) 55%, var(--locus-surface));
-    }
   [data-slot="switch"][data-state="unchecked"]:not(:disabled):hover {
       background-color: color-mix(in oklch, var(--locus-foreground) 34%, var(--locus-surface));
     }
@@ -70,14 +67,6 @@
   :is([data-slot="table-row"], a[data-slot="item"], [data-slot="item"] > a) {
       transition-duration: 200ms;
     }
-}
-
-:is([data-slot="checkbox"], [data-slot="radio-group-item"]) {
-  transition:
-    border-color var(--hover-ink),
-    box-shadow var(--hover-ink),
-    color var(--hover-ink),
-    background-color var(--hover-ink);
 }
 
 [data-slot="slider-thumb"] {
