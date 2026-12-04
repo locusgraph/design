@@ -11,6 +11,7 @@ export * from "./display/activity/activity-session";
 export * from "./display/activity/activity-timeline";
 export * from "./display/avatar";
 export * from "./display/badge";
+export * from "./display/chart/cell-treemap/cell-treemap";
 export * from "./display/chart/chart-container";
 export * from "./display/chart/chart-legend";
 export * from "./display/chart/chart-tooltip";

@@ -88,6 +88,14 @@ export function MorphPrinciples() {
             it out sends it back to where it came from, faster, in 280 ms. A new invitee joins the
             front of the stack the same way. With reduced motion it simply appears.
           </p>
+          <p>
+            Charts follow the same idea. In a{" "}
+            <DocLink href="/display/chart/cell-treemap">Cell Treemap</DocLink> the cells light up
+            from the bottom once, when the data arrives. When a value shrinks, its cells switch off
+            where they stand and the tiles slide to their new places on the drawer curve, so you see
+            where the space went. Only empty space moves at rest, a slow twinkle that stops
+            offscreen and with reduced motion.
+          </p>
         </Prose>
       </GuideSection>
     </>
