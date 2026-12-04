@@ -80,7 +80,8 @@ export const changelogEntries: ChangelogEntry[] = [
     changes: [
       "New Activity Timeline: days side by side with today centred on the right, sessions that open in place to show the pages they touched, kept highlights and a preview.",
       "On This Page has a rail variant with a pill preview on hover, reading time left and a ticking clock, and works inside a scroll container.",
-      "Tokens add a strong ease-out, an in-out and a drawer curve (ease-locus-out, ease-locus-in-out, ease-locus-drawer); overlays, menus and selects open on ease-locus-out, and Select opens from its trigger.",
+      "Tokens add a strong ease-out, an in-out and a drawer curve as --ease-locus-out, --ease-locus-in-out and --ease-locus-drawer (ease-locus-* classes); Tailwind's own ease-out and ease-in-out are left alone. Overlays, menus and selects open on ease-locus-out, and Select opens from its trigger.",
+      "Tokens add text-3xs (0.625rem) to the type scale for initials and badge counts.",
       "Buttons scale on press, follow-up tooltips open instantly, sheets are faster and exits ease out.",
       "ButtonGroupText and the accordion label have their own data-slot, so they can be styled.",
     ],

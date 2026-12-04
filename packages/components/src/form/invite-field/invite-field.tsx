@@ -85,7 +85,10 @@ function InviteField({
     const delivered = await settled(() => onInvite?.(email.trim()));
     setSending(false);
     if (delivered) setSent(true);
-    else nudge(field.current);
+    else {
+      setInvalid(true);
+      nudge(field.current);
+    }
   };
 
   const onKeyDown = (event: React.KeyboardEvent) => {
@@ -136,7 +139,8 @@ function InviteField({
             />
             <Button
               size="sm"
-              disabled={!valid || sending || sent}
+              disabled={!valid && !sending && !sent}
+              aria-disabled={sending || sent || undefined}
               onClick={send}
               className="shrink-0 gap-1.5"
             >

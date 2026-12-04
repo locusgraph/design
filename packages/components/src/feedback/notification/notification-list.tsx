@@ -83,11 +83,15 @@ function NotificationList({
 
   React.useEffect(() => {
     const pending = refocusAfter.current;
-    if (!pending || items.some((item) => item.id === pending.id)) return;
+    if (!pending) return;
+    if (items.some((item) => item.id === pending.id)) {
+      if (!leaving.includes(pending.id)) refocusAfter.current = null;
+      return;
+    }
     refocusAfter.current = null;
     const rows = rowsIn(list.current);
     (rows[Math.min(pending.index, rows.length - 1)] ?? emptyState.current)?.focus();
-  }, [items]);
+  }, [items, leaving]);
 
   const finish = (item: Notification, immediate: boolean) => {
     if (!onDone) return;
@@ -130,30 +134,29 @@ function NotificationList({
       onKeyDown={onKeyDown}
       className="pb-1.5"
     >
-      {groups.map((group) => (
-        <li key={group.label || "all"} className="contents">
-          {group.label ? (
-            <p className="sticky top-0 z-1 bg-popover px-4 pt-2.5 pb-1 text-2xs font-medium text-faint">
-              {group.label}
-            </p>
-          ) : null}
-          <ul className="contents">
-            {group.items.map((item) => (
-              <NotificationItem
-                key={item.id}
-                item={item}
-                now={now}
-                done={done}
-                leaving={leaving.includes(item.id)}
-                onOpen={onOpen}
-                onDone={onDone ? (target) => finish(target, false) : undefined}
-                onSnooze={onSnooze}
-                onRestore={onRestore}
-              />
-            ))}
-          </ul>
-        </li>
-      ))}
+      {groups.flatMap((group) => [
+        group.label ? (
+          <li
+            key={`group-${group.label}`}
+            className="sticky top-0 z-1 bg-popover px-4 pt-2.5 pb-1 text-2xs font-medium text-faint"
+          >
+            {group.label}
+          </li>
+        ) : null,
+        ...group.items.map((item) => (
+          <NotificationItem
+            key={item.id}
+            item={item}
+            now={now}
+            done={done}
+            leaving={leaving.includes(item.id)}
+            onOpen={onOpen}
+            onDone={onDone ? (target) => finish(target, false) : undefined}
+            onSnooze={onSnooze}
+            onRestore={onRestore}
+          />
+        )),
+      ])}
     </ul>
   );
 }

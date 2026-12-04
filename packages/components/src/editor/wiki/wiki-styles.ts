@@ -53,7 +53,7 @@ const inlineClasses = [
   "[&_::selection]:bg-interactive/20",
 ].join(" ");
 
-const smallControl = `rounded-sm text-faint transition-[background-color,color,scale] duration-150 ease-locus-out locus-focus-ring active:not-disabled:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/6 [@media(hover:hover)_and_(pointer:fine)]:hover:text-muted-foreground`;
+const smallControl = `rounded-sm text-faint transition-[background-color,color,scale] duration-150 ease-locus-out locus-focus-ring active:not-disabled:scale-[0.97] motion-reduce:active:scale-100 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-foreground/6 [@media(hover:hover)_and_(pointer:fine)]:hover:text-muted-foreground`;
 
 const menuSurface = "z-50 rounded-md border bg-popover p-1 text-popover-foreground";
 

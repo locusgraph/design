@@ -44,7 +44,7 @@ function DayClock({ minutes, look, lapsing, onHold, onRelease }: DayClockProps) 
       onContextMenu={(event) => event.preventDefault()}
       className={cn(
         "inline-flex h-control cursor-pointer touch-none items-center gap-2.5 rounded-pill bg-current/8 px-4 text-sm whitespace-nowrap ring-1 ring-current/15 backdrop-blur-md outline-none select-none locus-focus-ring",
-        "transition-[scale] duration-160 ease-(--ease-locus-out) active:scale-[0.97] data-lapsing:scale-[0.97]"
+        "transition-[scale] duration-160 ease-(--ease-locus-out) active:scale-[0.97] motion-reduce:active:scale-100 data-lapsing:scale-[0.97]"
       )}
     >
       <span className="grid size-4 [&_svg]:size-4">

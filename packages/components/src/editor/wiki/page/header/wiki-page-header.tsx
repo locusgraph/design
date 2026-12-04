@@ -21,7 +21,7 @@ type WikiPageHeaderProps = Omit<React.ComponentProps<"header">, "title"> & {
 };
 
 const addButton = cn(
-  "inline-flex items-center gap-1.5 rounded-sm px-1.5 py-1 text-[0.86em] text-faint transition-[color,background-color,scale] duration-150 ease-locus-out active:scale-[0.97] locus-focus-ring [&_svg]:size-3.5",
+  "inline-flex items-center gap-1.5 rounded-sm px-1.5 py-1 text-[0.86em] text-faint transition-[color,background-color,scale] duration-150 ease-locus-out active:scale-[0.97] motion-reduce:active:scale-100 locus-focus-ring [&_svg]:size-3.5",
   `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:text-foreground`
 );
 

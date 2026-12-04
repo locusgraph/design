@@ -22,6 +22,12 @@ const markdownPrefixes: Record<string, WikiBlockType> = {
   '"': "quote",
 };
 
+function headingFor(event: React.KeyboardEvent) {
+  if (event.getModifierState("AltGraph")) return undefined;
+  const digit = /^(?:Digit|Numpad)(\d)$/.exec(event.code)?.[1];
+  return digit === undefined ? undefined : headingByDigit[Number(digit)];
+}
+
 function handleShortcutKey(
   context: WikiHandlerContext,
   block: WikiBlock,
@@ -45,9 +51,7 @@ function handleShortcutKey(
   if (key === "e") return run(() => toggleInlineCode(element));
   if (event.shiftKey && key === "s") return run(() => document.execCommand("strikeThrough"));
   if (key === "d") return run(() => duplicateBlock(context.store, block.id));
-  const heading = event.altKey
-    ? headingByDigit[Number(/^Digit(\d)$/.exec(event.code)?.[1])]
-    : undefined;
+  const heading = event.altKey ? headingFor(event) : undefined;
   if (heading) return run(() => turnInto(context.store, block.id, heading));
   return false;
 }

@@ -25,7 +25,7 @@ type WikiPageListProps = Omit<React.ComponentProps<"div">, "onChange"> & {
 };
 
 const viewButton = cn(
-  "rounded-sm px-2 py-1 text-[0.86em] text-muted-foreground transition-[color,background-color,scale] duration-150 ease-locus-out active:not-disabled:scale-[0.97] aria-pressed:bg-foreground/10 aria-pressed:text-foreground disabled:opacity-50 locus-focus-ring",
+  "rounded-sm px-2 py-1 text-[0.86em] text-muted-foreground transition-[color,background-color,scale] duration-150 ease-locus-out active:not-disabled:scale-[0.97] motion-reduce:active:scale-100 aria-pressed:bg-foreground/10 aria-pressed:text-foreground disabled:opacity-50 locus-focus-ring",
   `[@media(hover:hover)_and_(pointer:fine)]:enabled:hover:text-foreground`
 );
 

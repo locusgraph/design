@@ -24,7 +24,7 @@ Every item is now handled in this repo. The Locus packages are dependencies, so 
 | M4 | Fixed | Locus ThemeToggle icons swap at 60% scale and 0 opacity, 200 ms, rotate/scale/opacity only. The docs header uses its own toggle (`src/ThemeToggle.tsx`) |
 | M5 | Fixed | Named properties on Switch, Accordion trigger, Progress, Navigation Menu link, Sidebar rail |
 | M6 | Partly fixed | Menu buttons no longer transition `width/height/padding`. The Sidebar container still transitions `width` (now on the strong ease-out): moving it to `transform` needs a change inside the package |
-| Easing | Fixed | `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` and `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)` site-wide; every floating overlay uses the strong ease-out |
+| Easing | Fixed | `--ease-locus-out: cubic-bezier(0.23, 1, 0.32, 1)` and `--ease-locus-in-out: cubic-bezier(0.77, 0, 0.175, 1)` site-wide; every floating overlay uses the strong ease-out |
 | Sheet | Fixed | `cubic-bezier(0.32, 0.72, 0, 1)`, 400 ms open, 250 ms close |
 | Dialog | Fixed | 200 ms open, 150 ms close (measured) |
 | Popover | Fixed | Fades in from 95% at its trigger origin |
@@ -109,7 +109,7 @@ These come from the local clone, not the Locus packages.
 
 | Before | After | Why |
 | --- | --- | --- |
-| `--ease-out: cubic-bezier(0, 0, .2, 1)` (Tailwind default) and `ease` on every overlay | `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`; set `--tw-ease: var(--ease-out)` on overlay content | Built-in curves are too soft; a strong ease-out gives instant feedback on open |
+| `--ease-out: cubic-bezier(0, 0, .2, 1)` (Tailwind default) and `ease` on every overlay | `--ease-locus-out: cubic-bezier(0.23, 1, 0.32, 1)`; set `--tw-ease: var(--ease-locus-out)` on overlay content | Built-in curves are too soft; a strong ease-out gives instant feedback on open |
 | Sheet `duration-500` open / `duration-300` close, `ease-in-out` | `cubic-bezier(0.32, 0.72, 0, 1)`, 400 ms open / 250 ms close | Same curve and feel as Drawer; the exit is faster than the entry |
 | Dialog exit `zoom-out-95` at 200 ms | Exit at 150 ms; keep the 200 ms entry | The system responding (closing) should be snappier than opening |
 | Navigation Menu viewport `origin-top-center` | `origin-top` (or `origin-[top_center]`) | The class didn't exist, so the panel scaled from its middle instead of growing out of the trigger |

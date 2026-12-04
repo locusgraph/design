@@ -149,7 +149,7 @@ function NamePane(props: NamePaneProps) {
               aria-label={swatch.name}
               onClick={() => props.onColorChange(index)}
               className={cn(
-                "size-6 rounded-pill outline-none ring-offset-2 ring-offset-surface transition-[box-shadow,scale] duration-200 ease-locus-out focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]",
+                "size-6 rounded-pill outline-none ring-offset-2 ring-offset-surface transition-[box-shadow,scale] duration-200 ease-locus-out focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96] motion-reduce:active:scale-100",
                 index === color && "ring-1 ring-foreground"
               )}
               style={{ backgroundColor: swatch.value }}

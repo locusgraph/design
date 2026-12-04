@@ -29,7 +29,7 @@ function nextCover(cover: string) {
 }
 
 const coverAction = cn(
-  "rounded-sm bg-background/85 px-2 py-1 text-xs text-foreground backdrop-blur-sm transition-[background-color,scale] duration-150 ease-locus-out active:scale-[0.97] locus-focus-ring",
+  "rounded-sm bg-background/85 px-2 py-1 text-xs text-foreground backdrop-blur-sm transition-[background-color,scale] duration-150 ease-locus-out active:scale-[0.97] motion-reduce:active:scale-100 locus-focus-ring",
   `[@media(hover:hover)_and_(pointer:fine)]:hover:bg-background`
 );
 

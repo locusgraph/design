@@ -125,7 +125,7 @@ function CellTile({
       data-selected={selected || undefined}
       onClick={(event) => onPick(item.id, event.shiftKey || event.metaKey || event.ctrlKey)}
       className={cn(
-        "absolute cursor-pointer overflow-clip rounded-xs bg-current/8 ring-1 ring-current/25 ring-inset outline-none locus-focus-ring-inset active:scale-[0.97]",
+        "absolute cursor-pointer overflow-clip rounded-xs bg-current/8 ring-1 ring-current/25 ring-inset outline-none locus-focus-ring-inset active:scale-[0.97] motion-reduce:active:scale-100",
         tileMotion,
         selected && "ring-2 ring-foreground",
         quiet && "opacity-40"

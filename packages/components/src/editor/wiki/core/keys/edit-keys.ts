@@ -59,7 +59,9 @@ const embedTypes = new Set(["pages", "link", "video"]);
 
 function handleDelete(context: WikiHandlerContext, block: WikiBlock, element: HTMLDivElement) {
   const doc = context.store.docRef.current;
-  const following = doc[indexOf(context.store, block.id) + 1];
+  const following = doc
+    .slice(indexOf(context.store, block.id) + 1)
+    .find((item) => !context.hidden.has(item.id));
   if (following?.type === "divider") {
     context.store.commit(
       doc.filter((item) => item.id !== following.id),

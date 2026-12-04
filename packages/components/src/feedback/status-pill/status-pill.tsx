@@ -50,7 +50,7 @@ function StatusPill({
         aria-busy={busy || undefined}
         disabled={disabled || busy}
         className={cn(
-          "inline-flex shrink-0 items-center justify-center overflow-clip rounded-pill font-heading font-medium whitespace-nowrap locus-focus-ring transition-[width,background-color,color,scale] duration-[280ms] ease-locus-out [overflow-clip-margin:0.25rem] active:not-disabled:scale-[0.97] disabled:cursor-default disabled:not-aria-busy:opacity-50 motion-reduce:transition-[background-color,color]",
+          "inline-flex shrink-0 items-center justify-center overflow-clip rounded-pill font-heading font-medium whitespace-nowrap locus-focus-ring transition-[width,background-color,color,scale] duration-[280ms] ease-locus-out [overflow-clip-margin:0.25rem] active:not-disabled:scale-[0.97] motion-reduce:active:scale-100 disabled:cursor-default disabled:not-aria-busy:opacity-50 motion-reduce:transition-[background-color,color]",
           tones[status],
           sizes[size],
           className

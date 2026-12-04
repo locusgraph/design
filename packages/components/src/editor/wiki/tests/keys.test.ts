@@ -43,7 +43,12 @@ function editable(context: WikiHandlerContext, id: string, text: string) {
   return element as HTMLDivElement;
 }
 
-function press(key: string, extra: Partial<React.KeyboardEvent> = {}, composing = false) {
+function press(
+  key: string,
+  extra: Partial<React.KeyboardEvent> = {},
+  composing = false,
+  altGraph = false
+) {
   return {
     key,
     code: "",
@@ -53,6 +58,7 @@ function press(key: string, extra: Partial<React.KeyboardEvent> = {}, composing 
     metaKey: false,
     shiftKey: false,
     nativeEvent: { isComposing: composing },
+    getModifierState: (name: string) => name === "AltGraph" && altGraph,
     preventDefault: vi.fn(),
     stopPropagation: vi.fn(),
     ...extra,
@@ -123,5 +129,24 @@ describe("wiki keys", () => {
     chooseMenuItem(context, 0);
     expect(element.textContent).toBe("see here");
     expect(context.store.docRef.current.map((each) => each.type)).toEqual(["p", "link", "p"]);
+  });
+
+  it("leaves AltGr with a digit to type its character on Windows layouts", () => {
+    const context = contextFor([first]);
+    const element = editable(context, "a", "mail ");
+    const event = press("@", { ctrlKey: true, altKey: true, code: "Digit2" }, false, true);
+    handleKeyDown(context, first, element, event);
+    expect(context.store.docRef.current[0]?.type).toBe("p");
+    expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("merges the next visible block on Delete past a collapsed toggle's hidden children", () => {
+    const toggle: WikiBlock = { id: "a", type: "toggle", html: "intro", open: false };
+    const context = contextFor([toggle, { id: "d", type: "divider", html: "", indent: 1 }, second]);
+    context.hidden.add("d");
+    const element = editable(context, "a", "intro");
+    setCaret(element, "end");
+    handleKeyDown(context, toggle, element, press("Delete"));
+    expect(context.store.docRef.current.map((block) => block.id)).toEqual(["a", "d"]);
   });
 });

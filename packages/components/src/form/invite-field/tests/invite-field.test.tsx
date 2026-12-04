@@ -54,6 +54,7 @@ describe("InviteField", () => {
       input?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     });
     expect(mounted.container.textContent).not.toContain("Sent");
+    expect(input?.getAttribute("aria-invalid")).toBe("true");
     expect(input?.value).toBe("ana@example.com");
     await mounted.unmount();
   });
