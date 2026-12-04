@@ -27,6 +27,7 @@
     "./input-otp": "./src/entries/form/input-otp.ts",
     "./resizable": "./src/entries/layout/resizable.ts",
     "./toaster": "./src/entries/overlay/toaster.ts",
+    "./wiki": "./src/entries/editor/wiki.ts",
     "./theme.css": "./src/styles/theme.css",
     "./core.css": "./src/styles/core.css",
     "./fonts.css": "./src/styles/fonts.css",
@@ -81,6 +82,10 @@
       "./toaster": {
         "types": "./dist/entries/overlay/toaster.d.ts",
         "default": "./dist/entries/overlay/toaster.js"
+      },
+      "./wiki": {
+        "types": "./dist/entries/editor/wiki.d.ts",
+        "default": "./dist/entries/editor/wiki.js"
       },
       "./theme.css": "./dist/styles/theme.css",
       "./core.css": "./dist/styles/core.css",
