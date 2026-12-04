@@ -1,5 +1,6 @@
 import type { PageSection } from "@locusgraph/components";
 import { DocLink, GuideArticle, GuideSection, Prose } from "../guide-layout";
+import { DesignRules, designRulesSections } from "./design-rules/design-rules";
 import { IconPrinciples, iconPrinciplesSections } from "./icon-principles";
 import { MorphPrinciples, morphPrinciplesSections } from "./morph-principles";
 import { MotionPrinciples, motionPrinciplesSections } from "./motion-principles";
@@ -14,6 +15,7 @@ export const principlesSections: PageSection[] = [
   ...motionPrinciplesSections,
   ...morphPrinciplesSections,
   ...iconPrinciplesSections,
+  ...designRulesSections,
 ];
 
 export function PrinciplesPage() {
@@ -91,6 +93,7 @@ export function PrinciplesPage() {
       <MotionPrinciples />
       <MorphPrinciples />
       <IconPrinciples />
+      <DesignRules />
     </GuideArticle>
   );
 }

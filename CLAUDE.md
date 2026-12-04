@@ -26,6 +26,11 @@ These rules apply to every source file. They are not suggestions.
 - No commented-out code, no TODO comments, no section dividers.
 - Allowed only where a tool requires it: `// @ts-expect-error` with a reason, and Biome ignore directives.
 
+### 4. Follow the design rules
+
+- Before building or changing a component, read "Design rules from @exportpng" on the Principles page (`apps/design/src/shell/guides/principles/design-rules/`, served at `/principles` and `/principles.md`).
+- They set the layout, grid, spacing, component, motion and review rules every part follows. Build to them, and check your work against them before review.
+
 ### Exempt from these rules
 
 - `dist/` and other generated output.
