@@ -20,7 +20,7 @@ function SessionFlower() {
       aria-hidden
       viewBox="0 0 12 12"
       data-slot="activity-session-mark"
-      className="size-3 shrink-0 fill-(--activity-color) transition-[rotate] duration-300 ease-in-out group-hover/session:rotate-30 group-data-open/session:rotate-60 motion-reduce:transition-none"
+      className="size-3 shrink-0 fill-(--activity-color) transition-[rotate] duration-250 ease-(--ease-in-out) [@media(hover:hover)_and_(pointer:fine)]:group-hover/session-trigger:rotate-30 group-data-open/session:rotate-60 motion-reduce:transition-none"
     >
       {petalAngles.map((angle) => (
         <circle
@@ -68,27 +68,31 @@ function ActivitySession({
         aria-controls={contentId}
         onClick={() => setOpen((current) => !current)}
         data-slot="activity-session-trigger"
-        className="flex h-[45px] w-full cursor-pointer items-center pr-6 pl-[23px] text-left locus-focus-ring"
+        className="group/session-trigger flex h-[45px] w-full cursor-pointer items-center pr-6 pl-[23px] text-left transition-colors duration-150 ease-out locus-focus-ring-inset [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent active:bg-foreground/10"
       >
         <SessionFlower />
         <span className="ml-3.5 min-w-0 flex-1 truncate text-sm text-foreground">{title}</span>
         {time ? (
-          <span className="ml-3 shrink-0 text-xs text-foreground/40 tabular-nums">{time}</span>
+          <span className="ml-3 shrink-0 text-xs text-foreground/40 tabular-nums transition-colors duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover/session-trigger:text-foreground/70">
+            {time}
+          </span>
         ) : null}
       </button>
       <div
         id={contentId}
         inert={!open}
         data-slot="activity-session-content"
-        className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-in-out group-data-open/session:grid-rows-[1fr] group-data-open/session:opacity-100 motion-reduce:transition-opacity"
+        className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-(--ease-in-out) group-data-open/session:grid-rows-[1fr] group-data-open/session:duration-250 motion-reduce:transition-none"
       >
         <div className="flex min-h-0 gap-1.5 overflow-hidden">
           <span
             aria-hidden
             data-slot="activity-session-bar"
-            className="my-1 ml-7 w-0.5 shrink-0 origin-top scale-y-0 rounded-lg bg-(--activity-color) transition-[scale] duration-300 ease-in-out group-data-open/session:scale-y-100 motion-reduce:transition-none"
+            className="my-1 ml-7 w-0.5 shrink-0 origin-top scale-y-0 rounded-lg bg-(--activity-color) transition-[scale] duration-200 ease-(--ease-in-out) group-data-open/session:scale-y-100 group-data-open/session:duration-250 motion-reduce:transition-none"
           />
-          <ul className="mr-6 flex min-w-0 flex-1 flex-col">{children}</ul>
+          <ul className="mr-6 flex min-w-0 flex-1 translate-y-1 flex-col opacity-0 blur-[2px] transition-[opacity,translate,filter] duration-120 ease-out group-data-open/session:translate-y-0 group-data-open/session:opacity-100 group-data-open/session:blur-none group-data-open/session:delay-80 group-data-open/session:duration-220 motion-reduce:translate-y-0 motion-reduce:blur-none motion-reduce:transition-opacity">
+            {children}
+          </ul>
         </div>
       </div>
     </li>

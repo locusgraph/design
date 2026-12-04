@@ -13,7 +13,7 @@ function ActivityEntry({ title, href, icon, className, children, ...props }: Act
     <li
       data-slot="activity-entry"
       className={cn(
-        "rounded-lg py-2 pl-3 transition-colors duration-200 hover:bg-foreground/[0.03]",
+        "group/entry relative rounded-lg py-2 pl-3 transition-colors duration-150 ease-out has-focus-visible:bg-accent [@media(hover:hover)_and_(pointer:fine)]:hover:bg-accent active:bg-foreground/10",
         className
       )}
       {...props}
@@ -21,11 +21,11 @@ function ActivityEntry({ title, href, icon, className, children, ...props }: Act
       <a
         href={href}
         data-slot="activity-entry-link"
-        className="flex items-start gap-3 no-underline locus-focus-ring"
+        className="flex items-start gap-3 no-underline outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring/70"
       >
         <span
           aria-hidden
-          className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-xs text-foreground/45 [&_img]:size-4 [&_svg]:size-4"
+          className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-xs text-foreground/45 transition-colors duration-150 ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover/entry:text-foreground/80 [&_img]:size-4 [&_svg]:size-4"
         >
           {icon ?? <GlobeIcon weight="bold" />}
         </span>
@@ -63,7 +63,7 @@ function ActivityPreview({ className, children, ...props }: React.ComponentProps
     <div
       data-slot="activity-preview"
       className={cn(
-        "mt-2 ml-7 aspect-[16/10] overflow-hidden rounded-lg border bg-background [&_img]:size-full [&_img]:object-cover",
+        "mt-2 ml-7 aspect-[16/10] overflow-hidden rounded-lg border bg-background transition-colors duration-150 ease-out group-has-focus-visible/entry:border-foreground/20 [@media(hover:hover)_and_(pointer:fine)]:group-hover/entry:border-foreground/20 [&_img]:size-full [&_img]:object-cover",
         className
       )}
       {...props}

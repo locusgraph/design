@@ -2,7 +2,7 @@
 
 import { Plant as SproutIcon } from "@phosphor-icons/react/ssr";
 import type * as React from "react";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { cn } from "../../cn";
 
 const hairline =
@@ -14,7 +14,7 @@ type ActivityTimelineProps = React.ComponentProps<"div"> & {
 
 function ActivityTimeline({ startAt = "end", className, ...props }: ActivityTimelineProps) {
   const scroller = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = scroller.current;
     if (element) {
       element.scrollLeft = startAt === "end" ? element.scrollWidth : 0;
@@ -25,9 +25,10 @@ function ActivityTimeline({ startAt = "end", className, ...props }: ActivityTime
     <div
       ref={scroller}
       role="group"
+      tabIndex={0}
       data-slot="activity-timeline"
       className={cn(
-        "relative flex h-[480px] w-full overflow-x-auto overflow-y-hidden overscroll-x-contain border-y bg-background locus-scrollbar-none [border-image:linear-gradient(90deg,var(--locus-background),color-mix(in_oklch,var(--locus-foreground)_14%,var(--locus-background)),var(--locus-background))_1]",
+        "relative flex h-[480px] w-full snap-x snap-proximity overflow-x-auto overflow-y-hidden overscroll-x-contain border-y bg-background locus-scrollbar-none locus-focus-ring-inset [mask-image:linear-gradient(90deg,transparent,black_2.5rem,black_calc(100%-2.5rem),transparent)] focus-visible:[mask-image:none] [border-image:linear-gradient(90deg,var(--locus-background),color-mix(in_oklch,var(--locus-foreground)_14%,var(--locus-background)),var(--locus-background))_1]",
         hairline,
         className
       )}
@@ -67,7 +68,7 @@ function ActivityDay({ date, year, empty, className, children, ...props }: Activ
       </h3>
       <ol
         data-slot="activity-day-sessions"
-        className="flex flex-1 flex-col border-l border-(--activity-hairline) py-5 in-[[data-slot=activity-day]:last-child]:border-r [&>li:last-child]:mb-10"
+        className="flex flex-1 snap-center flex-col border-l border-(--activity-hairline) py-5 in-[[data-slot=activity-day]:last-child]:border-r [&>li:last-child]:mb-10"
       >
         {hasChildren(children) ? (
           children
