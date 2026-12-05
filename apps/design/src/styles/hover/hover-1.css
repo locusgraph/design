@@ -41,6 +41,7 @@
         [aria-invalid="true"],
         [data-select-variant="pill"],
         [data-field-embedded],
+        [data-slot="composer"] *,
         :focus-visible,
         :focus-within,
         :disabled,
