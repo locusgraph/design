@@ -17,7 +17,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { BillingOverview } from "./content/billing-overview";
 import { useShellTheme } from "./content/use-shell-theme";
-import { defineShell } from "./define-shell";
+import { defineShell } from "./registry/define-shell";
 
 const groups = [
   {
