@@ -1,5 +1,4 @@
 import type * as React from "react";
-import { Separator } from "../display/separator";
 import { SidebarTrigger } from "../layout/sidebar/sidebar";
 
 type AppHeaderProps = { breadcrumbs?: React.ReactNode; children?: React.ReactNode };
@@ -8,12 +7,11 @@ function AppHeader({ breadcrumbs, children }: AppHeaderProps) {
   return (
     <header
       data-slot="app-header"
-      className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-background px-4"
+      className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-background px-4 lg:px-6"
     >
-      <SidebarTrigger className="-ml-1" />
-      <Separator orientation="vertical" className="h-4" />
+      <SidebarTrigger className="-ml-1 md:hidden" />
       {breadcrumbs}
-      <div className="ml-auto flex shrink-0 items-center gap-2">{children}</div>
+      <div className="ml-auto flex shrink-0 items-center gap-1.5">{children}</div>
     </header>
   );
 }
@@ -35,4 +33,8 @@ function CommandHint({
   );
 }
 
-export { AppHeader, CommandHint };
+function HeaderDivider() {
+  return <span aria-hidden data-slot="app-header-divider" className="mx-1 h-4 w-px bg-border" />;
+}
+
+export { AppHeader, CommandHint, HeaderDivider };

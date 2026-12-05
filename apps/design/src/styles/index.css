@@ -23,3 +23,13 @@
 @import "./docs/prose.css";
 @import "./docs/theme-switch.css";
 @import "./docs/page-transition.css";
+@import "./landing/logo.css";
+@import "./landing/landing.css";
+@import "./landing/ask.css";
+@import "./landing/agent-start.css";
+@import "./landing/reveal.css";
+@import "./landing/footer/studio.css";
+@import "./landing/exhibits/actions.css";
+@import "./landing/exhibits/icons.css";
+@import "./landing/exhibits/trays.css";
+@import "./landing/exhibits/plan.css";

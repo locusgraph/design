@@ -31,7 +31,7 @@
   box-shadow: var(--emil-shadow-tooltip);
 }
 
-:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not([aria-invalid="true"], [data-select-variant="pill"], [data-field-embedded]) {
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not([aria-invalid="true"], [data-select-variant="pill"], [data-field-embedded], [data-slot="composer"] *) {
   border-color: transparent;
   background-color: var(--color-card);
   box-shadow: var(--emil-shadow-border-small);
@@ -41,7 +41,8 @@
 }
 
 :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]):not(
-    [aria-invalid="true"]
+    [aria-invalid="true"],
+    [data-slot="composer"] *
   ):focus-visible {
   border-color: transparent;
   box-shadow:

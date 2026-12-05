@@ -21,6 +21,7 @@ import { guidePages } from "./shell/guides/guide-pages";
 import { ThemingPage } from "./shell/guides/theming/theming-page";
 import { HomePage, homeSections } from "./shell/home-page";
 import { LandingPage } from "./shell/landing/landing-page";
+import { LocusDesignLogo } from "./shell/logo/locus-design-logo";
 import { HeaderActions } from "./shell/nav/header-actions";
 import { libraries, libraryEntries, libraryOfPath } from "./shell/nav/libraries";
 import { PlaygroundLink, playgroundNavGroups } from "./shell/nav/playground-nav";
@@ -37,6 +38,7 @@ const brand = {
   product: "design",
   icon: <span className="size-2.5 rotate-45 bg-foreground" />,
   href: "/",
+  logo: <LocusDesignLogo />,
 };
 
 const headerLinks = [

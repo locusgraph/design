@@ -58,6 +58,11 @@ export const guidePageMeta: Record<string, { title: string; description: string 
     description:
       "Every page is also Markdown. Point a coding agent at DESIGN.md, fetch a page with .md and install parts from the shadcn registry.",
   },
+  mark: {
+    title: "The mark",
+    description:
+      "The LocusGraph mark and its live states: loading, processing, thinking, syncing, done and failed, on light and dark grounds, with SVG downloads.",
+  },
   changelog: {
     title: "Changelog",
     description: "What changed in each release of the Locus Design packages.",

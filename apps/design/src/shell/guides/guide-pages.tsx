@@ -7,6 +7,7 @@ import {
   humanInTheLoopSections,
 } from "./human-in-the-loop/human-in-the-loop-page";
 import { InstallationPage, installationSections } from "./installation-page";
+import { MarkPage, markSections } from "./mark/mark-page";
 import { PrinciplesPage, principlesSections } from "./principles/principles-page";
 
 type GuidePage = { Page: () => React.ReactNode; sections: PageSection[] };
@@ -16,5 +17,6 @@ export const guidePages: Record<string, GuidePage> = {
   principles: { Page: PrinciplesPage, sections: principlesSections },
   "human-in-the-loop": { Page: HumanInTheLoopPage, sections: humanInTheLoopSections },
   "for-agents": { Page: ForAgentsPage, sections: forAgentsSections },
+  mark: { Page: MarkPage, sections: markSections },
   changelog: { Page: ChangelogPage, sections: changelogSections },
 };

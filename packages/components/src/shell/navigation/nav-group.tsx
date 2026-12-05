@@ -1,5 +1,6 @@
 import type { Icon as IconType } from "@phosphor-icons/react";
 import type * as React from "react";
+import { cn } from "../../cn";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../../layout/sidebar/sidebar-menu";
 import {
   SidebarGroup,
@@ -7,6 +8,7 @@ import {
   SidebarGroupLabel,
 } from "../../layout/sidebar/sidebar-sections";
 import type { LinkComponent } from "../link";
+import { type NavIconMotion, navIconBase, navIconMotion, navRowPress } from "./nav-icon-motion";
 
 type AppNavItem = {
   title: string;
@@ -14,6 +16,7 @@ type AppNavItem = {
   icon: IconType;
   external?: boolean;
   count?: number;
+  motion?: NavIconMotion;
 };
 
 type AppNavGroup = { label: string; items: AppNavItem[] };
@@ -41,7 +44,7 @@ function NavItemCount({ count }: { count: number }) {
   return (
     <span
       data-slot="app-nav-count"
-      className="ml-auto text-xs text-muted-foreground tabular-nums group-data-[collapsible=icon]:sr-only"
+      className="ml-auto min-w-5 rounded-pill bg-background px-1.5 py-px text-center text-2xs font-medium text-muted-foreground tabular-nums shadow-[inset_0_0_0_1px_var(--locus-border)] group-data-[collapsible=icon]:sr-only"
     >
       <span className="sr-only">, </span>
       {count}
@@ -52,25 +55,33 @@ function NavItemCount({ count }: { count: number }) {
 function NavItemLink({
   item,
   Link,
+  active,
+  className,
   ...props
-}: React.ComponentProps<"a"> & { item: AppNavItem; Link: LinkComponent | "a" }) {
+}: React.ComponentProps<"a"> & { item: AppNavItem; Link: LinkComponent | "a"; active: boolean }) {
+  const linkClassName = cn("group/nav", className);
   const content = (
     <>
-      <item.icon weight="bold" aria-hidden />
+      <item.icon
+        weight={active ? "fill" : "bold"}
+        aria-hidden
+        data-nav-motion={item.motion ?? "grow"}
+        className={cn(navIconBase, navIconMotion[item.motion ?? "grow"])}
+      />
       <span className="truncate">{item.title}</span>
       {hasCount(item) && <NavItemCount count={item.count} />}
     </>
   );
   if (item.external) {
     return (
-      <a {...props} href={item.href} target="_blank" rel="noreferrer">
+      <a {...props} className={linkClassName} href={item.href} target="_blank" rel="noreferrer">
         {content}
         <span className="sr-only">, opens in a new tab</span>
       </a>
     );
   }
   return (
-    <Link {...props} href={item.href}>
+    <Link {...props} className={linkClassName} href={item.href}>
       {content}
     </Link>
   );
@@ -82,17 +93,21 @@ function NavGroup({ group, activeHref, Link, className }: NavGroupProps) {
       {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
       <SidebarGroupContent>
         <SidebarMenu>
-          {group.items.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                asChild
-                isActive={isActiveHref(item.href, activeHref)}
-                tooltip={tooltipFor(item)}
-              >
-                <NavItemLink item={item} Link={Link} />
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          {group.items.map((item) => {
+            const active = isActiveHref(item.href, activeHref);
+            return (
+              <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={active}
+                  tooltip={tooltipFor(item)}
+                  className={navRowPress}
+                >
+                  <NavItemLink item={item} Link={Link} active={active} />
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          })}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

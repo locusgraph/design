@@ -1,0 +1,33 @@
+:root {
+  --brand-brush: #e2481f;
+  --brand-brush-hair: #c99a5b;
+}
+
+.dark {
+  --brand-brush: #ff6b3d;
+  --brand-brush-hair: #d9ad6f;
+}
+
+.locus-design-brush {
+  fill: var(--brand-brush);
+}
+
+.locus-design-serif {
+  font-family: "Literata Variable", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.locus-design-paintbrush {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: rotate 320ms var(--ease-locus-out);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a:hover .locus-design-paintbrush {
+    rotate: -9deg;
+  }
+}
+

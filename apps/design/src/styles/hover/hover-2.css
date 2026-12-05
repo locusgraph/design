@@ -21,6 +21,10 @@
   pointer-events: none;
 }
 
+:is([data-slot="morph-tray"], [data-slot="quantity-stepper"]) [data-slot="button"]::before {
+  display: none;
+}
+
 :is(
     [data-slot="dropdown-menu-item"],
     [data-slot="dropdown-menu-checkbox-item"],

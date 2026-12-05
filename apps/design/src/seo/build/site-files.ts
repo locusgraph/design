@@ -13,18 +13,13 @@ import {
 } from "../site-meta";
 
 export { agentDocFiles } from "../../agent-docs/agent-doc-files";
+export { iconSvg } from "./site-icon";
 export { sitemapXml } from "./sitemap";
 export { staticPageBody, staticPageMarkdown, withStaticBody } from "./static-page";
 export { notFoundPageMeta };
 
 export async function buildSitePages() {
   return sitePages(await loadAllDemoEntries());
-}
-
-export function iconSvg(size: number) {
-  const diamond = `<path d="M32 13 51 32 32 51 13 32Z" fill="${darkColors.foreground}"/>`;
-  const page = `<rect width="64" height="64" fill="${darkColors.background}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">${page}${diamond}</svg>\n`;
 }
 
 function locusDesignWordmark() {

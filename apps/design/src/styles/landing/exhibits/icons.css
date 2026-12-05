@@ -1,0 +1,121 @@
+@keyframes icon-burst {
+  from {
+    opacity: 0.55;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@keyframes icon-count-in {
+  from {
+    opacity: 0;
+    translate: 0 60%;
+  }
+}
+
+@keyframes icon-count-out {
+  from {
+    opacity: 0;
+    translate: 0 -60%;
+  }
+}
+
+.icon-action {
+  position: relative;
+  transition:
+    color 160ms ease,
+    scale 140ms var(--ease-locus-out),
+    translate 200ms var(--ease-locus-out);
+}
+
+.icon-action:active {
+  scale: 0.95;
+}
+
+.icon-action[aria-pressed="true"] {
+  color: var(--locus-foreground);
+}
+
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 140ms var(--ease-locus-out),
+    scale 140ms var(--ease-locus-out);
+}
+
+.icon-swap > :last-child,
+.icon-swap[data-active] > :first-child {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.icon-swap:not([data-active]) > :first-child,
+.icon-swap[data-active] > :last-child {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 200ms var(--ease-locus-out) 40ms,
+    scale 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms;
+}
+
+.icon-like[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #e5484d;
+  pointer-events: none;
+  animation: icon-burst 520ms var(--ease-locus-out) forwards;
+}
+
+.icon-count {
+  display: inline-block;
+  animation: icon-count-in 240ms var(--ease-locus-out);
+}
+
+.icon-count[data-dir="down"] {
+  animation-name: icon-count-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .icon-action:hover {
+    color: var(--locus-foreground);
+    translate: 0 -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > * {
+    scale: 1;
+    transition-property: opacity;
+  }
+
+  .icon-like[aria-pressed="true"]::after,
+  .icon-count {
+    animation: none;
+  }
+}
+
+.icon-label > span {
+  grid-area: 1 / 1;
+  transition: opacity 160ms ease, translate 200ms var(--ease-locus-out);
+}
+
+.icon-label:not([data-active]) > span:last-child,
+.icon-label[data-active] > span:first-child {
+  opacity: 0;
+  translate: 0 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-label > span {
+    translate: none;
+  }
+}

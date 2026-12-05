@@ -1,5 +1,5 @@
 import { cn } from "@locusgraph/components";
-import { shellEntries } from "../../shells/load-shells";
+import { shellEntries } from "../../shells/registry/load-shells";
 import type { Theme } from "../../url-state";
 import { ShellViewer } from "./shell-viewer";
 import { useCurrentShell } from "./use-current-shell";

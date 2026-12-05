@@ -7,6 +7,7 @@
 @import "@locusgraph/marketing/sources.css";
 @import "@fontsource-variable/inter/opsz.css";
 @import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/literata/opsz-italic.css";
 @import "./styles/index.css";
 
 body {
