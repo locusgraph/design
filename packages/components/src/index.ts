@@ -27,6 +27,18 @@ export * from "./display/media/aspect-ratio";
 export * from "./display/media/carousel";
 export * from "./display/media/carousel-controls";
 export * from "./display/rule-grid/rule-grid";
+export * from "./display/schedule/model/schedule-event";
+export {
+  addScheduleDays,
+  formatScheduleClock,
+  formatScheduleDuration,
+  formatScheduleSpan,
+  toScheduleDate,
+  weekDates,
+  weekStartOf,
+} from "./display/schedule/model/schedule-time";
+export * from "./display/schedule/week-agenda";
+export * from "./display/schedule/week-calendar";
 export * from "./display/separator";
 export * from "./display/skeletons/layouts/skeleton-rule-grid";
 export * from "./display/skeletons/layouts/skeleton-table";
