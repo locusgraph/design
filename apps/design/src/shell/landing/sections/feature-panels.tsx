@@ -3,7 +3,7 @@ import { ArrowRight as ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import type * as React from "react";
 import { PlaygroundLink } from "../../nav/playground-nav";
 import { revealAt, useReveal } from "../motion/use-reveal";
-import { BlocksPreview } from "../previews/blocks-preview";
+import { ActionsPreview } from "../previews/actions/actions-preview";
 import { ComponentsPreview, SkeletonsPreview } from "../previews/foundation-previews";
 import { MarkPreview } from "../previews/mark-preview";
 
@@ -17,10 +17,9 @@ type Panel = {
 
 const panels: Panel[] = [
   {
-    caption: "Usage, wallet and plans.",
-    link: { label: "Blocks", href: "/blocks" },
-    preview: <BlocksPreview />,
-    previewClassName: "items-stretch px-6",
+    caption: "Actions that wait for a sure hand.",
+    link: { label: "Button", href: "/action/button" },
+    preview: <ActionsPreview />,
     tint: "var(--brand-brush)",
   },
   {
