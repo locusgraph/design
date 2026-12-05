@@ -11,9 +11,13 @@ const readingPalette: BrushPalette = {
 };
 
 function logoMarkup(palette: BrushPalette) {
-  const mark = renderToStaticMarkup(createElement(BrushedRays, { fill: palette.ink }));
-  const brush = renderToStaticMarkup(createElement(Paintbrush, { id: "icon", palette }));
-  return `${mark}${brush}`;
+  const logo = createElement(
+    "svg",
+    null,
+    createElement(BrushedRays, { fill: palette.ink }),
+    createElement(Paintbrush, { id: "icon", palette })
+  );
+  return renderToStaticMarkup(logo).replace(/^<svg>|<\/svg>$/g, "");
 }
 
 export function iconSvg(size: number) {
