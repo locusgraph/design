@@ -97,12 +97,12 @@ function AccountsShell() {
         </AppHeader>
       }
     >
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
+      <div className="flex max-w-4xl flex-wrap items-end justify-between gap-4 pb-8">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight">Plan and billing</h1>
           <p className="text-sm text-muted-foreground">Seats, usage and invoices for Acme Inc.</p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" size="sm">
           Compare plans
           <ArrowUpRightIcon weight="bold" aria-hidden data-icon-motion="lean-right" />
         </Button>
