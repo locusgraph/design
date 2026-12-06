@@ -42,14 +42,14 @@ export function PlanSwitch() {
     event.preventDefault();
   };
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
       <PlanPrice plan={plan} />
       <div
         role="radiogroup"
         aria-label="Billing"
         data-plan={plan}
         onKeyDown={moveWithArrows}
-        className="plan-switch relative grid grid-cols-2 rounded-pill border border-border p-0.5"
+        className="plan-switch relative grid shrink-0 grid-cols-2 rounded-pill border border-border p-0.5"
       >
         <span
           aria-hidden
@@ -66,7 +66,7 @@ export function PlanSwitch() {
             aria-checked={plan === option.id}
             tabIndex={plan === option.id ? 0 : -1}
             onClick={() => setPlan(option.id)}
-            className="plan-option relative z-10 flex h-8 items-center justify-center gap-1.5 rounded-pill px-3.5 text-xs font-medium locus-focus-ring"
+            className="plan-option relative z-10 flex h-8 items-center justify-center gap-1.5 rounded-pill px-3.5 text-xs whitespace-nowrap font-medium locus-focus-ring"
           >
             {option.label}
             {option.id === "yearly" && <span className="plan-save tabular-nums">−20%</span>}

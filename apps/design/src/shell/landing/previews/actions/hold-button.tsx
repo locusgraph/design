@@ -32,7 +32,7 @@ function useHold() {
 
 function HoldLabel({ sent }: { sent: boolean }) {
   return (
-    <span className="hold-label grid" data-sent={sent || undefined}>
+    <span className="hold-label grid whitespace-nowrap" data-sent={sent || undefined}>
       <span className="flex items-center gap-2" aria-hidden={sent || undefined}>
         <PlaneIcon weight="bold" aria-hidden className="hold-plane size-4" />
         Hold to send $1,240
@@ -59,7 +59,7 @@ export function HoldButton() {
   };
   return (
     <div className="flex items-center">
-      <div className="relative flex items-center">
+      <div className="relative flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-0">
         <button
           ref={hold.buttonRef}
           type="button"
@@ -90,7 +90,7 @@ export function HoldButton() {
           onClick={hold.undo}
           inert={!sent}
           data-shown={sent || undefined}
-          className="hold-undo absolute right-full mr-2 flex h-9 items-center gap-2 rounded-pill px-3 text-xs text-muted-foreground locus-focus-ring"
+          className="hold-undo flex max-sm:not-data-shown:hidden sm:absolute sm:right-full sm:mr-2 h-9 items-center gap-2 rounded-pill px-3 text-xs text-muted-foreground locus-focus-ring"
         >
           <svg viewBox="0 0 20 20" aria-hidden className="size-4 -rotate-90">
             <circle
