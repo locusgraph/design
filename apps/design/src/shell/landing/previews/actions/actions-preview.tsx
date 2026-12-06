@@ -6,9 +6,9 @@ import { PlanSwitch } from "./plan-switch";
 
 function ActionRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex w-full items-center justify-between gap-4 py-3.5">
+    <div className="flex w-full flex-col items-start gap-2.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <span className="w-14 shrink-0 font-mono text-[0.6875rem] text-faint">{label}</span>
-      <div className="flex min-w-0 flex-1 justify-end">{children}</div>
+      <div className="flex w-full min-w-0 justify-start sm:flex-1 sm:justify-end">{children}</div>
     </div>
   );
 }

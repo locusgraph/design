@@ -106,7 +106,7 @@ function CopyAction() {
 
 export function IconActions() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
+    <div className="flex flex-wrap items-center justify-start gap-2 sm:justify-center">
       <LikeAction />
       <SaveAction />
       <CopyAction />

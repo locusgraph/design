@@ -90,7 +90,7 @@ export function StartWithAgent({ className }: { className?: string }) {
         <span aria-hidden className="agent-aurora" />
         <span aria-hidden className="agent-spot" />
         <AgentChips />
-        <span className="agent-label grid">
+        <span className="agent-label grid whitespace-nowrap">
           <span className="agent-label-idle" aria-hidden={copied || undefined}>
             Start with an agent
           </span>
