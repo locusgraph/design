@@ -4,14 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0c0c0d" />
+    <style>
+      html[data-scripted] [data-static-page] {
+        visibility: hidden;
+      }
+    </style>
     <script>
       (() => {
+        const root = document.documentElement;
         const chosen = new URLSearchParams(location.search).get("theme");
         const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-        const dark = chosen ? chosen === "dark" : prefersDark;
-        if (dark) return;
-        document.documentElement.classList.remove("dark");
-        document.documentElement.style.colorScheme = "light";
+        const theme = ["dark", "light", "reading"].includes(chosen)
+          ? chosen
+          : prefersDark
+            ? "dark"
+            : "light";
+        const barColor = { dark: "#0c0c0d", light: "#f4f4f5", reading: "#f4ecd8" };
+        root.dataset.scripted = "";
+        root.classList.toggle("dark", theme === "dark");
+        root.classList.toggle("reading", theme === "reading");
+        root.style.colorScheme = theme === "dark" ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", barColor[theme]);
       })();
     </script>
     <meta name="apple-mobile-web-app-title" content="Locus" />
