@@ -1,16 +1,18 @@
 import { darkColors, lightColors } from "@locusgraph/tokens";
 import { describe, expect, it } from "vitest";
 import { iconSvg, socialCardElement, webManifest } from "../../src/seo/build/site-files";
+import { readingPalette } from "../../src/seo/build/site-icon";
 import { iconFiles, themeColors } from "../../src/seo/site-meta";
 
 describe("site icons", () => {
-  it("draws the Locus Design diamond on the dark page color at the asked size", () => {
+  it("draws the Locus Design mark and paintbrush in the reading colors at the asked size", () => {
     const svg = iconSvg(64);
     expect(svg.startsWith("<svg")).toBe(true);
     expect(svg).toContain('xmlns="http://www.w3.org/2000/svg"');
     expect(svg).toContain('viewBox="0 0 64 64"');
-    expect(svg).toContain(darkColors.background);
-    expect(svg).toContain(darkColors.foreground);
+    expect(svg).toContain(readingPalette.ground);
+    expect(svg).toContain(readingPalette.ink);
+    expect(svg).toContain(readingPalette.paint);
   });
 });
 

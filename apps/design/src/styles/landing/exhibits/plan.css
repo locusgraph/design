@@ -1,0 +1,59 @@
+.plan-switch {
+  background-color: color-mix(in oklch, var(--locus-foreground) 4%, transparent);
+}
+
+:root:not(.dark) .plan-switch {
+  background-color: var(--locus-surface);
+}
+
+.plan-thumb {
+  width: calc(50% - 2px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 4px 10px -6px rgb(0 0 0 / 0.3);
+  transition: translate 320ms var(--ease-locus-out);
+}
+
+.plan-switch[data-plan="yearly"] .plan-thumb {
+  translate: 100% 0;
+}
+
+.plan-option {
+  color: var(--locus-muted-foreground);
+  transition:
+    color 200ms ease,
+    scale 140ms var(--ease-locus-out);
+}
+
+.plan-option[aria-checked="true"] {
+  color: var(--color-primary-foreground);
+}
+
+.plan-option:active {
+  scale: 0.96;
+}
+
+.plan-save {
+  font-size: 0.625rem;
+  color: var(--brand-brush);
+  transition: color 200ms ease;
+}
+
+.plan-option[aria-checked="true"] .plan-save {
+  color: inherit;
+  opacity: 0.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plan-option[aria-checked="false"]:hover {
+    color: var(--locus-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-thumb {
+    transition-duration: 160ms;
+  }
+
+  .plan-option:active {
+    scale: 1;
+  }
+}

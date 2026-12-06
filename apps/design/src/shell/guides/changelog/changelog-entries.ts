@@ -10,6 +10,21 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-06-schedule-shell",
+    date: "2026-12-06",
+    title: "Week Calendar, Account Menu and an App Shell that moves",
+    packages: ["components 0.10.0", "brand 0.5.0"],
+    changes: [
+      "New WeekCalendar: a week grid with hour lines, hatched off-hours, a now line, overlapping events side by side, a hover slot to create an event and details in a popover. New WeekAgenda shows the same week as a timeline by day.",
+      "Without a now prop, both read the clock in the browser after hydration and move the now line every minute, so server and client render the same HTML.",
+      "New AccountMenu with presence (Available, Away, Do not disturb, Appear offline) and PresenceDot. New HeaderDivider.",
+      "AppSidebar holds the collapse control (⌘B) in its brand row; collapsed, the logo tile becomes the expand button. Nav items take a motion so each icon acts out its place on hover.",
+      "Breaking: AppHeader no longer shows the sidebar trigger or the separator after it on desktop, only on mobile. Apps that use AppHeader without AppSidebar need their own collapse control.",
+      "Brand adds LocusGraphMotion, the mark with live states: loading, processing, thinking, syncing, done and failed.",
+      "Blocks 0.10.2, Loop 0.8.2, Marketing 0.1.2 and json-render 0.4.2 move their peer to components 0.10.0.",
+    ],
+  },
+  {
     id: "2026-12-04-wiki-inbox",
     date: "2026-12-04",
     title: "Wiki, Notification and a livelier Activity Timeline",

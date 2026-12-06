@@ -27,6 +27,18 @@ export * from "./display/media/aspect-ratio";
 export * from "./display/media/carousel";
 export * from "./display/media/carousel-controls";
 export * from "./display/rule-grid/rule-grid";
+export * from "./display/schedule/model/schedule-event";
+export {
+  addScheduleDays,
+  formatScheduleClock,
+  formatScheduleDuration,
+  formatScheduleSpan,
+  toScheduleDate,
+  weekDates,
+  weekStartOf,
+} from "./display/schedule/model/schedule-time";
+export * from "./display/schedule/week-agenda";
+export * from "./display/schedule/week-calendar";
 export * from "./display/separator";
 export * from "./display/skeletons/layouts/skeleton-rule-grid";
 export * from "./display/skeletons/layouts/skeleton-table";
@@ -110,6 +122,8 @@ export * from "./overlay/menu/dropdown-menu-sub";
 export * from "./overlay/popover";
 export * from "./overlay/sheet";
 export * from "./overlay/tooltip";
+export * from "./shell/account/account-menu";
+export * from "./shell/account/presence-dot";
 export * from "./shell/app-header";
 export * from "./shell/app-shell";
 export * from "./shell/breadcrumbs";
@@ -120,5 +134,6 @@ export * from "./shell/docs/on-this-page";
 export * from "./shell/link";
 export * from "./shell/navigation/app-sidebar";
 export type { AppNavGroup, AppNavItem } from "./shell/navigation/nav-group";
+export type { NavIconMotion } from "./shell/navigation/nav-icon-motion";
 export * from "./shell/navigation/skip-link";
 export * from "./shell/theme-toggle";

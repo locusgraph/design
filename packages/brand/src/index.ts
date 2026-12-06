@@ -5,6 +5,11 @@ export {
   type LocusGraphIconVariant,
 } from "./icons/locusgraph-icon";
 export { LocusGraphMark } from "./locusgraph-mark";
+export {
+  LocusGraphMotion,
+  type LocusGraphMotionProps,
+  type MarkMotionState,
+} from "./motion/locusgraph-motion";
 export { type Product, ProductWordmark, productNames } from "./product/product-wordmark";
 export { SpendGraphMark } from "./product/spendgraph-mark";
 export { SpendGraphWordmark } from "./product/spendgraph-wordmark";

@@ -1,5 +1,5 @@
 import { useDocumentTheme } from "../shell/theme/document-theme";
-import { findShellEntry } from "../shells/load-shells";
+import { findShellEntry } from "../shells/registry/load-shells";
 import type { Theme } from "../url-state";
 
 type FrameShellProps = { id: string; theme: Theme };

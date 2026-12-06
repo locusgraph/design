@@ -1,0 +1,125 @@
+@media (hover: hover) and (pointer: fine) {
+  .paint-studio,
+  .paint-studio * {
+    cursor: none;
+  }
+}
+
+.paint-studio[data-painting] {
+  user-select: none;
+}
+
+.studio-cursor {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-locus-out);
+  will-change: transform;
+}
+
+.studio-cursor[data-visible] {
+  opacity: 1;
+}
+
+.studio-cursor-body {
+  transition:
+    scale 220ms var(--ease-locus-out),
+    rotate 260ms var(--ease-locus-out);
+}
+
+.studio-cursor[data-lift] .studio-cursor-body {
+  scale: 1.12;
+  rotate: -10deg;
+}
+
+.studio-cursor[data-press] .studio-cursor-body {
+  scale: 0.88;
+  rotate: 6deg;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .studio-cursor {
+    display: none;
+  }
+}
+
+.studio-swatch {
+  box-shadow: 0 0 0 0 var(--locus-foreground);
+  transition:
+    scale 160ms var(--ease-locus-out),
+    box-shadow 200ms var(--ease-locus-out);
+}
+
+.studio-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--locus-background),
+    0 0 0 3.5px var(--locus-foreground);
+}
+
+.studio-swatch:active,
+.studio-action:active:not(:disabled),
+.studio-save:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.studio-action {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    scale 140ms var(--ease-locus-out);
+}
+
+.studio-save {
+  transition:
+    opacity 200ms ease,
+    scale 140ms var(--ease-locus-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-swatch:hover {
+    scale: 1.15;
+  }
+
+  .studio-action:hover:not(:disabled) {
+    color: var(--locus-foreground);
+    background-color: color-mix(in oklch, var(--locus-foreground) 8%, transparent);
+  }
+}
+
+.studio-save-icon > *,
+.studio-save-label > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 220ms var(--ease-locus-out),
+    translate 220ms var(--ease-locus-out),
+    filter 220ms var(--ease-locus-out);
+}
+
+.studio-save-icon > :last-child,
+.studio-save-label > :last-child,
+.studio-save[data-saved] :is(.studio-save-icon, .studio-save-label) > :first-child {
+  opacity: 0;
+  translate: 0 60%;
+  filter: blur(2px);
+}
+
+.studio-save[data-saved] :is(.studio-save-icon, .studio-save-label) > :first-child {
+  translate: 0 -60%;
+}
+
+.studio-save[data-saved] :is(.studio-save-icon, .studio-save-label) > :last-child {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-cursor-body,
+  .studio-save-icon > *,
+  .studio-save-label > * {
+    transition-property: opacity;
+  }
+
+  .studio-save :is(.studio-save-icon, .studio-save-label) > * {
+    translate: 0 0;
+    filter: none;
+  }
+}

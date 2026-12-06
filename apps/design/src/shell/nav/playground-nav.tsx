@@ -26,6 +26,7 @@ export function playgroundNavGroups(library: Library): DocsNavGroup[] {
         { title: "Principles", href: "/principles" },
         { title: "HITL", href: "/human-in-the-loop" },
         { title: "For agents", href: "/for-agents" },
+        { title: "The mark", href: "/mark" },
         { title: "Changelog", href: "/changelog" },
       ],
     },

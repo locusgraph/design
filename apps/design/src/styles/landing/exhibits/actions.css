@@ -1,0 +1,119 @@
+.hold-button {
+  transition: scale 150ms var(--ease-locus-out);
+}
+
+.hold-button:active:not([aria-disabled="true"]) {
+  scale: 0.97;
+}
+
+.hold-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.hold-fill {
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--brand-brush), color-mix(in oklch, var(--brand-brush) 82%, var(--brand-brush-hair)));
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 220ms var(--ease-locus-out);
+}
+
+.hold-button:is([data-state="holding"], [data-state="sent"]) .hold-fill {
+  clip-path: inset(0 0 0 0);
+}
+
+.hold-button[data-state="holding"] .hold-fill {
+  transition: clip-path 1200ms linear;
+}
+
+.hold-button[data-state="idle"] .hold-fill {
+  transition-duration: 240ms;
+}
+
+.hold-label > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 260ms var(--ease-locus-out),
+    translate 260ms var(--ease-locus-out),
+    filter 260ms var(--ease-locus-out);
+}
+
+.hold-label > :last-child,
+.hold-label[data-sent] > :first-child {
+  opacity: 0;
+  translate: 0 70%;
+  filter: blur(2px);
+}
+
+.hold-label[data-sent] > :first-child {
+  translate: 0 -70%;
+}
+
+.hold-label[data-sent] > :last-child {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+}
+
+.hold-plane {
+  transition: translate 240ms var(--ease-locus-out), rotate 240ms var(--ease-locus-out);
+}
+
+.hold-button[data-state="holding"] .hold-plane {
+  translate: 3px -2px;
+  rotate: -8deg;
+}
+
+.hold-undo {
+  opacity: 0;
+  translate: 6px 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms var(--ease-locus-out),
+    translate 150ms var(--ease-locus-out),
+    color 160ms ease,
+    scale 140ms var(--ease-locus-out);
+}
+
+.hold-undo[data-shown] {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+  transition-duration: 260ms, 260ms, 160ms, 140ms;
+  transition-delay: 140ms, 140ms, 0ms, 0ms;
+}
+
+.hold-undo:active {
+  scale: 0.95;
+}
+
+.hold-undo-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hold-undo[data-shown] .hold-undo-ring {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 4000ms linear;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hold-button[data-state="idle"]:hover .hold-plane {
+    translate: 2px -2px;
+  }
+
+  .hold-undo:hover {
+    color: var(--locus-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-label > *,
+  .hold-label[data-sent] > * {
+    translate: 0 0;
+    filter: none;
+  }
+
+  .hold-plane {
+    transition: none;
+  }
+}

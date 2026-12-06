@@ -40,6 +40,19 @@ describe("DocsShell", () => {
     );
   });
 
+  it("renders a custom logo in place of the icon and name", () => {
+    const html = renderToStaticMarkup(
+      <DocsHeader
+        brand={{ name: "locus", icon: <span />, href: "/", logo: <b>custom logo</b> }}
+        links={[]}
+        activeHref="/"
+        mobileNav={<span>mobile</span>}
+      />
+    );
+    expect(html).toContain("<b>custom logo</b>");
+    expect(html).not.toContain('<span class="font-bold">locus</span>');
+  });
+
   it("renders header, sidebar and body", () => {
     const html = renderDocs();
     expect(html).toContain('data-slot="docs-header"');

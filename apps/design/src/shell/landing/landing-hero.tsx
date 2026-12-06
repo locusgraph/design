@@ -1,61 +1,48 @@
 import { Button } from "@locusgraph/components";
 import { ArrowRight as ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { PlaygroundLink } from "../nav/playground-nav";
-import { CopyCommand } from "./actions/copy-command";
 import { StartWithAgent } from "./actions/start-with-agent";
+import { RevealWords } from "./motion/reveal-words";
+import { RotatingWord } from "./motion/rotating-word";
+import { revealAt, useReveal } from "./motion/use-reveal";
 
-function NewLoopPill() {
-  return (
-    <PlaygroundLink
-      href="/loop"
-      className="group flex items-center gap-2 rounded-pill bg-card py-1 pr-3 pl-1 text-xs ring-1 ring-border locus-focus-ring hover:bg-accent"
-    >
-      <span className="rounded-pill bg-foreground px-2 py-0.5 font-medium text-background">
-        New
-      </span>
-      <span>Loop, the agent kit</span>
-      <ArrowRightIcon
-        weight="bold"
-        aria-hidden
-        className="size-3 text-muted-foreground motion-safe:transition-transform group-hover:translate-x-0.5"
-      />
-    </PlaygroundLink>
-  );
-}
+const heroVerbs = ["ask.", "plan.", "wait.", "explain.", "remember."];
 
 export function LandingHero() {
+  const ref = useReveal<HTMLElement>({ onLoad: true });
   return (
-    <header className="locus-brand-grid-quiet relative flex flex-col items-start gap-6 px-6 pt-16 pb-4 sm:px-10 sm:pt-20">
-      <NewLoopPill />
-      <h1 className="max-w-3xl font-heading text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
-        Design that keeps humans in the loop.
-      </h1>
-      <p className="max-w-xl text-lg text-pretty text-muted-foreground">
-        Agents ask before they act. Components, blocks and Loop give your product the UI for it, in
-        light and dark.
+    <header
+      ref={ref}
+      data-reveal
+      className="mx-auto flex w-full max-w-3xl flex-col items-start gap-6 px-6 pt-24 pb-6 sm:pt-36 sm:pb-10"
+    >
+      <p className="reveal-item text-sm text-muted-foreground" style={revealAt(60)}>
+        An open source design system from LocusGraph
       </p>
-      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+      <h1
+        className="font-heading text-[2.75rem] leading-[1.04] font-normal tracking-[-0.035em] sm:text-[4rem]"
+        style={revealAt(160)}
+      >
+        <span className="sr-only">Design agents that ask before they act.</span>
+        <span aria-hidden>
+          <RevealWords text="Design agents that" /> <RotatingWord words={heroVerbs} firstAt={420} />
+        </span>
+      </h1>
+      <div
+        className="reveal-item mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
+        style={revealAt(620)}
+      >
         <StartWithAgent />
-        <Button asChild size="lg" variant="ghost" className="-ml-4 sm:ml-0">
+        <Button asChild size="lg" variant="outline" className="group/browse rounded-pill">
           <PlaygroundLink href="/components">
             Browse components
-            <ArrowRightIcon weight="bold" aria-hidden />
+            <ArrowRightIcon
+              weight="bold"
+              aria-hidden
+              className="transition-transform duration-200 ease-locus-out motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/browse:translate-x-1"
+            />
           </PlaygroundLink>
         </Button>
-      </div>
-      <div className="flex w-full max-w-xl flex-col gap-2">
-        <span className="locus-eyebrow">Or copy the source</span>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <div className="min-w-0 flex-1">
-            <CopyCommand command="pnpm dlx shadcn@latest add @locus/approval" />
-          </div>
-          <PlaygroundLink
-            href="/installation#copy-with-shadcn"
-            className="text-sm font-medium text-muted-foreground underline-offset-4 locus-focus-ring hover:text-foreground line-link"
-          >
-            Registry →
-          </PlaygroundLink>
-        </div>
       </div>
     </header>
   );

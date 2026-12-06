@@ -1,0 +1,27 @@
+:root:not(.dark) .action-exhibit .icon-action {
+  background-color: var(--locus-surface);
+}
+
+.action-exhibit .icon-action {
+  transition:
+    color 160ms ease,
+    border-color 200ms ease,
+    box-shadow 240ms var(--ease-locus-out),
+    translate 240ms var(--ease-locus-out),
+    scale 140ms var(--ease-locus-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action-exhibit .icon-action:hover {
+    border-color: color-mix(in oklch, var(--locus-foreground) 22%, transparent);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 6px 14px -8px rgb(0 0 0 / 0.18);
+    color: var(--locus-foreground);
+    translate: 0 -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-exhibit .icon-action {
+    translate: none;
+  }
+}

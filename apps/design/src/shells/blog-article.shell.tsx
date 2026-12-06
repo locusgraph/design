@@ -1,7 +1,7 @@
 import { OnThisPage, ThemeToggle } from "@locusgraph/components";
 import { BlogArticle, blogArticleSections } from "./content/blog-article";
 import { useShellTheme } from "./content/use-shell-theme";
-import { defineShell } from "./define-shell";
+import { defineShell } from "./registry/define-shell";
 
 function BlogArticleShell() {
   const [theme, setTheme] = useShellTheme();

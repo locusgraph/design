@@ -9,7 +9,13 @@ import { Sheet, SheetContent, SheetTitle } from "../../overlay/sheet";
 import type { LinkComponent } from "../link";
 import { DocsNavList } from "./docs-sidebar";
 
-type DocsBrand = { name: string; product?: string; icon: React.ReactNode; href: string };
+type DocsBrand = {
+  name: string;
+  product?: string;
+  icon: React.ReactNode;
+  href: string;
+  logo?: React.ReactNode;
+};
 type DocsHeaderLink = { title: string; href: string };
 
 type DocsHeaderProps = {
@@ -81,11 +87,15 @@ function DocsHeader({
           href={brand.href}
           className="flex items-center gap-2 font-brand text-base tracking-tight"
         >
-          {brand.icon}
-          <span>
-            <span className="font-bold">{brand.name}</span>
-            {brand.product && <span className="font-light">{brand.product}</span>}
-          </span>
+          {brand.logo ?? (
+            <>
+              {brand.icon}
+              <span>
+                <span className="font-bold">{brand.name}</span>
+                {brand.product && <span className="font-light">{brand.product}</span>}
+              </span>
+            </>
+          )}
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {links.map((link) => (

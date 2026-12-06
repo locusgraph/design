@@ -11,6 +11,7 @@ const sharedGlobals = [
   "Element",
   "Node",
   "Event",
+  "CustomEvent",
   "FormData",
 ];
 

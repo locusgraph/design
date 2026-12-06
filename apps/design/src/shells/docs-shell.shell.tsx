@@ -8,7 +8,7 @@ import {
 } from "@locusgraph/components";
 import { DocsArticle, docsArticleSections } from "./content/docs-article";
 import { useShellTheme } from "./content/use-shell-theme";
-import { defineShell } from "./define-shell";
+import { defineShell } from "./registry/define-shell";
 
 const navGroups = [
   {
