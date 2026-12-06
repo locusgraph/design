@@ -1,4 +1,10 @@
 [data-theme-lab] {
+  --primary: var(--locus-btn);
+  --primary-foreground: var(--locus-btn-ink);
+  --ring: var(--locus-interactive);
+  --border: var(--locus-border);
+  --input: var(--locus-input);
+  --muted-foreground: var(--locus-muted-foreground);
   --btn-hover: color-mix(in oklch, var(--locus-btn) 84%, var(--locus-background));
   --btn-active: color-mix(in oklch, var(--locus-btn) 72%, var(--locus-background));
   --grey-a1: color-mix(in oklch, var(--locus-foreground) 4%, transparent);
