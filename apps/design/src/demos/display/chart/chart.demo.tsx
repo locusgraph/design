@@ -43,6 +43,7 @@ function PlaygroundChart({ indicator, legend, grid, header }: PlaygroundChartPro
         <ChartHeader
           title="Agent runs"
           value={compact.format(totalOf(rows, (row) => row.runs))}
+          valueKey={range}
           change={changeOf(rows, (row) => row.runs)}
           changeLabel={`over ${range}`}
           action={<RangeSwitch value={range} onChange={setRange} />}
@@ -86,6 +87,7 @@ export default defineDemo({
     },
     { name: "ChartHeader.title", type: "ReactNode" },
     { name: "ChartHeader.value", type: "ReactNode" },
+    { name: "ChartHeader.valueKey", type: "Key" },
     { name: "ChartHeader.change", type: "number" },
     { name: "ChartHeader.changeLabel", type: "ReactNode" },
     { name: "ChartHeader.action", type: "ReactNode" },

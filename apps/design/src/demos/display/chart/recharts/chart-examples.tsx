@@ -65,6 +65,7 @@ export function UsageBars() {
       <ChartHeader
         title="Agent runs"
         value={compact.format(totalOf(rows, (row) => row.runs))}
+        valueKey={range}
         change={changeOf(rows, (row) => row.runs)}
         changeLabel={`over ${range}`}
         action={<RangeSwitch value={range} onChange={setRange} />}
@@ -91,6 +92,7 @@ export function RevenueLine() {
       <ChartHeader
         title="Revenue"
         value={money.format(totalOf(rows, (row) => row.amount))}
+        valueKey={range}
         change={changeOf(rows, (row) => row.amount)}
         changeLabel={`over ${range}`}
         action={<RangeSwitch value={range} onChange={setRange} />}
