@@ -125,7 +125,7 @@ export function App() {
               />
             }
           >
-            <HeaderActions settings={settings} onSearch={openSearch} />
+            <HeaderActions settings={settings} onSearch={openSearch} showPreviewSize={isDemoPage} />
           </DocsHeader>
         }
         sidebar={
