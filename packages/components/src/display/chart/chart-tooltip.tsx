@@ -70,7 +70,7 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "rounded-md grid min-w-[8rem] items-start gap-1.5 bg-popover px-2.5 py-1.5 text-xs text-popover-foreground ring-1 ring-border",
+        "rounded-md grid min-w-[8rem] items-start gap-1.5 bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-[0_8px_24px_-12px_rgb(0_0_0/0.3)] ring-1 ring-border",
         className
       )}
     >
