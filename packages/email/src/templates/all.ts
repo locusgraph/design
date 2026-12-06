@@ -1,6 +1,7 @@
 import { emailVerificationEmail } from "./account/email-verification";
 import { welcomeEmail } from "./account/welcome";
 import { approvalRequestedEmail } from "./agent/approval-requested";
+import { agentShareInviteEmail } from "./agent/share-invite";
 import { lowCreditsEmail } from "./billing/low-credits";
 import { paymentFailedEmail } from "./billing/payment-failed";
 import { planChangedEmail } from "./billing/plan-changed";
@@ -40,6 +41,7 @@ export const emailTemplates = {
   usageSummary: usageSummaryEmail,
   spendLimitReached: spendLimitReachedEmail,
   approvalRequested: approvalRequestedEmail,
+  agentShareInvite: agentShareInviteEmail,
 };
 
 export type EmailTemplateName = keyof typeof emailTemplates;

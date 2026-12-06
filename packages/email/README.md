@@ -30,6 +30,7 @@ const { subject, html, text } = invitationEmail({
 | `planChangedEmail` | An upgrade or downgrade |
 | `spendLimitReachedEmail` | Spend limit hit, requests paused |
 | `approvalRequestedEmail` | An agent waiting for a person to approve an action |
+| `agentShareInviteEmail` | An agent shared with you as read or write, waiting for you to accept |
 | `invitationEmail` | Invitation to join an organization |
 | `receiptEmail` | A payment receipt, amount in cents |
 | `lowCreditsEmail` | Low or empty wallet, balance in micro-USD |

@@ -86,7 +86,7 @@ function PlainText() {
 export default defineDemo({
   title: "Email",
   description:
-    "The branded email kit from @locusgraph/email: a 560px layout with the product mark and wordmark, a mono label, a heading, body text, ruled rows and one pill button, all with inline styles from tokens. Twenty templates cover account, organization, members, keys, billing, usage and agent approval; each returns a subject, HTML and a plain text part. Pass `product`, a `brand` override for the logo, name and wordmark, and `overrides` for any text slot, or set them once with `createEmails`. Every template also gets a raw link under its button and, for security emails, a calm footer.",
+    "The branded email kit from @locusgraph/email: a 560px layout with the product mark and wordmark, a mono label, a heading, body text, ruled rows and one pill button, all with inline styles from tokens. Twenty-one templates cover account, organization, members, keys, billing, usage, agent approval and agent sharing; each returns a subject, HTML and a plain text part. Pass `product`, a `brand` override for the logo, name and wordmark, and `overrides` for any text slot, or set them once with `createEmails`. Every template also gets a raw link under its button and, for security emails, a calm footer.",
   controls: {
     template: select(emailTemplates, "invitation"),
     product: select(emailProducts, "locusgraph"),
@@ -110,6 +110,10 @@ export default defineDemo({
     {
       name: "approvalRequestedEmail",
       type: "(props: ApprovalRequestedEmailProps) => RenderedEmail",
+    },
+    {
+      name: "agentShareInviteEmail",
+      type: "(props: AgentShareInviteEmailProps) => RenderedEmail",
     },
     { name: "invitationEmail", type: "(props: InvitationEmailProps) => RenderedEmail" },
     { name: "receiptEmail", type: "(props: ReceiptEmailProps) => RenderedEmail" },
