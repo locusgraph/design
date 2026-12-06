@@ -14,7 +14,7 @@ export function SegmentedRow<Value extends string>({
   onValueChange,
 }: SegmentedRowProps<Value>) {
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
       <span className="locus-eyebrow">{label}</span>
       <ToggleGroup
         type="single"
@@ -25,7 +25,7 @@ export function SegmentedRow<Value extends string>({
         aria-label={label}
       >
         {options.map((option) => (
-          <ToggleGroupItem key={option.value} value={option.value} className="px-3">
+          <ToggleGroupItem key={option.value} value={option.value} className="px-2.5">
             {option.label}
           </ToggleGroupItem>
         ))}

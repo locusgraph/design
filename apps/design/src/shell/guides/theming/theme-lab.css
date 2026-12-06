@@ -14,11 +14,28 @@
   --btn-subtle: color-mix(in oklch, var(--locus-btn) 12%, transparent);
 }
 
-[data-theme-lab] [data-slot="button"][data-variant="default"]:hover:not(:disabled) {
+[data-theme-lab]
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:not(
+    :disabled
+  ) {
+  background-color: var(--locus-btn);
+  background-image: none;
+  color: var(--locus-btn-ink);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+[data-theme-lab]
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:hover:not(
+    :disabled
+  ) {
   background-color: var(--btn-hover);
 }
 
-[data-theme-lab] [data-slot="button"][data-variant="default"]:active:not(:disabled) {
+[data-theme-lab]
+  :is([data-slot="button"], [data-slot$="-trigger"][data-size])[data-variant="default"]:active:not(
+    :disabled
+  ) {
   background-color: var(--btn-active);
 }
 
