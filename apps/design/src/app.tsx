@@ -31,6 +31,7 @@ import { DemoPage } from "./shell/page/demo-page";
 import { usePageDocs } from "./shell/page/page-docs";
 import { RouteAnnouncer } from "./shell/route-announcer";
 import { colorSchemeOf, useDocumentTheme } from "./shell/theme/document-theme";
+import { useSystemTheme } from "./shell/theme/system-theme";
 import { readShellSettings, useLocation } from "./url-state";
 
 const brand = {
@@ -66,7 +67,7 @@ function usePrefetchLibrary(id: ReturnType<typeof libraryOfPath>["id"]) {
 
 export function App() {
   const { path, params } = useLocation();
-  const settings = readShellSettings(params);
+  const settings = readShellSettings(params, useSystemTheme());
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const openSearch = useCallback((query = "") => {
