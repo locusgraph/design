@@ -19,14 +19,16 @@ function stepToward(
 
 function stepPause(state: EngineState, config: EngineConfig, ms: number) {
   const pause = state.pause;
+  const clock = config.now ?? Date.now() / 1000;
+  const elapsed = pause.lastClock === null ? 0 : Math.max(0, clock - pause.lastClock);
+  pause.lastClock = clock;
   pause.progress = stepToward(state, pause.progress, config.paused ? 1 : 0, 0.12, ms);
-  pause.debt += (ms / 1000) * pause.progress;
+  pause.debt += elapsed * pause.progress;
   if (!config.paused && pause.debt > 0) {
     pause.debt = approach(pause.debt, 0, pause.debt > 10 ? 0.2 : 0.08, ms);
     if (pause.debt < 0.01) pause.debt = 0;
   }
   pause.frozenCandles = config.paused ? (pause.frozenCandles ?? config.candles.slice()) : null;
-  const clock = config.now ?? Date.now() / 1000;
   return clock - pause.debt;
 }
 

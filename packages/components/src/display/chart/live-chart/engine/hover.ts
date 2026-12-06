@@ -15,7 +15,8 @@ type HoverInput = {
 };
 
 function sameHover(first: LiveHover | null, second: LiveHover | null) {
-  return first?.time === second?.time && first?.value === second?.value;
+  if (!first || !second) return first === second;
+  return Math.round(first.x) === Math.round(second.x) && first.value === second.value;
 }
 
 function hoverTime(state: EngineState, config: EngineConfig, input: HoverInput) {

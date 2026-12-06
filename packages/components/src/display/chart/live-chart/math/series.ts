@@ -43,10 +43,16 @@ function candleAt(candles: LiveCandle[], width: number, time: number) {
   return candles.find((candle) => time >= candle.time && time < candle.time + width) ?? null;
 }
 
+function closesOf(candles: LiveCandle[]): LivePoint[] {
+  return candles.map((candle) => ({ time: candle.time, value: candle.close }));
+}
+
 function momentumOf(points: LivePoint[], lookback = 20): LiveMomentum {
   if (points.length < 5) return "flat";
   const recent = points.slice(-lookback).map((point) => point.value);
-  const spread = Math.max(...recent) - Math.min(...recent);
+  const spread =
+    recent.reduce((top, value) => Math.max(top, value), Number.NEGATIVE_INFINITY) -
+    recent.reduce((bottom, value) => Math.min(bottom, value), Number.POSITIVE_INFINITY);
   if (spread === 0) return "flat";
   const tail = points.slice(-5);
   const delta = (tail.at(-1)?.value ?? 0) - (tail[0]?.value ?? 0);
@@ -55,4 +61,4 @@ function momentumOf(points: LivePoint[], lookback = 20): LiveMomentum {
   return "flat";
 }
 
-export { approach, candleAt, candlesBetween, momentumOf, pointsBetween, settle, valueAt };
+export { approach, candleAt, candlesBetween, closesOf, momentumOf, pointsBetween, settle, valueAt };

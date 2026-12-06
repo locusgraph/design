@@ -61,7 +61,12 @@ type EngineState = {
   range: ValueRange | null;
   window: WindowMotion;
   hover: HoverMotion;
-  pause: { progress: number; debt: number; frozenCandles: LiveCandle[] | null };
+  pause: {
+    progress: number;
+    debt: number;
+    lastClock: number | null;
+    frozenCandles: LiveCandle[] | null;
+  };
   reveal: number;
   loading: number;
   lineShare: number;
@@ -86,7 +91,7 @@ function createEngineState(config: EngineConfig): EngineState {
       startedAt: 0,
     },
     hover: { x: null, amount: 0, reported: null, paint: null },
-    pause: { progress: 0, debt: 0, frozenCandles: null },
+    pause: { progress: 0, debt: 0, lastClock: null, frozenCandles: null },
     reveal: 0,
     loading: config.loading ? 1 : 0,
     lineShare: config.mode === "line" ? 1 : 0,

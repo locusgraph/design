@@ -4,7 +4,7 @@ import { drawCrosshair } from "../draw/crosshair";
 import { drawIdle, drawTrack } from "../draw/curve";
 import { drawLevelLine, drawLiveDot, drawValueTag } from "../draw/marks";
 import type { LiveCandle } from "../live-chart-types";
-import { candlesBetween, momentumOf, pointsBetween } from "../math/series";
+import { candlesBetween, closesOf, momentumOf, pointsBetween } from "../math/series";
 import type { ScreenPoint } from "../math/spline";
 import type { LivePalette } from "../palette";
 import { stepHover, type VisibleTrack } from "./hover";
@@ -78,8 +78,9 @@ function renderFrame(
   }
   const single = tracks[0];
   const tagShown = config.tag && !config.multi && state.reveal > 0.6;
+  const latestCandle = liveCandle ?? allCandles.at(-1);
   const tagValue = candleView
-    ? (liveCandle?.close ?? single?.motion.value ?? 0)
+    ? (latestCandle?.close ?? single?.motion.value ?? 0)
     : (single?.motion.value ?? 0);
   const tagY = Math.max(layout.top, Math.min(layout.bottom, layout.toY(tagValue)));
   context.globalAlpha = state.reveal;
@@ -146,7 +147,7 @@ function renderFrame(
       config.momentum === false
         ? null
         : config.momentum === true
-          ? momentumOf(single?.visible ?? [])
+          ? momentumOf(candleView ? closesOf(candles) : (single?.visible ?? []))
           : config.momentum;
     drawValueTag(context, layout, palette, {
       y: tagY,

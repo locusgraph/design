@@ -2,8 +2,12 @@ type ValueRange = { min: number; max: number };
 
 function paddedRange(values: number[], exaggerate: boolean): ValueRange | null {
   if (values.length === 0) return null;
-  let min = Math.min(...values);
-  let max = Math.max(...values);
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  for (const value of values) {
+    if (value < min) min = value;
+    if (value > max) max = value;
+  }
   const spread = max - min;
   const floor = spread * (exaggerate ? 0.02 : 0.1) || (exaggerate ? 0.04 : 0.4);
   if (spread < floor) {

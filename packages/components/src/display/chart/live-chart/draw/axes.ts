@@ -23,6 +23,10 @@ function fadeLabels(
   }
 }
 
+function gridValue(value: number) {
+  return Number(value.toPrecision(12));
+}
+
 function drawGrid(
   context: CanvasRenderingContext2D,
   layout: ChartLayout,
@@ -42,11 +46,13 @@ function drawGrid(
   const fine = coarse / 2;
   const fineAlpha = Math.max(0, Math.min(1, (fine * pixelsPerUnit - 40) / 20));
   const targets = new Map<number, number>();
-  for (let value = Math.ceil(layout.min / fine) * fine; value <= layout.max; value += fine) {
+  const lastStep = Math.floor(layout.max / fine);
+  for (let step = Math.ceil(layout.min / fine); step <= lastStep; step++) {
+    const value = gridValue(step * fine);
     const y = layout.toY(value);
     const fromEdge = Math.min(y - layout.top, layout.bottom - y);
     const weight = isMultipleOf(value, coarse) ? 1 : fineAlpha;
-    targets.set(Math.round(value * 1000), weight * edgeFade(fromEdge, 28));
+    targets.set(value, weight * edgeFade(fromEdge, 28));
   }
   fadeLabels(state, state.gridLabels, targets, ms);
   context.save();
@@ -54,9 +60,8 @@ function drawGrid(
   context.textAlign = "left";
   context.textBaseline = "middle";
   context.lineWidth = 1;
-  for (const [key, alpha] of state.gridLabels) {
+  for (const [value, alpha] of state.gridLabels) {
     if (alpha < 0.02) continue;
-    const value = key / 1000;
     const y = Math.round(layout.toY(value)) + 0.5;
     if (y < layout.top - 8 || y > layout.bottom + 8) continue;
     context.strokeStyle = rgba(palette.border, alpha);
