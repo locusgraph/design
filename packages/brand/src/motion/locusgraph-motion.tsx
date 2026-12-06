@@ -82,16 +82,19 @@ function useMarkAnimation(
     const wake = () => {
       if (!settled && visible && !document.hidden && !frame) frame = requestAnimationFrame(tick);
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? true;
-      wake();
-    });
-    observer.observe(root);
+    const observer =
+      typeof IntersectionObserver === "undefined"
+        ? undefined
+        : new IntersectionObserver(([entry]) => {
+            visible = entry?.isIntersecting ?? true;
+            wake();
+          });
+    observer?.observe(root);
     document.addEventListener("visibilitychange", wake);
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
+      observer?.disconnect();
       document.removeEventListener("visibilitychange", wake);
     };
   }, [svg, live, state, onSettle]);

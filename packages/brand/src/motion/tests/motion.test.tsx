@@ -1,17 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { LocusGraphMotion } from "../index";
-import { CROSS, CROSS_RANK, TICK, TICK_RANK } from "../motion/geometry/mark-endings";
-import {
-  BURST,
-  COUNT,
-  HALO,
-  MARK,
-  POINT,
-  type Ray,
-  rayPath,
-} from "../motion/geometry/mark-formations";
-import { markArrival, markStill, markTarget } from "../motion/mark-states";
+import { LocusGraphMotion } from "../../index";
+import { CROSS, CROSS_RANK, TICK, TICK_RANK } from "../geometry/mark-endings";
+import { BURST, COUNT, HALO, MARK, POINT, type Ray, rayPath } from "../geometry/mark-formations";
+import { markArrival, markStill, markTarget } from "../mark-states";
 
 function innerEnd(ray: Ray) {
   return {
