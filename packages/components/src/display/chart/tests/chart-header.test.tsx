@@ -28,3 +28,12 @@ describe("ChartChange", () => {
     expect(html).toContain('data-trend="down"');
   });
 });
+
+describe("ChartChange rounding", () => {
+  it("shows a change that rounds to zero as flat, with no arrow", () => {
+    const html = renderToStaticMarkup(<ChartChange change={-0.03} />);
+    expect(html).toContain(">0%");
+    expect(html).toContain('data-trend="flat"');
+    expect(html).not.toContain("<svg");
+  });
+});

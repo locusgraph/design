@@ -20,29 +20,42 @@ type ChartChangeProps = React.ComponentProps<"span"> & {
   label?: React.ReactNode;
 };
 
-function formatChange(change: number) {
-  const rounded = Math.round(Math.abs(change) * 10) / 10;
-  return `${change < 0 ? "−" : "+"}${rounded}%`;
+function roundChange(change: number) {
+  return Math.round(change * 10) / 10;
 }
 
+function trendOf(rounded: number) {
+  if (rounded < 0) return "down";
+  if (rounded > 0) return "up";
+  return "flat";
+}
+
+function formatChange(rounded: number) {
+  if (rounded === 0) return "0%";
+  return `${rounded < 0 ? "−" : "+"}${Math.abs(rounded)}%`;
+}
+
+const trendTone = { down: "text-destructive", up: "text-good", flat: "text-muted-foreground" };
+
 function ChartChange({ change, label, className, ...props }: ChartChangeProps) {
-  const falling = change < 0;
-  const Arrow = falling ? ArrowDownRightIcon : ArrowUpRightIcon;
+  const rounded = roundChange(change);
+  const trend = trendOf(rounded);
+  const Arrow = trend === "down" ? ArrowDownRightIcon : ArrowUpRightIcon;
   return (
     <span
       data-slot="chart-change"
-      data-trend={falling ? "down" : "up"}
+      data-trend={trend}
       className={cn("inline-flex items-center gap-1 text-xs text-muted-foreground", className)}
       {...props}
     >
       <span
         className={cn(
           "inline-flex items-center gap-0.5 font-medium tabular-nums",
-          falling ? "text-destructive" : "text-good"
+          trendTone[trend]
         )}
       >
-        <Arrow weight="bold" aria-hidden className="size-3" />
-        {formatChange(change)}
+        {trend === "flat" ? null : <Arrow weight="bold" aria-hidden className="size-3" />}
+        {formatChange(rounded)}
       </span>
       {label}
     </span>
@@ -52,6 +65,7 @@ function ChartChange({ change, label, className, ...props }: ChartChangeProps) {
 type ChartHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: React.ReactNode;
   value?: React.ReactNode;
+  valueKey?: React.Key;
   change?: number;
   changeLabel?: React.ReactNode;
   action?: React.ReactNode;
@@ -60,6 +74,7 @@ type ChartHeaderProps = Omit<React.ComponentProps<"div">, "title"> & {
 function ChartHeader({
   title,
   value,
+  valueKey,
   change,
   changeLabel,
   action,
@@ -76,7 +91,7 @@ function ChartHeader({
         <span className="text-xs text-muted-foreground">{title}</span>
         {value !== undefined && (
           <span
-            key={String(value)}
+            key={valueKey}
             className="font-heading text-xl font-medium tracking-tight text-foreground tabular-nums duration-200 animate-in fade-in-0 slide-in-from-bottom-1 motion-reduce:slide-in-from-bottom-0"
           >
             {value}
