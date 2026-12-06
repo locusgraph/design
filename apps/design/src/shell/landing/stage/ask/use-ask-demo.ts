@@ -24,6 +24,7 @@ export function useAskDemo(onLog: (entry: AskLog) => void) {
   const [phase, setPhase] = useState<AskPhase>("ready");
   const timers = useRef<number[]>([]);
   const count = useRef(0);
+  const runningIn = useRef<string | null>(null);
 
   useEffect(() => () => timers.current.forEach((timer) => clearTimeout(timer)), []);
 
@@ -43,6 +44,7 @@ export function useAskDemo(onLog: (entry: AskLog) => void) {
     update(sessionId, (items) =>
       items.map((item) => (item.kind === "agent" ? { ...item, streaming: false } : item))
     );
+    runningIn.current = null;
     setPhase("ready");
   };
 
@@ -79,6 +81,7 @@ export function useAskDemo(onLog: (entry: AskLog) => void) {
       { id: nextId("user"), kind: "user", text },
       { id: thinkingId, kind: "thinking", label: answer.thinking },
     ]);
+    runningIn.current = sessionId;
     setPhase("thinking");
     later(() => {
       update(sessionId, (items) => [
@@ -91,10 +94,11 @@ export function useAskDemo(onLog: (entry: AskLog) => void) {
   };
 
   const stop = (sessionId: string) => {
+    const running = runningIn.current ?? sessionId;
     timers.current.forEach((timer) => clearTimeout(timer));
     timers.current = [];
-    update(sessionId, (items) => items.filter((item) => item.kind !== "thinking"));
-    settle(sessionId);
+    update(running, (items) => items.filter((item) => item.kind !== "thinking"));
+    settle(running);
   };
 
   const decide = (sessionId: string, itemId: string, approved: boolean) => {
@@ -107,6 +111,7 @@ export function useAskDemo(onLog: (entry: AskLog) => void) {
     onLog({ id: itemId, title: item.approval.actionLabel, decision });
     const reply = approved ? item.approval.done : "Okay, I left it alone. Nothing changed.";
     const agentId = nextId("agent");
+    runningIn.current = sessionId;
     later(() => {
       update(sessionId, (items) => [
         ...items,

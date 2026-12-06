@@ -86,8 +86,8 @@ export function StudioToolbar(props: StudioToolbarProps) {
             <CheckIcon weight="bold" aria-hidden className="size-4" />
           </span>
           <span className="studio-save-label grid">
-            <span>Save as cover</span>
-            <span>Saved as PNG</span>
+            <span aria-hidden={saved || undefined}>Save as cover</span>
+            <span aria-hidden={!saved || undefined}>Saved as PNG</span>
           </span>
         </button>
         <span role="status" aria-live="polite" className="sr-only">

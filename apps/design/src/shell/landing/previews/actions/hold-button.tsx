@@ -33,11 +33,11 @@ function useHold() {
 function HoldLabel({ sent }: { sent: boolean }) {
   return (
     <span className="hold-label grid" data-sent={sent || undefined}>
-      <span className="flex items-center gap-2">
+      <span className="flex items-center gap-2" aria-hidden={sent || undefined}>
         <PlaneIcon weight="bold" aria-hidden className="hold-plane size-4" />
         Hold to send $1,240
       </span>
-      <span className="flex items-center gap-2">
+      <span className="flex items-center gap-2" aria-hidden={!sent || undefined}>
         <CheckIcon weight="bold" aria-hidden className="size-4" />
         Sent to Northwind
       </span>

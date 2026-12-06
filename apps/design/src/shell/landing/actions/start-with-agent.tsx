@@ -91,8 +91,12 @@ export function StartWithAgent({ className }: { className?: string }) {
         <span aria-hidden className="agent-spot" />
         <AgentChips />
         <span className="agent-label grid">
-          <span className="agent-label-idle">Start with an agent</span>
-          <span className="agent-label-done">Prompt copied</span>
+          <span className="agent-label-idle" aria-hidden={copied || undefined}>
+            Start with an agent
+          </span>
+          <span className="agent-label-done" aria-hidden={!copied || undefined}>
+            Prompt copied
+          </span>
         </span>
         <span aria-hidden className="agent-copy-icon grid size-4">
           <CopyIcon weight="bold" className="size-4 opacity-70" />

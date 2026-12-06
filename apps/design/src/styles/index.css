@@ -26,7 +26,8 @@
 @import "./landing/logo.css";
 @import "./landing/landing.css";
 @import "./landing/ask.css";
-@import "./landing/agent-start.css";
+@import "./landing/agent-start/agent-button.css";
+@import "./landing/agent-start/agent-feedback.css";
 @import "./landing/reveal.css";
 @import "./landing/footer/studio.css";
 @import "./landing/exhibits/actions.css";

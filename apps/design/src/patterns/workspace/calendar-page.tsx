@@ -131,7 +131,13 @@ export function CalendarPage({
         rangeLabel={rangeLabel(dates, locale)}
         atToday={weekStart === thisWeek}
         query={query}
-        matches={search ? weekEvents.filter((event) => matchesQuery(event, search)).length : 0}
+        matches={
+          search
+            ? weekEvents.filter(
+                (event) => dates.includes(event.date) && matchesQuery(event, search)
+              ).length
+            : 0
+        }
         view={view}
         dayCount={dayCount}
         onToday={() => setWeekStart(thisWeek)}
