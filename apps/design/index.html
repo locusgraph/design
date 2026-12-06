@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0c0c0d" />
+    <script>
+      (() => {
+        const chosen = new URLSearchParams(location.search).get("theme");
+        const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        const dark = chosen ? chosen === "dark" : prefersDark;
+        if (dark) return;
+        document.documentElement.classList.remove("dark");
+        document.documentElement.style.colorScheme = "light";
+      })();
+    </script>
     <meta name="apple-mobile-web-app-title" content="Locus" />
     <meta name="application-name" content="Locus Design" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

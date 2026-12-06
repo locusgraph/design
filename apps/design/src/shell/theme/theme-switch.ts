@@ -1,6 +1,7 @@
 import { flushSync } from "react-dom";
 import { setParam, type Theme, themes } from "../../url-state";
 import { applyDocumentTheme } from "./document-theme";
+import { systemTheme } from "./system-theme";
 
 const dissolveMs = 720;
 const recedeMs = 560;
@@ -18,7 +19,7 @@ export function nextTheme(theme: Theme): Theme {
 
 function commit(theme: Theme) {
   applyDocumentTheme(theme);
-  flushSync(() => setParam("theme", theme === "dark" ? null : theme));
+  flushSync(() => setParam("theme", theme === systemTheme() ? null : theme));
 }
 
 function freezeElementTransitions(mode: string) {

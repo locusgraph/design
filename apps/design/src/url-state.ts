@@ -26,9 +26,12 @@ function pickOne<Option extends string>(value: string | null, options: readonly 
   return options.find((option) => option === value) ?? (options[0] as Option);
 }
 
-export function readShellSettings(params: URLSearchParams): ShellSettings {
+export function readShellSettings(
+  params: URLSearchParams,
+  defaultTheme: Theme = "dark"
+): ShellSettings {
   return {
-    theme: pickOne(params.get("theme"), themes),
+    theme: themes.find((theme) => theme === params.get("theme")) ?? defaultTheme,
     viewport: pickOne(params.get("viewport"), ["desktop", "mobile"]),
     background: pickOne(params.get("background"), ["surface", "plain", "checker"]),
   };

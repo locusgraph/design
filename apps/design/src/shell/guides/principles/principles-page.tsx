@@ -84,9 +84,9 @@ export function PrinciplesPage() {
       <GuideSection id="dark-first" title="Dark first, light equal">
         <Prose>
           <p>
-            The docs open in dark, and every part is designed in both themes. Light uses a grey page
-            with white cards so cells lift off it. See <DocLink href="/theming">Theming</DocLink> to
-            add one brand color.
+            The docs follow your system theme, and every part is designed in both themes. Light uses
+            a grey page with white cards so cells lift off it. See{" "}
+            <DocLink href="/theming">Theming</DocLink> to add one brand color.
           </p>
         </Prose>
       </GuideSection>
