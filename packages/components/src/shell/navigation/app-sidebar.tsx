@@ -6,7 +6,7 @@ import {
   SidebarHeader,
 } from "../../layout/sidebar/sidebar-sections";
 import type { LinkComponent } from "../link";
-import { type AppBrand, AppBrandRow } from "./app-brand";
+import { type AppBrand, AppBrandRow } from "./brand/app-brand";
 import { type AppNavGroup, type AppNavItem, NavGroup } from "./nav-group";
 
 type AppSidebarProps = {
