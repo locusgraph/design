@@ -30,15 +30,15 @@ function gridColumns(days: number) {
   return { gridTemplateColumns: `${gutter} repeat(${days}, minmax(0, 1fr))` };
 }
 
-function useScrollOnce(scrollTop: number) {
+function useScrollOnce(scrollTop: number, ready: boolean) {
   const scroller = React.useRef<HTMLDivElement>(null);
   const scrolled = React.useRef(false);
   React.useEffect(() => {
     const node = scroller.current;
-    if (scrolled.current || !node) return;
+    if (scrolled.current || !ready || !node) return;
     scrolled.current = true;
     node.scrollTop = scrollTop;
-  }, [scrollTop]);
+  }, [scrollTop, ready]);
   return scroller;
 }
 
@@ -73,7 +73,7 @@ function WeekCalendar({
   };
   const toY = (minutes: number) => ((minutes - dayStart) / 60) * hourHeight;
   const morning = Math.min(Math.max(nowMinutes - 90, workStart - 30), 840);
-  const scroller = useScrollOnce(Math.max(0, toY(morning)));
+  const scroller = useScrollOnce(Math.max(0, toY(morning)), nowMinutes >= 0);
 
   return (
     <div
