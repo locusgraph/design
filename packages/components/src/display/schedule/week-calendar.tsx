@@ -4,8 +4,9 @@ import * as React from "react";
 import { cn } from "../../cn";
 import { eventsOnDate, type ScheduleEvent } from "./model/schedule-event";
 import { type DayWindow, hourMarks } from "./model/schedule-layout";
-import { formatDate, formatHour, minutesIntoDay, toScheduleDate } from "./model/schedule-time";
+import { formatDate, formatHour } from "./model/schedule-time";
 import { ScheduleDayColumn, type ScheduleDayColumnProps } from "./parts/schedule-day-column";
+import { useScheduleNow } from "./use-schedule-now";
 
 type WeekCalendarProps = Omit<React.ComponentProps<"div">, "children"> &
   Pick<ScheduleDayColumnProps, "renderDetails" | "onSelect" | "onCreate" | "isDimmed"> & {
@@ -62,9 +63,7 @@ function WeekCalendar({
   style,
   ...props
 }: WeekCalendarProps) {
-  const now = nowProp ?? new Date();
-  const today = toScheduleDate(now);
-  const nowMinutes = minutesIntoDay(now);
+  const { today, nowMinutes } = useScheduleNow(nowProp);
   const dayWindow: DayWindow = { dayStart, dayEnd, workStart, workEnd };
   const [ownOpenId, setOwnOpenId] = React.useState(defaultOpenEventId);
   const openId = openEventId === undefined ? ownOpenId : openEventId;

@@ -32,8 +32,15 @@ function hourLines(hourHeight: number) {
   return `repeating-linear-gradient(to bottom, var(--locus-border) 0 1px, transparent 1px ${hourHeight}px)`;
 }
 
-function startsOnEvent(target: EventTarget) {
+function startsOnEvent(event: React.SyntheticEvent<HTMLDivElement>) {
+  const target = event.target;
+  if (!(target instanceof Node) || !event.currentTarget.contains(target)) return true;
   return target instanceof Element && !!target.closest("[data-slot=schedule-event]");
+}
+
+function hourLinesOffset(dayStart: number, hourHeight: number) {
+  const firstHour = Math.ceil(dayStart / 60) * 60;
+  return ((firstHour - dayStart) / 60) * hourHeight;
 }
 
 function ScheduleDayColumn({
@@ -65,14 +72,17 @@ function ScheduleDayColumn({
       data-past={past ? "" : undefined}
       data-weekend={isWeekend(date) ? "" : undefined}
       className="relative border-l border-border"
-      style={{ backgroundImage: hourLines(hourHeight) }}
+      style={{
+        backgroundImage: hourLines(hourHeight),
+        backgroundPositionY: hourLinesOffset(dayWindow.dayStart, hourHeight),
+      }}
       onPointerMove={(pointer) => {
-        if (!onCreate || startsOnEvent(pointer.target)) return setHoverSlot(null);
+        if (!onCreate || startsOnEvent(pointer)) return setHoverSlot(null);
         setHoverSlot(slotFromPointer(pointer));
       }}
       onPointerLeave={() => setHoverSlot(null)}
       onClick={(click) => {
-        if (!onCreate || startsOnEvent(click.target)) return;
+        if (!onCreate || startsOnEvent(click)) return;
         onCreate({ date, start: slotFromPointer(click) });
       }}
     >

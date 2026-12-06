@@ -4,8 +4,8 @@ import { CaretRight as CaretRightIcon } from "@phosphor-icons/react/ssr";
 import * as React from "react";
 import { cn } from "../../cn";
 import { eventsOnDate } from "./model/schedule-event";
-import { minutesIntoDay, toScheduleDate } from "./model/schedule-time";
 import { ScheduleAgendaDay, type ScheduleAgendaDayProps } from "./parts/schedule-agenda-day";
+import { useScheduleNow } from "./use-schedule-now";
 
 type WeekAgendaProps = Omit<React.ComponentProps<"div">, "children" | "onSelect"> &
   Pick<ScheduleAgendaDayProps, "locale" | "todayLabel" | "emptyLabel" | "isDimmed" | "onSelect"> & {
@@ -38,8 +38,7 @@ function WeekAgenda({
   className,
   ...props
 }: WeekAgendaProps) {
-  const now = nowProp ?? new Date();
-  const today = toScheduleDate(now);
+  const { today, nowMinutes } = useScheduleNow(nowProp);
   const [ownShowPast, setOwnShowPast] = React.useState(defaultShowPast);
   const showPast = showPastProp ?? ownShowPast;
   const pastDates = dates.filter((date) => date < today);
@@ -75,7 +74,7 @@ function WeekAgenda({
           date={date}
           events={eventsOnDate(events, date)}
           today={today}
-          nowMinutes={minutesIntoDay(now)}
+          nowMinutes={nowMinutes}
           locale={locale}
           todayLabel={todayLabel}
           emptyLabel={emptyLabel}
