@@ -1,6 +1,6 @@
 {
   "name": "@locusgraph/marketing",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Landing page sections built from @locusgraph/components: navbar, hero, features, logos, testimonials, pricing, FAQ, call to action, waitlist and footer, with content as props.",
   "license": "MIT",
   "repository": {

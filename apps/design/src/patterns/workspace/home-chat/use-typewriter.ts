@@ -51,8 +51,7 @@ function useTypewriter(lines: string[], running: boolean) {
 function useWordStream(total: number, streaming: boolean) {
   const [shown, setShown] = React.useState(streaming ? 0 : total);
   React.useEffect(() => {
-    if (!streaming) return;
-    if (prefersReducedMotion()) {
+    if (!streaming || prefersReducedMotion()) {
       setShown(total);
       return;
     }

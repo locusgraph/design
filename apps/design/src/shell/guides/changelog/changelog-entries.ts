@@ -10,6 +10,18 @@ export type ChangelogEntry = {
 
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "2026-12-06-live-chart",
+    date: "2026-12-06",
+    title: "Live Chart and a header for every chart",
+    packages: ["components 0.11.0"],
+    changes: [
+      "New LiveChart: a canvas chart for numbers that arrive while you watch. The line glides to each new value, the axis eases to fit and the newest point carries a tag with its value and direction. It draws several series and candles, has loading, empty and paused states, and LiveChartWindows and LiveChartSeriesToggle to switch the window and series. Rebuilt from Benji Taylor's Liveline (MIT).",
+      "New ChartCard, ChartHeader and ChartChange: a title, a total, the change with its trend and an action such as a range switch above any chart. Pass valueKey to replay the value's entrance when it changes.",
+      "WeekCalendar without a now prop now scrolls to the current time once the clock is read.",
+      "Blocks 0.10.3, Loop 0.8.3, Marketing 0.1.3 and json-render 0.4.3 move their peer to components 0.11.0.",
+    ],
+  },
+  {
     id: "2026-12-06-schedule-shell",
     date: "2026-12-06",
     title: "Week Calendar, Account Menu and an App Shell that moves",

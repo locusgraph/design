@@ -1,102 +1,66 @@
 import {
-  type ChartConfig,
+  ChartCard,
   ChartContainer,
+  ChartHeader,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
 } from "@locusgraph/components";
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, XAxis } from "recharts";
+import { useState } from "react";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { defineDemo, select, toggle } from "../../../registry/define-demo";
+import { extractExampleSource } from "../../../registry/example-source";
+import {
+  changeOf,
+  compact,
+  lastMonths,
+  type Range,
+  totalOf,
+  usageConfig,
+  usageRows,
+} from "./recharts/chart-data";
+import { RangeSwitch, RevenueLine, StackedArea, UsageBars } from "./recharts/chart-examples";
+import examplesFile from "./recharts/chart-examples.tsx?raw";
+
+const examplesSource = examplesFile.replaceAll("export function ", "function ");
 
 const indicators = ["dot", "line", "dashed"] as const;
 
-const usage = [
-  { month: "Jan", runs: 42000, toolCalls: 18000 },
-  { month: "Feb", runs: 51000, toolCalls: 23000 },
-  { month: "Mar", runs: 47000, toolCalls: 21000 },
-  { month: "Apr", runs: 63000, toolCalls: 29000 },
-  { month: "May", runs: 72000, toolCalls: 34000 },
-  { month: "Jun", runs: 82000, toolCalls: 39000 },
-];
+type PlaygroundChartProps = {
+  indicator: (typeof indicators)[number];
+  legend: boolean;
+  grid: boolean;
+  header: boolean;
+};
 
-const usageConfig = {
-  runs: { label: "Agent runs", color: "var(--locus-chart-1)" },
-  toolCalls: { label: "Tool calls", color: "var(--locus-chart-2)" },
-} satisfies ChartConfig;
-
-const revenue = [
-  { month: "Jan", amount: 12400 },
-  { month: "Feb", amount: 13900 },
-  { month: "Mar", amount: 13100 },
-  { month: "Apr", amount: 15800 },
-  { month: "May", amount: 17200 },
-  { month: "Jun", amount: 19600 },
-];
-
-const revenueConfig = {
-  amount: { label: "Revenue", color: "var(--locus-chart-1)" },
-} satisfies ChartConfig;
-
-function UsageBars() {
+function PlaygroundChart({ indicator, legend, grid, header }: PlaygroundChartProps) {
+  const [range, setRange] = useState<Range>("6M");
+  const rows = lastMonths(usageRows, range);
   return (
-    <ChartContainer config={usageConfig} className="min-h-52 w-full max-w-lg">
-      <BarChart accessibilityLayer data={usage}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={10} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="runs" fill="var(--color-runs)" />
-        <Bar dataKey="toolCalls" fill="var(--color-toolCalls)" />
-      </BarChart>
-    </ChartContainer>
-  );
-}
-
-function RevenueLine() {
-  return (
-    <ChartContainer config={revenueConfig} className="min-h-52 w-full max-w-lg">
-      <LineChart accessibilityLayer data={revenue} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
-        <Line
-          dataKey="amount"
-          type="natural"
-          stroke="var(--color-amount)"
-          strokeWidth={2}
-          dot={false}
+    <ChartCard className="max-w-xl">
+      {header && (
+        <ChartHeader
+          title="Agent runs"
+          value={compact.format(totalOf(rows, (row) => row.runs))}
+          valueKey={range}
+          change={changeOf(rows, (row) => row.runs)}
+          changeLabel={`over ${range}`}
+          action={<RangeSwitch value={range} onChange={setRange} />}
         />
-      </LineChart>
-    </ChartContainer>
-  );
-}
-
-function StackedArea() {
-  return (
-    <ChartContainer config={usageConfig} className="min-h-52 w-full max-w-lg">
-      <AreaChart accessibilityLayer data={usage} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
-        <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} />
-        <Area
-          dataKey="toolCalls"
-          type="natural"
-          fill="var(--color-toolCalls)"
-          fillOpacity={0.4}
-          stroke="var(--color-toolCalls)"
-          stackId="usage"
-        />
-        <Area
-          dataKey="runs"
-          type="natural"
-          fill="var(--color-runs)"
-          fillOpacity={0.4}
-          stroke="var(--color-runs)"
-          stackId="usage"
-        />
-      </AreaChart>
-    </ChartContainer>
+      )}
+      <ChartContainer config={usageConfig}>
+        <BarChart accessibilityLayer data={rows} barGap={2} barCategoryGap="28%">
+          {grid && <CartesianGrid vertical={false} />}
+          <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />
+          <YAxis hide domain={[0, "dataMax"]} />
+          <ChartTooltip defaultIndex={4} content={<ChartTooltipContent indicator={indicator} />} />
+          {legend && <ChartLegend content={<ChartLegendContent />} />}
+          <Bar dataKey="runs" fill="var(--color-runs)" maxBarSize={14} />
+          <Bar dataKey="toolCalls" fill="var(--color-toolCalls)" maxBarSize={14} />
+        </BarChart>
+      </ChartContainer>
+    </ChartCard>
   );
 }
 
@@ -104,26 +68,16 @@ export default defineDemo({
   title: "Chart",
   isNew: true,
   description:
-    "Recharts wrapped with theme colors, a tooltip and a legend. A config object maps each data key to a label and color.",
+    "Recharts wrapped with theme colors, a tooltip and a legend, in a compact card with a header that reads the total and the change at a glance. A config object maps each data key to a label and color.",
   controls: {
     indicator: select(indicators),
-    legend: toggle(true),
+    header: toggle(true),
+    legend: toggle(false),
     grid: toggle(true),
   },
-  playground: ({ indicator, legend, grid }) => (
-    <ChartContainer config={usageConfig} className="min-h-60 w-full max-w-xl">
-      <BarChart accessibilityLayer data={usage}>
-        {grid && <CartesianGrid vertical={false} />}
-        <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={10} />
-        <ChartTooltip content={<ChartTooltipContent indicator={indicator} />} />
-        {legend && <ChartLegend content={<ChartLegendContent />} />}
-        <Bar dataKey="runs" fill="var(--color-runs)" />
-        <Bar dataKey="toolCalls" fill="var(--color-toolCalls)" />
-      </BarChart>
-    </ChartContainer>
-  ),
-  code: ({ indicator, legend, grid }) =>
-    `const chartConfig = {\n  runs: { label: "Agent runs", color: "var(--locus-chart-1)" },\n  toolCalls: { label: "Tool calls", color: "var(--locus-chart-2)" },\n} satisfies ChartConfig;\n\n<ChartContainer config={chartConfig} className="min-h-60 w-full">\n  <BarChart accessibilityLayer data={usage}>${grid ? "\n    <CartesianGrid vertical={false} />" : ""}\n    <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={10} />\n    <ChartTooltip content={<ChartTooltipContent${indicator === "dot" ? "" : ` indicator="${indicator}"`} />} />${legend ? "\n    <ChartLegend content={<ChartLegendContent />} />" : ""}\n    <Bar dataKey="runs" fill="var(--color-runs)" />\n    <Bar dataKey="toolCalls" fill="var(--color-toolCalls)" />\n  </BarChart>\n</ChartContainer>`,
+  playground: (values) => <PlaygroundChart {...values} />,
+  code: ({ indicator, legend, grid, header }) =>
+    `const chartConfig = {\n  runs: { label: "Agent runs", color: "var(--locus-chart-1)" },\n  toolCalls: { label: "Tool calls", color: "var(--locus-chart-2)" },\n} satisfies ChartConfig;\n\n<ChartCard>${header ? `\n  <ChartHeader\n    title="Agent runs"\n    value="${compact.format(totalOf(lastMonths(usageRows, "6M"), (row) => row.runs))}"\n    change={${Math.round(changeOf(lastMonths(usageRows, "6M"), (row) => row.runs))}}\n    changeLabel="over 6M"\n    action={<ToggleGroup type="single" size="sm" value={range} onValueChange={setRange}>…</ToggleGroup>}\n  />` : ""}\n  <ChartContainer config={chartConfig}>\n    <BarChart accessibilityLayer data={usage} barGap={2} barCategoryGap="28%">${grid ? "\n      <CartesianGrid vertical={false} />" : ""}\n      <XAxis dataKey="month" tickLine={false} axisLine={false} tickMargin={8} />\n      <YAxis hide domain={[0, "dataMax"]} />\n      <ChartTooltip content={<ChartTooltipContent${indicator === "dot" ? "" : ` indicator="${indicator}"`} />} />${legend ? "\n      <ChartLegend content={<ChartLegendContent />} />" : ""}\n      <Bar dataKey="runs" fill="var(--color-runs)" maxBarSize={14} />\n      <Bar dataKey="toolCalls" fill="var(--color-toolCalls)" maxBarSize={14} />\n    </BarChart>\n  </ChartContainer>\n</ChartCard>`,
   props: [
     { name: "ChartContainer.config", type: "ChartConfig" },
     {
@@ -131,32 +85,47 @@ export default defineDemo({
       type: "{ width: number; height: number }",
       defaultValue: "{ width: 320, height: 200 }",
     },
+    { name: "ChartHeader.title", type: "ReactNode" },
+    { name: "ChartHeader.value", type: "ReactNode" },
+    { name: "ChartHeader.valueKey", type: "Key" },
+    { name: "ChartHeader.change", type: "number" },
+    { name: "ChartHeader.changeLabel", type: "ReactNode" },
+    { name: "ChartHeader.action", type: "ReactNode" },
     { name: "ChartTooltipContent.indicator", type: indicators.join(" | "), defaultValue: "dot" },
     { name: "ChartTooltipContent.hideLabel", type: "boolean", defaultValue: "false" },
     { name: "ChartLegendContent.hideIcon", type: "boolean", defaultValue: "false" },
   ],
   examples: {
     UsageBars: {
-      description: "Monthly agent runs and tool calls as grouped bars.",
+      description: "Slim grouped bars with a range switch. Pointing at a bar quiets the rest.",
       component: UsageBars,
+      code: extractExampleSource(examplesSource, "UsageBars"),
     },
     RevenueLine: {
-      description: "A smooth line for monthly revenue with a compact tooltip.",
+      description: "A thin line for revenue, with the total and change in the header.",
       component: RevenueLine,
+      code: extractExampleSource(examplesSource, "RevenueLine"),
     },
     StackedArea: {
-      description: "Stacked areas show how usage adds up each month.",
+      description: "Soft stacked areas show how usage adds up each month.",
       component: StackedArea,
+      code: extractExampleSource(examplesSource, "StackedArea"),
     },
   },
   composition: {
-    name: "ChartContainer",
+    name: "ChartCard",
     children: [
+      { name: "ChartHeader" },
       {
-        name: "BarChart",
+        name: "ChartContainer",
         children: [
-          { name: "ChartTooltip", children: [{ name: "ChartTooltipContent" }] },
-          { name: "ChartLegend", children: [{ name: "ChartLegendContent" }] },
+          {
+            name: "BarChart",
+            children: [
+              { name: "ChartTooltip", children: [{ name: "ChartTooltipContent" }] },
+              { name: "ChartLegend", children: [{ name: "ChartLegendContent" }] },
+            ],
+          },
         ],
       },
     ],
