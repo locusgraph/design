@@ -1,12 +1,22 @@
 import { Button } from "@locusgraph/components";
-import { Shuffle as ShuffleIcon } from "@phosphor-icons/react/ssr";
 import {
-  type ContrastMode,
-  neutralPreset,
-  type ResolvedTheme,
-  type RingMode,
-  type ThemeMode,
+  Check as CheckIcon,
+  Link as LinkIcon,
+  Shuffle as ShuffleIcon,
+} from "@phosphor-icons/react/ssr";
+import { useEffect, useRef, useState } from "react";
+import type {
+  ContrastMode,
+  RadiusMode,
+  ResolvedTheme,
+  RingMode,
+  ThemeMode,
 } from "../theme-presets";
+import {
+  defaultThemeSettings,
+  isDefaultThemeSettings,
+  type ThemeSettings,
+} from "../theme-settings";
 import { BrandGrid } from "./brand-grid";
 import { SegmentedRow } from "./segmented-row";
 import { TokenValues } from "./token-values";
@@ -21,13 +31,11 @@ const contrastOptions: { value: ContrastMode; label: string }[] = [
   { value: "high", label: "High" },
 ];
 
-export type ThemeSettings = { presetId: string; ring: RingMode; contrast: ContrastMode };
-
-export const defaultThemeSettings: ThemeSettings = {
-  presetId: neutralPreset.id,
-  ring: "blue",
-  contrast: "standard",
-};
+const radiusOptions: { value: RadiusMode; label: string }[] = [
+  { value: "square", label: "Square" },
+  { value: "soft", label: "Soft" },
+  { value: "round", label: "Round" },
+];
 
 type ThemeControlsProps = {
   mode: ThemeMode;
@@ -37,15 +45,25 @@ type ThemeControlsProps = {
   onShuffle: () => void;
 };
 
-function isDefault(settings: ThemeSettings) {
-  return (
-    settings.presetId === defaultThemeSettings.presetId &&
-    settings.ring === defaultThemeSettings.ring &&
-    settings.contrast === defaultThemeSettings.contrast
-  );
+function useCopiedLink() {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return { copied, copy };
 }
 
 export function ThemeControls({ mode, settings, theme, onChange, onShuffle }: ThemeControlsProps) {
+  const { copied, copy } = useCopiedLink();
   return (
     <div className="flex flex-col bg-surface">
       <div className="flex flex-col gap-1 border-b bg-muted/35 px-4 py-3">
@@ -57,8 +75,8 @@ export function ThemeControls({ mode, settings, theme, onChange, onShuffle }: Th
       <div className="divide-y">
         <BrandGrid
           mode={mode}
-          value={settings.presetId}
-          onValueChange={(presetId) => onChange({ ...settings, presetId })}
+          value={settings.brand}
+          onValueChange={(brand) => onChange({ ...settings, brand })}
         />
         <SegmentedRow
           label="Focus ring"
@@ -72,6 +90,12 @@ export function ThemeControls({ mode, settings, theme, onChange, onShuffle }: Th
           options={contrastOptions}
           onValueChange={(contrast) => onChange({ ...settings, contrast })}
         />
+        <SegmentedRow
+          label="Radius"
+          value={settings.radius}
+          options={radiusOptions}
+          onValueChange={(radius) => onChange({ ...settings, radius })}
+        />
         <TokenValues theme={theme} />
       </div>
       <div className="flex gap-2 border-t bg-muted/70 p-3">
@@ -79,14 +103,24 @@ export function ThemeControls({ mode, settings, theme, onChange, onShuffle }: Th
           <ShuffleIcon weight="bold" aria-hidden />
           Shuffle
         </Button>
+        <Button variant="outline" size="icon" onClick={copy} aria-label="Copy link to this theme">
+          {copied ? (
+            <CheckIcon weight="bold" aria-hidden className="text-good" />
+          ) : (
+            <LinkIcon weight="bold" aria-hidden />
+          )}
+        </Button>
         <Button
           variant="ghost"
-          disabled={isDefault(settings)}
+          disabled={isDefaultThemeSettings(settings)}
           onClick={() => onChange(defaultThemeSettings)}
         >
           Reset
         </Button>
       </div>
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? "Link copied" : ""}
+      </span>
     </div>
   );
 }

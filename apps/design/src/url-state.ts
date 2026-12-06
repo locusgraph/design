@@ -79,6 +79,18 @@ export function setParam(name: string, value: string | null) {
   writeUrl(window.location.pathname.replace(/^\/+/, ""), params, "replace");
 }
 
+export function setParams(values: Record<string, string | null>) {
+  const params = new URLSearchParams(window.location.search);
+  for (const [name, value] of Object.entries(values)) {
+    if (value === null) {
+      params.delete(name);
+    } else {
+      params.set(name, value);
+    }
+  }
+  writeUrl(window.location.pathname.replace(/^\/+/, ""), params, "replace");
+}
+
 export function clearParams(names: string[]) {
   const params = new URLSearchParams(window.location.search);
   for (const name of names) {

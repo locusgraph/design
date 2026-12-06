@@ -1,22 +1,28 @@
 import "./theme-lab.css";
-import { useState } from "react";
+import { setParams, useLocation } from "../../../url-state";
 import { ThemeCanvas } from "./canvas/theme-canvas";
-import { defaultThemeSettings, ThemeControls, type ThemeSettings } from "./controls/theme-controls";
+import { ThemeControls } from "./controls/theme-controls";
 import { dtcgTokens } from "./docs/dtcg-tokens";
 import { ThemeDocsPanel } from "./docs/theme-docs-panel";
 import { themePrompt } from "./docs/theme-prompt";
 import {
-  findThemePreset,
   pickOtherPreset,
+  presetForBrand,
   resolveTheme,
   type ThemeMode,
   themeCss,
   themeStyle,
 } from "./theme-presets";
+import { readThemeSettings, type ThemeSettings, themeSettingsParams } from "./theme-settings";
+
+function saveSettings(settings: ThemeSettings) {
+  setParams(themeSettingsParams(settings));
+}
 
 export function ThemingPage({ mode }: { mode: ThemeMode }) {
-  const [settings, setSettings] = useState<ThemeSettings>(defaultThemeSettings);
-  const preset = findThemePreset(settings.presetId);
+  const { params } = useLocation();
+  const settings = readThemeSettings(params);
+  const preset = presetForBrand(settings.brand);
   const light = resolveTheme(preset, "light", settings.ring);
   const dark = resolveTheme(preset, "dark", settings.ring);
   const current = mode === "dark" ? dark : light;
@@ -27,19 +33,17 @@ export function ThemingPage({ mode }: { mode: ThemeMode }) {
           mode={mode}
           settings={settings}
           theme={current}
-          onChange={setSettings}
-          onShuffle={() =>
-            setSettings({ ...settings, presetId: pickOtherPreset(settings.presetId).id })
-          }
+          onChange={saveSettings}
+          onShuffle={() => saveSettings({ ...settings, brand: pickOtherPreset(settings.brand).id })}
         />
       </div>
-      <ThemeCanvas style={themeStyle(current)} contrast={settings.contrast} />
+      <ThemeCanvas style={themeStyle(current, settings.radius)} contrast={settings.contrast} />
       <div className="lg:min-h-0">
         <ThemeDocsPanel
-          css={themeCss(preset, settings.ring, settings.contrast)}
+          css={themeCss(preset, settings.ring, settings.contrast, settings.radius)}
           tokensJson={dtcgTokens(current)}
           mode={mode}
-          prompt={themePrompt(light, dark, preset.name)}
+          prompt={themePrompt(light, dark, preset.name, settings.radius)}
           light={light}
           dark={dark}
         />

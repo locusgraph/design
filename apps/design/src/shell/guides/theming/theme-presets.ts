@@ -1,8 +1,10 @@
 import type * as React from "react";
+import { contrastRatio } from "./contrast";
 
 export type ThemeMode = "light" | "dark";
 export type RingMode = "blue" | "brand";
 export type ContrastMode = "standard" | "high";
+export type RadiusMode = "square" | "soft" | "round";
 export type BrandColors = { primary: string; primaryInk: string };
 export type ThemePreset = { id: string; name: string; light: BrandColors; dark: BrandColors };
 export type ResolvedTheme = BrandColors & { ring: string };
@@ -50,8 +52,30 @@ export const themePresets: ThemePreset[] = [
   },
 ];
 
+export const radiusValues: Record<RadiusMode, string> = {
+  square: "0rem",
+  soft: "0.375rem",
+  round: "0.75rem",
+};
+
 export function findThemePreset(id: string) {
   return themePresets.find((preset) => preset.id === id) ?? neutralPreset;
+}
+
+const lightInk = "#ffffff";
+const darkInk = "#0a0a0a";
+
+export function inkFor(primary: string) {
+  return contrastRatio(lightInk, primary) >= contrastRatio(darkInk, primary) ? lightInk : darkInk;
+}
+
+export function customPreset(hex: string): ThemePreset {
+  const colors = { primary: hex, primaryInk: inkFor(hex) };
+  return { id: hex, name: `Custom ${hex}`, light: colors, dark: colors };
+}
+
+export function presetForBrand(brand: string) {
+  return brand.startsWith("#") ? customPreset(brand) : findThemePreset(brand);
 }
 
 export function pickOtherPreset(currentId: string) {
@@ -108,18 +132,30 @@ const highContrastCss = ruleBlock('[data-contrast="high"]', [
   mixDeclaration("--locus-faint", "--locus-foreground", 66, "var(--locus-surface)"),
 ]);
 
-export function themeCss(preset: ThemePreset, ring: RingMode, contrast: ContrastMode) {
+function radiusBlock(radius: RadiusMode) {
+  return [":root {", `  --locus-radius: ${radiusValues[radius]};`, "}"].join("\n");
+}
+
+export function themeCss(
+  preset: ThemePreset,
+  ring: RingMode,
+  contrast: ContrastMode,
+  radius: RadiusMode
+) {
   return [
     cssBlock(":root", resolveTheme(preset, "light", ring)),
     cssBlock(".dark", resolveTheme(preset, "dark", ring)),
     derivedStatesCss,
     seeThroughGreysCss,
     ...(contrast === "high" ? [highContrastCss] : []),
+    ...(radius === "square" ? [] : [radiusBlock(radius)]),
   ].join("\n\n");
 }
 
-export function themeStyle(theme: ResolvedTheme) {
+export function themeStyle(theme: ResolvedTheme, radius: RadiusMode) {
   return {
+    "--locus-radius": radiusValues[radius],
+    "--radius": radiusValues[radius],
     "--locus-btn": theme.primary,
     "--locus-btn-ink": theme.primaryInk,
     "--locus-interactive": theme.ring,
