@@ -4,6 +4,7 @@ import { ComponentRules, componentRulesSections } from "./component-rules";
 import { CraftRules, craftRulesSections } from "./craft-rules";
 import { LayoutRules, layoutRulesSections } from "./layout-rules";
 import { MotionRules, motionRulesSections } from "./motion-rules";
+import { VisualRules, visualRulesSections } from "./visual-rules/visual-rules";
 
 export const designRulesSections: PageSection[] = [
   { id: "design-rules-from-exportpng", title: "Design rules from @exportpng" },
@@ -11,6 +12,7 @@ export const designRulesSections: PageSection[] = [
   ...componentRulesSections,
   ...motionRulesSections,
   ...craftRulesSections,
+  ...visualRulesSections,
 ];
 
 export function DesignRules() {
@@ -25,8 +27,9 @@ export function DesignRules() {
             </a>
             . The working rules behind every Locus component, so anyone, person or agent, builds in
             the same way. They collect the layout, grid, spacing and component patterns used across
-            the kit, and Emil Kowalski's design engineering and animation rules as we apply them.
-            Where they repeat a principle above, they add the exact numbers.
+            the kit, the hierarchy, space and colour rules behind them, and Emil Kowalski's design
+            engineering and animation rules as we apply them. Where they repeat a principle above,
+            they add the exact numbers.
           </p>
           <p>
             Read them before building something new, and check your work against them before review.{" "}
@@ -41,6 +44,7 @@ export function DesignRules() {
       <ComponentRules />
       <MotionRules />
       <CraftRules />
+      <VisualRules />
     </>
   );
 }
