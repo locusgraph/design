@@ -104,6 +104,13 @@ export const sampleProps = {
     expiresOn: "Nov 5, 2026, 10:42",
     reviewUrl: "https://accounts.locusgraph.com/approvals/example",
   },
+  agentShareInviteEmail: {
+    invitedBy: "Dana Rivera",
+    agentName: "Deploy bot",
+    role: "write" as const,
+    acceptUrl: "https://app.locusgraph.com/agents/invitations",
+    expiresOn: "Dec 20, 2026",
+  },
   usageWarningEmail: {
     organizationName,
     percentUsed: 80,

@@ -30,6 +30,7 @@ export { type RenderedEmail, renderEmail } from "./render";
 export * from "./templates/account/email-verification";
 export * from "./templates/account/welcome";
 export * from "./templates/agent/approval-requested";
+export * from "./templates/agent/share-invite";
 export { type EmailTemplateName, emailTemplates } from "./templates/all";
 export * from "./templates/billing/low-credits";
 export * from "./templates/billing/payment-failed";

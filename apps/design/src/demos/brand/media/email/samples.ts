@@ -23,6 +23,7 @@ export const emailTemplates = [
   "usage-summary",
   "spend-limit-reached",
   "approval-requested",
+  "agent-share-invite",
 ] as const;
 
 export type EmailTemplate = (typeof emailTemplates)[number];

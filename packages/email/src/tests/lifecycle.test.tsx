@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  agentShareInviteEmail,
   approvalRequestedEmail,
   emailVerificationEmail,
   paymentFailedEmail,
@@ -69,5 +70,44 @@ describe("lifecycle emails", () => {
     expect(approval.subject).toBe("Deploy bot is waiting for your approval");
     expect(approval.text).toContain("Action: Delete graph prod-memory");
     expect(approval.text).not.toContain("Expires");
+  });
+
+  it("names who shared the agent, what the role allows and when the invitation expires", () => {
+    const invite = agentShareInviteEmail({
+      invitedBy: "Dana",
+      agentName: "Deploy bot",
+      role: "read",
+      acceptUrl: "https://app.locusgraph.com/agents/invitations",
+      expiresOn: "Dec 20, 2026",
+    });
+    expect(invite.subject).toBe("Dana shared the agent Deploy bot with you");
+    expect(invite.text).toContain("With read access you can see the agent");
+    expect(invite.text).not.toContain("propose lessons");
+    expect(invite.text).toContain("View invitation: https://app.locusgraph.com/agents/invitations");
+    expect(invite.text).toContain("The invitation expires on Dec 20, 2026.");
+  });
+
+  it("shares an agent without a name when the owner has none, and says what write adds", () => {
+    const invite = agentShareInviteEmail({
+      agentName: "Deploy bot",
+      role: "write",
+      acceptUrl: "https://a",
+      expiresOn: "Dec 20, 2026",
+    });
+    expect(invite.subject).toBe("The agent Deploy bot was shared with you");
+    expect(invite.text).toContain("propose lessons");
+  });
+
+  it("escapes an agent name and a sharer name that carry markup", () => {
+    const invite = agentShareInviteEmail({
+      invitedBy: '<a href="https://evil.example">Dana</a>',
+      agentName: "<img src=x onerror=alert(1)>",
+      role: "read",
+      acceptUrl: "https://a",
+      expiresOn: "Dec 20, 2026",
+    });
+    expect(invite.html).not.toContain("<img src=x");
+    expect(invite.html).not.toContain('<a href="https://evil.example">');
+    expect(invite.html).toContain("&lt;img src=x onerror=alert(1)&gt;");
   });
 });
