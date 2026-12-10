@@ -7,6 +7,7 @@ type WalletProps = {
   debtMicroUsd?: number;
   grants: WalletGrant[];
   label?: string;
+  showLevel?: boolean;
 };
 
 const levelHint = {
@@ -41,9 +42,10 @@ export function Wallet({
   debtMicroUsd = 0,
   grants,
   label = "Prepaid credits",
+  showLevel = true,
 }: WalletProps) {
   const level = balanceLevel(balanceMicroUsd);
-  const hint = level === "fine" ? null : levelHint[level];
+  const hint = level === "fine" || !showLevel ? null : levelHint[level];
   return (
     <div data-slot="wallet" data-level={level} className="flex min-w-0 flex-col gap-4 text-sm">
       <div className="flex flex-col gap-1.5">
