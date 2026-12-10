@@ -1,7 +1,7 @@
 "use client";
 
 import { Keys, Plans, TopUp, Usage, UsageAlert, Wallet } from "@locusgraph/blocks";
-import { Button, RuleGrid, RuleGridCell } from "@locusgraph/components";
+import { Button } from "@locusgraph/components";
 import { formatMicroUsd } from "@locusgraph/utils";
 import Link from "next/link";
 import { useState } from "react";
@@ -26,10 +26,10 @@ export function Dashboard() {
         linkComponent={Link}
       />
       <Usage quotas={quotas} />
-      <RuleGrid id="billing" columns={2}>
+      <div id="billing" className="grid gap-10 sm:grid-cols-2">
         <Wallet balanceMicroUsd={wallet.balanceMicroUsd} grants={grants} />
         <TopUp packs={packs} onBuy={setLastPack} />
-      </RuleGrid>
+      </div>
       {lastPack && (
         <p className="font-mono text-2xs text-muted-foreground">
           onBuy("{lastPack}") would open Stripe Checkout.
@@ -41,18 +41,16 @@ export function Dashboard() {
           actionFor={(plan) => <Button size="sm">Upgrade to {plan.name}</Button>}
         />
       </div>
-      <RuleGrid columns={1}>
-        <RuleGridCell className="p-0">
-          <Keys
-            keys={keys}
-            actions={() => (
-              <Button size="sm" variant="ghost">
-                Revoke
-              </Button>
-            )}
-          />
-        </RuleGridCell>
-      </RuleGrid>
+      <div>
+        <Keys
+          keys={keys}
+          actions={() => (
+            <Button size="sm" variant="ghost">
+              Revoke
+            </Button>
+          )}
+        />
+      </div>
     </div>
   );
 }

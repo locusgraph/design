@@ -8,7 +8,7 @@ import {
   UsageAlert,
   Wallet,
 } from "@locusgraph/blocks";
-import { Button, RuleGrid } from "@locusgraph/components";
+import { Button } from "@locusgraph/components";
 import {
   type BillingWallet,
   type Invoice,
@@ -71,7 +71,7 @@ export function BillingPage({
         upgradeHref={upgradeHref}
       />
       <Usage quotas={quotas} />
-      <RuleGrid id="credits" columns={2}>
+      <div id="credits" className="grid gap-10 sm:grid-cols-2">
         <Wallet
           balanceMicroUsd={wallet.balanceMicroUsd}
           debtMicroUsd={wallet.debtMicroUsd}
@@ -83,7 +83,7 @@ export function BillingPage({
           highlightedPackId={highlightedPackId}
           pendingPackId={pendingPackId}
         />
-      </RuleGrid>
+      </div>
       <section id="plans">
         <Plans
           plans={plans}

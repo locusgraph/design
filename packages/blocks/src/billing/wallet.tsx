@@ -1,32 +1,31 @@
-import { Badge, RuleGridCell, RuleGridLabel } from "@locusgraph/components";
 import { balanceLevel, formatDate, formatMicroUsd } from "@locusgraph/utils";
+import { StatusDot } from "../section/status-dot";
 import type { WalletGrant } from "../types";
 
 type WalletProps = {
   balanceMicroUsd: number;
   debtMicroUsd?: number;
   grants: WalletGrant[];
+  label?: string;
 };
 
 const levelHint = {
-  low: { badge: "Low", text: "Add credits before usage stops.", tone: "text-warn" },
+  low: { word: "Low", text: "Add credits before usage stops.", tone: "warn" },
   empty: {
-    badge: "Empty",
+    word: "Empty",
     text: "Paid usage is paused until you add credits.",
-    tone: "text-destructive",
+    tone: "destructive",
   },
 } as const;
 
 function GrantList({ grants }: { grants: WalletGrant[] }) {
   return (
-    <ul className="flex flex-col divide-y divide-border">
+    <ul className="flex flex-col divide-y divide-border border-t border-border">
       {grants.map((grant) => (
-        <li key={`${grant.label}:${grant.expiresAt}`} className="flex justify-between gap-4 py-2">
-          <span>{grant.label}</span>
-          <span className="flex items-baseline gap-2 tabular-nums">
-            <span className="font-medium text-foreground">
-              {formatMicroUsd(grant.remainingMicroUsd)}
-            </span>
+        <li key={`${grant.label}:${grant.expiresAt}`} className="flex justify-between gap-4 py-2.5">
+          <span className="min-w-0 truncate">{grant.label}</span>
+          <span className="flex shrink-0 items-baseline gap-2 tabular-nums">
+            <span>{formatMicroUsd(grant.remainingMicroUsd)}</span>
             <span className="text-muted-foreground">
               {grant.expiresAt ? `expires ${formatDate(grant.expiresAt)}` : "never expires"}
             </span>
@@ -37,41 +36,34 @@ function GrantList({ grants }: { grants: WalletGrant[] }) {
   );
 }
 
-export function Wallet({ balanceMicroUsd, debtMicroUsd = 0, grants }: WalletProps) {
+export function Wallet({
+  balanceMicroUsd,
+  debtMicroUsd = 0,
+  grants,
+  label = "Prepaid credits",
+}: WalletProps) {
   const level = balanceLevel(balanceMicroUsd);
   const hint = level === "fine" ? null : levelHint[level];
   return (
-    <RuleGridCell data-level={level} className="gap-4">
-      <span className="flex min-h-6 items-center justify-between">
-        <RuleGridLabel>Prepaid credits</RuleGridLabel>
-        {hint && (
-          <Badge
-            variant={level === "empty" ? "destructive" : "secondary"}
-            className={level === "low" ? "text-warn" : undefined}
-          >
-            {hint.badge}
-          </Badge>
-        )}
-      </span>
-      <div className="flex flex-col gap-1">
-        <span
-          className={`font-heading text-3xl font-semibold tracking-[-0.02em] tabular-nums ${hint?.tone ?? ""}`}
-        >
+    <div data-slot="wallet" data-level={level} className="flex min-w-0 flex-col gap-4 text-sm">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs text-muted-foreground">{label}</span>
+        <span className="text-2xl font-semibold tracking-[-0.02em] tabular-nums">
           {formatMicroUsd(balanceMicroUsd)}
         </span>
-        {hint && <p className="text-sm text-muted-foreground">{hint.text}</p>}
-      </div>
-      <div className="flex flex-col gap-3 text-sm">
-        {grants.length > 0 && <GrantList grants={grants} />}
-        {grants.length === 0 && level !== "empty" && (
-          <p className="text-muted-foreground">No credit grants to show.</p>
-        )}
-        {debtMicroUsd > 0 && (
-          <p className="text-destructive">
-            {formatMicroUsd(debtMicroUsd)} owed. It comes out of the next credits you add.
-          </p>
+        {hint && (
+          <span className="flex items-center gap-2 text-xs text-muted-foreground">
+            <StatusDot tone={hint.tone} />
+            <span className="text-foreground">{hint.word}.</span> {hint.text}
+          </span>
         )}
       </div>
-    </RuleGridCell>
+      {grants.length > 0 && <GrantList grants={grants} />}
+      {debtMicroUsd > 0 && (
+        <p className="text-destructive">
+          {formatMicroUsd(debtMicroUsd)} owed. It comes out of the next credits you add.
+        </p>
+      )}
+    </div>
   );
 }

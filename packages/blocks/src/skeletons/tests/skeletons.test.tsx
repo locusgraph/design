@@ -1,4 +1,3 @@
-import { RuleGrid } from "@locusgraph/components";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
@@ -21,24 +20,22 @@ function expectAnnouncedOnce(html: string, slot: string) {
 }
 
 describe("UsageSkeleton", () => {
-  it("renders one meter per quota inside a single rule grid cell", () => {
+  it("renders one meter per quota under a section heading", () => {
     const html = renderToStaticMarkup(<UsageSkeleton quotas={3} />);
     expectAnnouncedOnce(html, "usage-skeleton");
-    expect(html).toContain('data-columns="1"');
     expect(count(html, 'data-slot="quota-skeleton"')).toBe(3);
     expect(html).toContain("Loading usage…");
   });
 });
 
 describe("WalletSkeleton and TopUpSkeleton", () => {
-  it("share a rule grid row as two cells", () => {
+  it("sit side by side as plain columns", () => {
     const html = renderToStaticMarkup(
-      <RuleGrid columns={2}>
+      <div>
         <WalletSkeleton grants={2} />
         <TopUpSkeleton packs={4} />
-      </RuleGrid>
+      </div>
     );
-    expect(count(html, "ring-border")).toBe(2);
     expect(count(html, 'aria-busy="true"')).toBe(2);
     expect(count(html, 'data-slot="wallet-grant-skeleton"')).toBe(2);
     expect(count(html, 'data-slot="credit-pack-skeleton"')).toBe(4);
@@ -53,13 +50,11 @@ describe("WalletSkeleton and TopUpSkeleton", () => {
 });
 
 describe("PlansSkeleton", () => {
-  it("uses the same column count as Plans", () => {
+  it("renders one row per plan", () => {
     const two = renderToStaticMarkup(<PlansSkeleton plans={2} />);
     expectAnnouncedOnce(two, "plans-skeleton");
-    expect(two).toContain('data-columns="2"');
     expect(count(two, 'data-slot="plan-skeleton"')).toBe(2);
     const three = renderToStaticMarkup(<PlansSkeleton plans={4} />);
-    expect(three).toContain('data-columns="3"');
     expect(count(three, 'data-slot="plan-skeleton"')).toBe(4);
   });
 });

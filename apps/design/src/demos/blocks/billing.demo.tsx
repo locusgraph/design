@@ -1,5 +1,5 @@
 import { Plans, TopUp, Wallet } from "@locusgraph/blocks";
-import { Button, RuleGrid } from "@locusgraph/components";
+import { Button } from "@locusgraph/components";
 import { useState } from "react";
 import { defineDemo, select } from "../../registry/define-demo";
 
@@ -63,20 +63,20 @@ function DataActions() {
 export default defineDemo({
   title: "Billing",
   description:
-    "Wallet, TopUp and Plans. Wallet and TopUp are Rule Grid cells, so they share a row. From `@locusgraph/blocks`.",
+    "Wallet, TopUp and Plans. Wallet and TopUp are plain columns on hairlines, so they sit side by side in any grid. From `@locusgraph/blocks`.",
   controls: { balance: select(balanceOptions, "low") },
   playground: ({ balance }) => (
-    <RuleGrid columns={2} className="w-full max-w-3xl">
+    <div className="grid gap-10 sm:grid-cols-2 w-full max-w-3xl">
       <Wallet balanceMicroUsd={balances[balance]} grants={balance === "empty" ? [] : grants} />
       <TopUp
         packs={packs}
         onBuy={() => {}}
         highlightedPackId={balance === "fine" ? undefined : "credits_200"}
       />
-    </RuleGrid>
+    </div>
   ),
   code: () =>
-    `<RuleGrid columns={2}>\n  <Wallet balanceMicroUsd={wallet.balanceMicroUsd} grants={grants} />\n  <TopUp packs={wallet.packs} onBuy={openCheckout} pendingPackId={pendingPackId} />\n</RuleGrid>`,
+    `<div className="grid gap-10 sm:grid-cols-2">\n  <Wallet balanceMicroUsd={wallet.balanceMicroUsd} grants={grants} />\n  <TopUp packs={wallet.packs} onBuy={openCheckout} pendingPackId={pendingPackId} />\n</div>`,
   props: [
     { name: "Wallet.balanceMicroUsd", type: "number" },
     { name: "Wallet.grants", type: "WalletGrant[]" },
@@ -105,7 +105,7 @@ export default defineDemo({
   ],
   examples: {
     ChoosePlan: {
-      description: "The current plan gets a badge; the others get an action.",
+      description: "The current plan gets a dot; the others get an action.",
       component: ChoosePlan,
     },
     DataActions: {

@@ -28,26 +28,29 @@ function QuotaStatusNote({ quota }: { quota: QuotaData }) {
 }
 
 export function Quota({ quota }: { quota: QuotaData }) {
-  const percent = quotaPercent(quota);
   const name = quota.label ?? quota.key;
   return (
-    <div data-slot="quota" data-status={quotaStatus(quota)} className="flex flex-col gap-2">
+    <div data-slot="quota" data-status={quotaStatus(quota)} className="flex flex-col gap-2 py-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-        <span className={quota.label ? "text-muted-foreground" : "font-mono text-muted-foreground"}>
+        <span className={quota.label ? "min-w-0 truncate" : "min-w-0 truncate font-mono text-xs"}>
           {name}
         </span>
         <span className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
-          <span className="font-medium text-foreground">
-            {formatCount(quota.used)} of {formatCount(quota.included)} {periodLabel(quota.period)}
+          <span>
+            {formatCount(quota.used)}{" "}
+            <span className="text-muted-foreground">
+              of {formatCount(quota.included)} {periodLabel(quota.period)}
+            </span>
           </span>
           <QuotaStatusNote quota={quota} />
         </span>
       </div>
       <Progress
-        value={percent}
+        value={quotaPercent(quota)}
         aria-label={name}
         getValueLabel={() => quotaValueText(quota)}
         tone={statusTone[quotaStatus(quota)]}
+        className="h-1"
       />
     </div>
   );

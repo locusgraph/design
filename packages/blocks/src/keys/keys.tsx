@@ -1,4 +1,5 @@
 import {
+  cn,
   Table,
   TableBody,
   TableCell,
@@ -39,6 +40,11 @@ function keyActions({ actions, onAction, pending, settled }: KeyActionProps, key
   );
 }
 
+const cellClass = "px-0 pr-6 last:pr-0 sm:px-0 sm:pr-6 sm:last:pr-0";
+const headClass = cn(cellClass, "h-9 text-xs font-normal text-muted-foreground");
+const revealOnHover =
+  "[@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover/key:opacity-100 focus-within:opacity-100";
+
 function hasActions(actions: KeysProps["actions"]) {
   return typeof actions === "function" || Boolean(actions?.length);
 }
@@ -60,16 +66,16 @@ function expiryPhrase(expiresAt: string | null) {
 export function Keys({ keys, actions, onAction, highlightedId, pending, settled }: KeysProps) {
   const showActions = hasActions(actions);
   return (
-    <Table>
+    <Table data-slot="keys" className="border-t border-border">
       <TableHeader>
-        <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead className="hidden md:table-cell">Key</TableHead>
-          <TableHead className="hidden sm:table-cell">Product</TableHead>
-          <TableHead className="hidden md:table-cell">Created by</TableHead>
-          <TableHead className="hidden md:table-cell">Created</TableHead>
-          <TableHead className="hidden sm:table-cell">Expires</TableHead>
-          {showActions && <TableHead className="w-0" />}
+        <TableRow className="hover:bg-transparent">
+          <TableHead className={headClass}>Name</TableHead>
+          <TableHead className={cn(headClass, "hidden md:table-cell")}>Key</TableHead>
+          <TableHead className={cn(headClass, "hidden sm:table-cell")}>Product</TableHead>
+          <TableHead className={cn(headClass, "hidden md:table-cell")}>Created by</TableHead>
+          <TableHead className={cn(headClass, "hidden md:table-cell")}>Created</TableHead>
+          <TableHead className={cn(headClass, "hidden sm:table-cell")}>Expires</TableHead>
+          {showActions && <TableHead className={cn(headClass, "w-0")} />}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -77,9 +83,9 @@ export function Keys({ keys, actions, onAction, highlightedId, pending, settled 
           <TableRow
             key={key.id}
             data-new={key.id === highlightedId ? "" : undefined}
-            className="transition-colors duration-1000 data-new:bg-accent"
+            className="group/key transition-colors duration-1000 data-new:bg-accent"
           >
-            <TableCell className="w-full max-w-0 sm:w-auto sm:max-w-40">
+            <TableCell className={cn(cellClass, "w-full max-w-0 sm:w-auto sm:max-w-40")}>
               <span className="block truncate font-medium">{key.name ?? "Untitled"}</span>
               <span className="block truncate font-mono text-xs text-muted-foreground md:hidden">
                 {key.maskedKey}
@@ -88,15 +94,34 @@ export function Keys({ keys, actions, onAction, highlightedId, pending, settled 
                 {key.productLabel} · {expiryPhrase(key.expiresAt)}
               </span>
             </TableCell>
-            <TableCell className="hidden font-mono text-muted-foreground md:table-cell">
+            <TableCell
+              className={cn(
+                cellClass,
+                "hidden font-mono text-xs text-muted-foreground md:table-cell"
+              )}
+            >
               {key.maskedKey}
             </TableCell>
-            <TableCell className="hidden sm:table-cell">{key.productLabel}</TableCell>
-            <TableCell className="hidden md:table-cell">{key.createdBy}</TableCell>
-            <TableCell className="hidden md:table-cell">{dateOr(key.createdAt, "—")}</TableCell>
-            <TableCell className="hidden sm:table-cell">{dateOr(key.expiresAt, "Never")}</TableCell>
+            <TableCell className={cn(cellClass, "hidden sm:table-cell")}>
+              {key.productLabel}
+            </TableCell>
+            <TableCell className={cn(cellClass, "hidden text-muted-foreground md:table-cell")}>
+              {key.createdBy}
+            </TableCell>
+            <TableCell
+              className={cn(cellClass, "hidden text-muted-foreground tabular-nums md:table-cell")}
+            >
+              {dateOr(key.createdAt, "—")}
+            </TableCell>
+            <TableCell
+              className={cn(cellClass, "hidden text-muted-foreground tabular-nums sm:table-cell")}
+            >
+              {dateOr(key.expiresAt, "Never")}
+            </TableCell>
             {showActions && (
-              <TableCell className="w-0 pr-2 text-right whitespace-nowrap">
+              <TableCell
+                className={cn(cellClass, revealOnHover, "w-0 text-right whitespace-nowrap")}
+              >
                 {keyActions({ actions, onAction, pending, settled }, key)}
               </TableCell>
             )}

@@ -5,7 +5,6 @@ import {
   UsageSkeleton,
   WalletSkeleton,
 } from "@locusgraph/blocks";
-import { RuleGrid, RuleGridCell } from "@locusgraph/components";
 import { defineDemo, select } from "../../registry/define-demo";
 
 const blocks = ["usage", "wallet", "plans", "keys"] as const;
@@ -16,18 +15,16 @@ function renderBlock(block: Block) {
   const skeletons = {
     usage: <UsageSkeleton quotas={2} />,
     wallet: (
-      <RuleGrid columns={2}>
+      <div className="grid gap-10 sm:grid-cols-2">
         <WalletSkeleton />
         <TopUpSkeleton />
-      </RuleGrid>
+      </div>
     ),
     plans: <PlansSkeleton plans={2} />,
     keys: (
-      <RuleGrid columns={1}>
-        <RuleGridCell className="p-0">
-          <KeysSkeleton rows={3} actions />
-        </RuleGridCell>
-      </RuleGrid>
+      <div>
+        <KeysSkeleton rows={3} actions />
+      </div>
     ),
   };
   return <div className="w-full max-w-3xl">{skeletons[block]}</div>;
@@ -35,7 +32,8 @@ function renderBlock(block: Block) {
 
 const blockCode = {
   usage: "<UsageSkeleton quotas={2} />",
-  wallet: "<RuleGrid columns={2}>\n  <WalletSkeleton />\n  <TopUpSkeleton />\n</RuleGrid>",
+  wallet:
+    '<div className="grid gap-10 sm:grid-cols-2">\n  <WalletSkeleton />\n  <TopUpSkeleton />\n</div>',
   plans: "<PlansSkeleton plans={2} />",
   keys: "<KeysSkeleton rows={3} actions />",
 } as const;
@@ -50,10 +48,10 @@ function Usage() {
 
 function Wallet() {
   return (
-    <RuleGrid columns={2} className="w-full max-w-3xl">
+    <div className="grid gap-10 sm:grid-cols-2 w-full max-w-3xl">
       <WalletSkeleton grants={2} />
       <TopUpSkeleton packs={3} />
-    </RuleGrid>
+    </div>
   );
 }
 
@@ -68,11 +66,9 @@ function Plans() {
 function Keys() {
   return (
     <div className="w-full max-w-3xl">
-      <RuleGrid columns={1}>
-        <RuleGridCell className="p-0">
-          <KeysSkeleton rows={4} actions />
-        </RuleGridCell>
-      </RuleGrid>
+      <div>
+        <KeysSkeleton rows={4} actions />
+      </div>
     </div>
   );
 }
@@ -80,7 +76,7 @@ function Keys() {
 export default defineDemo({
   title: "Skeletons",
   description:
-    "Loading placeholders with the same outer shape and spacing as Usage, Wallet, TopUp, Plans and Keys. WalletSkeleton and TopUpSkeleton are Rule Grid cells, so they share a row. From `@locusgraph/blocks`.",
+    "Loading placeholders with the same outer shape and spacing as Usage, Wallet, TopUp, Plans and Keys. WalletSkeleton and TopUpSkeleton are plain columns, so they sit side by side. From `@locusgraph/blocks`.",
   controls: { block: select(blocks) },
   playground: ({ block }) => renderBlock(block),
   code: ({ block }) => blockCode[block],
@@ -97,10 +93,10 @@ export default defineDemo({
   examples: {
     Usage: { description: "Three quota meters while usage loads.", component: Usage },
     Wallet: {
-      description: "Wallet and TopUp side by side in one Rule Grid.",
+      description: "Wallet and TopUp side by side.",
       component: Wallet,
     },
-    Plans: { description: "Three plan cells use the three-column grid.", component: Plans },
+    Plans: { description: "One hairline row per plan.", component: Plans },
     Keys: { description: "The API key table with its real headers.", component: Keys },
   },
   isNew: true,
