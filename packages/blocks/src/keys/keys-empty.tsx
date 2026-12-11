@@ -1,11 +1,5 @@
-import {
-  Button,
-  RuleGrid,
-  RuleGridCell,
-  RuleGridDescription,
-  RuleGridTitle,
-} from "@locusgraph/components";
-import { Key as KeyRoundIcon, Plus as PlusIcon } from "@phosphor-icons/react/ssr";
+import { Button } from "@locusgraph/components";
+import { Plus as PlusIcon } from "@phosphor-icons/react/ssr";
 import type { LinkComponent } from "../types";
 
 type KeysEmptyProps = {
@@ -17,25 +11,26 @@ type KeysEmptyProps = {
 export function KeysEmpty({
   newKeyHref,
   description = newKeyHref
-    ? "Create a key to let a service call LocusGraph products for this organization."
-    : "Ask an owner to create a key for this organization.",
+    ? "Make one to let your code call LocusGraph."
+    : "Ask an owner to make one for this organization.",
   linkComponent: Link = "a",
 }: KeysEmptyProps) {
   return (
-    <RuleGrid columns={1}>
-      <RuleGridCell className="items-center gap-2 py-12 text-center">
-        <KeyRoundIcon weight="bold" aria-hidden className="mb-1 size-5 text-muted-foreground" />
-        <RuleGridTitle>No API keys yet</RuleGridTitle>
-        <RuleGridDescription className="max-w-sm">{description}</RuleGridDescription>
-        {newKeyHref && (
-          <Button asChild size="sm" className="mt-2">
-            <Link href={newKeyHref}>
-              <PlusIcon weight="bold" aria-hidden />
-              New key
-            </Link>
-          </Button>
-        )}
-      </RuleGridCell>
-    </RuleGrid>
+    <div
+      data-slot="keys-empty"
+      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-border py-4"
+    >
+      <p className="min-w-0 text-sm">
+        No API keys yet. <span className="text-muted-foreground">{description}</span>
+      </p>
+      {newKeyHref && (
+        <Button asChild size="sm">
+          <Link href={newKeyHref}>
+            <PlusIcon weight="bold" aria-hidden />
+            New key
+          </Link>
+        </Button>
+      )}
+    </div>
   );
 }

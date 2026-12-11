@@ -2,8 +2,6 @@ import { Keys, Plans, TopUp, Usage, UsageAlert, Wallet } from "@locusgraph/block
 import { LocusGraphWordmark } from "@locusgraph/brand";
 import {
   Button,
-  RuleGrid,
-  RuleGridCell,
   Tabs,
   TabsContent,
   TabsList,
@@ -56,10 +54,10 @@ export function App() {
               upgradeHref="#plans"
             />
             <Usage quotas={quotas} />
-            <RuleGrid id="billing" columns={2}>
+            <div id="billing" className="grid gap-10 sm:grid-cols-2">
               <Wallet balanceMicroUsd={wallet.balanceMicroUsd} grants={grants} />
               <TopUp packs={packs} onBuy={setLastPack} />
-            </RuleGrid>
+            </div>
             {lastPack && (
               <p className="font-mono text-2xs text-muted-foreground">
                 onBuy("{lastPack}") would open Stripe Checkout.
@@ -73,18 +71,16 @@ export function App() {
             </div>
           </TabsContent>
           <TabsContent value="keys" className="pt-6">
-            <RuleGrid columns={1}>
-              <RuleGridCell className="p-0">
-                <Keys
-                  keys={keys}
-                  actions={() => (
-                    <Button size="sm" variant="ghost">
-                      Revoke
-                    </Button>
-                  )}
-                />
-              </RuleGridCell>
-            </RuleGrid>
+            <div>
+              <Keys
+                keys={keys}
+                actions={() => (
+                  <Button size="sm" variant="ghost">
+                    Revoke
+                  </Button>
+                )}
+              />
+            </div>
           </TabsContent>
           <TabsContent value="email" className="pt-6">
             <EmailPreview />

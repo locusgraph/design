@@ -1,28 +1,32 @@
-import { RuleGrid, RuleGridCell, RuleGridLabel } from "@locusgraph/components";
+import type * as React from "react";
+import { BlockSection } from "../section/block-section";
 import type { QuotaData } from "../types";
 import { Quota } from "./quota";
 
 type UsageProps = {
   quotas: QuotaData[];
   label?: string;
+  aside?: React.ReactNode;
   emptyText?: string;
 };
 
 export function Usage({
   quotas,
   label = "Usage",
+  aside,
   emptyText = "No plan includes metered usage yet.",
 }: UsageProps) {
   return (
-    <RuleGrid columns={1}>
-      <RuleGridCell className="gap-5">
-        <RuleGridLabel>{label}</RuleGridLabel>
-        {quotas.length > 0 ? (
-          quotas.map((quota) => <Quota key={quota.key} quota={quota} />)
-        ) : (
-          <p className="text-sm text-muted-foreground">{emptyText}</p>
-        )}
-      </RuleGridCell>
-    </RuleGrid>
+    <BlockSection data-slot="usage" heading={label} aside={aside}>
+      {quotas.length > 0 ? (
+        <div className="flex flex-col divide-y divide-border">
+          {quotas.map((quota) => (
+            <Quota key={quota.key} quota={quota} />
+          ))}
+        </div>
+      ) : (
+        <p className="py-3 text-sm text-muted-foreground">{emptyText}</p>
+      )}
+    </BlockSection>
   );
 }

@@ -1,5 +1,5 @@
 import { Keys, KeysEmpty } from "@locusgraph/blocks";
-import { Button, RuleGrid, RuleGridCell } from "@locusgraph/components";
+import { Button } from "@locusgraph/components";
 import { useState } from "react";
 import { defineDemo, toggle } from "../../registry/define-demo";
 
@@ -28,18 +28,16 @@ function DataActions() {
   const [lastAction, setLastAction] = useState<string>();
   return (
     <div className="flex w-full max-w-3xl flex-col gap-3">
-      <RuleGrid columns={1}>
-        <RuleGridCell className="p-0">
-          <Keys
-            keys={keys}
-            actions={[
-              { id: "rotate", label: "Rotate" },
-              { id: "revoke", label: "Revoke", variant: "destructive" },
-            ]}
-            onAction={(actionId, key) => setLastAction(`onAction("${actionId}", ${key.name})`)}
-          />
-        </RuleGridCell>
-      </RuleGrid>
+      <div>
+        <Keys
+          keys={keys}
+          actions={[
+            { id: "rotate", label: "Rotate" },
+            { id: "revoke", label: "Revoke", variant: "destructive" },
+          ]}
+          onAction={(actionId, key) => setLastAction(`onAction("${actionId}", ${key.name})`)}
+        />
+      </div>
       <p className="font-mono text-2xs text-muted-foreground">{lastAction ?? "Click an action"}</p>
     </div>
   );
@@ -63,23 +61,21 @@ export default defineDemo({
       {empty ? (
         <KeysEmpty newKeyHref="#new-key" />
       ) : (
-        <RuleGrid columns={1}>
-          <RuleGridCell className="p-0">
-            <Keys
-              keys={keys}
-              actions={(key) => (
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  aria-label={`Revoke ${key.name}`}
-                  className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                >
-                  Revoke
-                </Button>
-              )}
-            />
-          </RuleGridCell>
-        </RuleGrid>
+        <div>
+          <Keys
+            keys={keys}
+            actions={(key) => (
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-label={`Revoke ${key.name}`}
+                className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+              >
+                Revoke
+              </Button>
+            )}
+          />
+        </div>
       )}
     </div>
   ),

@@ -24,6 +24,10 @@ describe("Wallet", () => {
     );
     expect(empty).toContain("Empty");
     expect(empty).toContain("$0.30 owed");
+    const quiet = renderToStaticMarkup(
+      <Wallet balanceMicroUsd={0} grants={[]} showLevel={false} />
+    );
+    expect(quiet).not.toContain("Empty");
   });
 });
 

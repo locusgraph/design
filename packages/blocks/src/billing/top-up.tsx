@@ -1,10 +1,4 @@
-import {
-  Button,
-  RuleGridCell,
-  RuleGridDescription,
-  RuleGridLabel,
-  Spinner,
-} from "@locusgraph/components";
+import { Button, Spinner } from "@locusgraph/components";
 import { centsToMicroUsd, formatCents, formatMicroUsd } from "@locusgraph/utils";
 import { BlockActionOutcome } from "../actions/block-actions";
 import type { CreditPack, SettledBlockAction } from "../types";
@@ -16,6 +10,7 @@ type TopUpProps = {
   pendingPackId?: string;
   highlightedPackId?: string;
   settled?: SettledBlockAction;
+  label?: string;
   description?: string;
 };
 
@@ -30,16 +25,15 @@ export function TopUp({
   pendingPackId,
   highlightedPackId,
   settled,
+  label = "Buy credits",
   description = "Pay once with Stripe. Credits never expire and never renew on their own.",
 }: TopUpProps) {
   const busy = pending || pendingPackId !== undefined;
   return (
-    <RuleGridCell className="gap-4">
-      <div className="flex flex-col gap-1.5">
-        <span className="flex min-h-6 items-center">
-          <RuleGridLabel>Buy credits</RuleGridLabel>
-        </span>
-        <RuleGridDescription>{description}</RuleGridDescription>
+    <div data-slot="top-up" className="flex min-w-0 flex-col gap-3">
+      <div className="flex flex-col gap-1">
+        <span className="text-xs text-muted-foreground">{label}</span>
+        <p className="text-sm text-muted-foreground">{description}</p>
       </div>
       {settled ? (
         <BlockActionOutcome label={settled.label} />
@@ -48,6 +42,7 @@ export function TopUp({
           {packs.map((pack) => (
             <Button
               key={pack.id}
+              size="sm"
               variant={pack.id === highlightedPackId ? "default" : "outline"}
               disabled={busy}
               aria-busy={pack.id === pendingPackId || undefined}
@@ -71,6 +66,6 @@ export function TopUp({
           ))}
         </div>
       )}
-    </RuleGridCell>
+    </div>
   );
 }

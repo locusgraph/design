@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button } from "@locusgraph/components";
+import { Button } from "@locusgraph/components";
 import {
   type BalanceLevel,
   balanceLevel,
@@ -6,7 +6,7 @@ import {
   formatMicroUsd,
   quotaStatus,
 } from "@locusgraph/utils";
-import { WarningCircle as CircleAlertIcon } from "@phosphor-icons/react/ssr";
+import { StatusDot } from "../section/status-dot";
 import { type LinkComponent, periodLabel, type QuotaData } from "../types";
 
 type UsageAlertProps = {
@@ -27,10 +27,23 @@ function attentionTitle(level: BalanceLevel, overCount: number) {
     : "Usage is over your plan";
 }
 
-const toneClasses = {
-  warn: "bg-warn/5 [&>svg]:text-warn",
-  destructive: "bg-destructive/5 text-card-foreground [&>svg]:text-destructive",
-} as const;
+function overLine(quota: QuotaData) {
+  return (
+    <span key={quota.key}>
+      <span className={quota.label ? undefined : "font-mono text-xs"}>
+        {quota.label ?? quota.key}
+      </span>
+      : {formatCount(quota.used)} of {formatCount(quota.included)} {periodLabel(quota.period)}.{" "}
+    </span>
+  );
+}
+
+function balanceLine(level: BalanceLevel, balanceMicroUsd: number | null) {
+  if (balanceMicroUsd === null || level === "fine") return null;
+  return level === "empty"
+    ? "Paid usage is paused until you add credits."
+    : `${formatMicroUsd(balanceMicroUsd)} of credits left.`;
+}
 
 export function UsageAlert({
   balanceMicroUsd,
@@ -43,43 +56,40 @@ export function UsageAlert({
 }: UsageAlertProps) {
   const level = balanceMicroUsd === null ? "fine" : balanceLevel(balanceMicroUsd, lowAtMicroUsd);
   const over = quotas.filter((quota) => quotaStatus(quota) === "over");
-  if (level === "fine" && over.length === 0) return null;
-  const empty = level === "empty";
+  const creditsMatter = paidPlan || over.length > 0;
+  if (over.length === 0 && (level === "fine" || !creditsMatter)) return null;
   const upgradeFirst = !paidPlan && over.length > 0;
   return (
-    <Alert className={toneClasses[empty ? "destructive" : "warn"]}>
-      <CircleAlertIcon weight="bold" aria-hidden />
-      <AlertTitle>{attentionTitle(level, over.length)}</AlertTitle>
-      <AlertDescription className="flex flex-col items-start gap-3">
-        <ul className="flex flex-col gap-1">
-          {over.map((quota) => (
-            <li key={quota.key}>
-              <span className={quota.label ? undefined : "font-mono"}>
-                {quota.label ?? quota.key}
-              </span>
-              : {formatCount(quota.used)} of {formatCount(quota.included)}{" "}
-              {periodLabel(quota.period)}.
-            </li>
-          ))}
-          {balanceMicroUsd !== null && level !== "fine" && (
-            <li>
-              {empty
-                ? "Paid usage is paused until you add credits."
-                : `${formatMicroUsd(balanceMicroUsd)} of credits left.`}
-            </li>
-          )}
-        </ul>
-        <div className="flex flex-wrap items-center gap-2">
-          {!paidPlan && (
-            <Button asChild size="sm" variant={upgradeFirst ? "default" : "ghost"}>
-              <Link href={upgradeHref}>Upgrade to Pro</Link>
-            </Button>
-          )}
-          <Button asChild size="sm" variant={upgradeFirst ? "ghost" : "default"}>
-            <Link href={buyCreditsHref}>Buy credits</Link>
+    <div
+      role="status"
+      data-slot="usage-alert"
+      data-level={level}
+      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-border py-3"
+    >
+      <div className="flex min-w-0 flex-1 basis-72 items-baseline gap-2.5 text-sm">
+        <StatusDot
+          tone={level === "empty" ? "destructive" : "warn"}
+          className="translate-y-[-1px]"
+        />
+        <p className="min-w-0">
+          <span className="font-medium">{attentionTitle(level, over.length)}</span>
+          <span className="text-muted-foreground">
+            {" "}
+            {over.map(overLine)}
+            {balanceLine(level, balanceMicroUsd)}
+          </span>
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        {!paidPlan && (
+          <Button asChild size="sm" variant={upgradeFirst ? "default" : "ghost"}>
+            <Link href={upgradeHref}>Upgrade to Pro</Link>
           </Button>
-        </div>
-      </AlertDescription>
-    </Alert>
+        )}
+        <Button asChild size="sm" variant={upgradeFirst ? "ghost" : "default"}>
+          <Link href={buyCreditsHref}>Buy credits</Link>
+        </Button>
+      </div>
+    </div>
   );
 }

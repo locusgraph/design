@@ -50,13 +50,20 @@ describe("UsageAlert", () => {
         <UsageAlert
           balanceMicroUsd={1_000_000}
           quotas={[graphs]}
-          paidPlan={false}
+          paidPlan
           lowAtMicroUsd={lowAtMicroUsd}
           {...links}
         />
       );
     expect(starterGrant()).toContain("Credits are running low");
     expect(starterGrant(250_000)).toBe("");
+  });
+
+  it("stays quiet about credits on a free plan that uses nothing paid", () => {
+    const html = renderToStaticMarkup(
+      <UsageAlert balanceMicroUsd={0} quotas={[graphs]} paidPlan={false} {...links} />
+    );
+    expect(html).toBe("");
   });
 
   it("says out of credits when the wallet is empty", () => {
