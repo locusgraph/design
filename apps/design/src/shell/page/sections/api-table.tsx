@@ -25,11 +25,13 @@ export function ApiTable({ rows }: { rows: PropRow[] }) {
         <TableBody>
           {rows.map((row) => (
             <TableRow key={row.name}>
-              <TableCell className="font-mono text-code">{row.name}</TableCell>
-              <TableCell className="font-mono text-code whitespace-normal text-muted-foreground">
+              <TableCell className="font-mono text-code whitespace-normal">{row.name}</TableCell>
+              <TableCell className="font-mono text-code whitespace-normal [overflow-wrap:anywhere] text-muted-foreground">
                 {row.type}
               </TableCell>
-              <TableCell className="font-mono text-code">{row.defaultValue ?? "—"}</TableCell>
+              <TableCell className="font-mono text-code whitespace-normal [overflow-wrap:anywhere]">
+                {row.defaultValue ?? "—"}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
