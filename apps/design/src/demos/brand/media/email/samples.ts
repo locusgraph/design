@@ -5,6 +5,7 @@ import { sampleProps } from "./sample-props";
 export const emailTemplates = [
   "welcome",
   "email-verification",
+  "sign-in-link",
   "invitation",
   "invitation-accepted",
   "role-changed",

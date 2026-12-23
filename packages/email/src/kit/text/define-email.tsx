@@ -14,6 +14,7 @@ export type EmailDefinition<Data> = {
   actionUrl?: (props: Data) => string;
   rows?: (props: Data) => Row[];
   noteUrl?: (props: Data) => string;
+  showFullActionUrl?: boolean;
 };
 
 function hasValue(row: Row): row is [string, string] {
@@ -34,7 +35,13 @@ function resolveEmail<Data>(
   };
 }
 
-function EmailBody({ email }: { email: ResolvedEmail }) {
+function EmailBody({
+  email,
+  showFullActionUrl,
+}: {
+  email: ResolvedEmail;
+  showFullActionUrl: boolean;
+}) {
   const { text, actionUrl, rows, noteUrl } = email;
   return (
     <>
@@ -42,7 +49,11 @@ function EmailBody({ email }: { email: ResolvedEmail }) {
       <EmailHeading>{text.heading}</EmailHeading>
       <EmailText>{text.body}</EmailText>
       {rows.length > 0 && <EmailRows rows={rows} />}
-      {actionUrl && text.button && <EmailButton href={actionUrl}>{text.button}</EmailButton>}
+      {actionUrl && text.button && (
+        <EmailButton href={actionUrl} showFullUrl={showFullActionUrl}>
+          {text.button}
+        </EmailButton>
+      )}
       {text.note && (
         <EmailText muted>
           {text.note}
@@ -68,7 +79,7 @@ export function defineEmail<Data>(definition: EmailDefinition<Data>) {
         preview={email.text.preview}
         footer={email.text.footer || undefined}
       >
-        <EmailBody email={email} />
+        <EmailBody email={email} showFullActionUrl={definition.showFullActionUrl ?? false} />
       </EmailLayout>
     );
   }

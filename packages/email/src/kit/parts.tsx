@@ -54,7 +54,15 @@ export function EmailText({
   );
 }
 
-export function EmailButton({ href, children }: { href: string; children: React.ReactNode }) {
+export function EmailButton({
+  href,
+  children,
+  showFullUrl = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  showFullUrl?: boolean;
+}) {
   return (
     <>
       <table role="presentation" cellPadding={0} cellSpacing={0} style={{ margin: "8px 0 8px" }}>
@@ -80,11 +88,16 @@ export function EmailButton({ href, children }: { href: string; children: React.
       </table>
       <p
         data-link-fallback=""
-        style={{ margin: "0 0 16px", fontSize: 12, color: emailColors.mutedForeground }}
+        style={{
+          margin: "0 0 16px",
+          fontSize: 12,
+          color: emailColors.mutedForeground,
+          wordBreak: "break-all",
+        }}
       >
         Or open:{" "}
         <a href={href} style={{ color: emailColors.mutedForeground }}>
-          {displayUrl(href)}
+          {showFullUrl ? href : displayUrl(href)}
         </a>
       </p>
     </>

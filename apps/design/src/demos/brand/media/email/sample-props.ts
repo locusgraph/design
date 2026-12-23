@@ -26,6 +26,10 @@ export const sampleProps = {
     verifyUrl: "https://accounts.locusgraph.com/verify/example",
     expiresInMinutes: 30,
   },
+  signInLinkEmail: {
+    signInUrl: "https://accounts.locusgraph.com/sign-in/verify?token=example",
+    expiresInMinutes: 15,
+  },
   invitationEmail: {
     organizationName,
     inviterName: "Dana Rivera",

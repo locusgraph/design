@@ -28,6 +28,7 @@ export type {
 export { securityFooter } from "./kit/text/security";
 export { type RenderedEmail, renderEmail } from "./render";
 export * from "./templates/account/email-verification";
+export * from "./templates/account/sign-in-link";
 export * from "./templates/account/welcome";
 export * from "./templates/agent/approval-requested";
 export * from "./templates/agent/share-invite";

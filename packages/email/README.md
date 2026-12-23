@@ -26,6 +26,7 @@ const { subject, html, text } = invitationEmail({
 |---|---|
 | `welcomeEmail` | Welcome after account creation, with a docs link |
 | `emailVerificationEmail` | Verification code and link after signup |
+| `signInLinkEmail` | A one-click sign-in link that also creates an account for a new address, with its expiry in minutes |
 | `paymentFailedEmail` | A failed charge, with reason and next try |
 | `planChangedEmail` | An upgrade or downgrade |
 | `spendLimitReachedEmail` | Spend limit hit, requests paused |
@@ -123,7 +124,7 @@ A single call can still pass its own `product`, `brand` or `overrides`; they mer
 
 Every template follows the same rules, and new ones should too:
 
-- One purpose and at most one button. The raw link prints under every button for clients that hide it.
+- One purpose and at most one button. The raw link prints under every button for clients that hide it, as host and path, or in full when the definition sets `showFullActionUrl` (sign-in links, whose token is in the query).
 - Subject says what happened and names the organization or object; `preview` gives the next step.
 - Body is active voice, present tense, at most two sentences. Name the product through `brandName`, never in fixed text.
 - Facts go in rows (`label: value` in plain text). Optional facts are left out when missing.

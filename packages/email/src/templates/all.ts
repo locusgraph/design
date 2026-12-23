@@ -1,4 +1,5 @@
 import { emailVerificationEmail } from "./account/email-verification";
+import { signInLinkEmail } from "./account/sign-in-link";
 import { welcomeEmail } from "./account/welcome";
 import { approvalRequestedEmail } from "./agent/approval-requested";
 import { agentShareInviteEmail } from "./agent/share-invite";
@@ -23,6 +24,7 @@ import { usageWarningEmail } from "./usage/usage-warning";
 export const emailTemplates = {
   welcome: welcomeEmail,
   emailVerification: emailVerificationEmail,
+  signInLink: signInLinkEmail,
   invitation: invitationEmail,
   invitationAccepted: invitationAcceptedEmail,
   roleChanged: roleChangedEmail,
