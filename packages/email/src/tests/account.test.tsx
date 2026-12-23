@@ -50,10 +50,17 @@ describe("account emails", () => {
       ">https://accounts.locusgraph.com/sign-in/verify?token=abc123&amp;next=%2Fapp</a>"
     );
     expect(email.html).toContain("This link expires in 15 minutes.");
-    expect(email.html).toContain("If you did not ask to sign in, you can ignore this email.");
+    expect(email.html).toContain(
+      "Use the button below to sign in to LocusGraph. If you don&#x27;t have an account yet, this creates one."
+    );
+    expect(email.html).toContain("If you did not ask for this link, you can ignore this email.");
     expect(email.text).toContain(`Sign in: ${signInUrl}`);
     expect(email.text).toContain("This link expires in 15 minutes.");
-    expect(email.text).toContain("If you did not ask to sign in, you can ignore this email.");
+    expect(email.text).toContain(
+      "Use the button below to sign in to LocusGraph. If you don't have an account yet, this creates one."
+    );
+    expect(email.text).not.toContain("your LocusGraph account");
+    expect(email.text).toContain("If you did not ask for this link, you can ignore this email.");
     expect(email.text).not.toContain("<");
   });
 
@@ -78,6 +85,9 @@ describe("account emails", () => {
       expiresInMinutes: 10,
     });
     expect(email.subject).toBe("Sign in to SpendGraph");
-    expect(email.text).toContain("Use the button below to sign in to your SpendGraph account.");
+    expect(email.text).toContain(
+      "Use the button below to sign in to SpendGraph. If you don't have an account yet, this creates one."
+    );
+    expect(email.text).not.toContain("your SpendGraph account");
   });
 });

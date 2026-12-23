@@ -19,10 +19,11 @@ export const { Component: SignInLinkEmail, render: signInLinkEmail } =
       preview: (p) => `Your sign-in link expires in ${minutes(p.expiresInMinutes)}`,
       label: "Account",
       heading: (p) => `Sign in to ${p.brandName}`,
-      body: (p) => `Use the button below to sign in to your ${p.brandName} account.`,
+      body: (p) =>
+        `Use the button below to sign in to ${p.brandName}. If you don't have an account yet, this creates one.`,
       button: "Sign in",
       note: (p) => `This link expires in ${minutes(p.expiresInMinutes)}.`,
-      footer: "If you did not ask to sign in, you can ignore this email.",
+      footer: "If you did not ask for this link, you can ignore this email.",
     },
     actionUrl: (p) => p.signInUrl,
     showFullActionUrl: true,

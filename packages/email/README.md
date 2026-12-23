@@ -26,7 +26,7 @@ const { subject, html, text } = invitationEmail({
 |---|---|
 | `welcomeEmail` | Welcome after account creation, with a docs link |
 | `emailVerificationEmail` | Verification code and link after signup |
-| `signInLinkEmail` | A one-click sign-in link with its expiry in minutes |
+| `signInLinkEmail` | A one-click sign-in link that also creates an account for a new address, with its expiry in minutes |
 | `paymentFailedEmail` | A failed charge, with reason and next try |
 | `planChangedEmail` | An upgrade or downgrade |
 | `spendLimitReachedEmail` | Spend limit hit, requests paused |
