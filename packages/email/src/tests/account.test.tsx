@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { welcomeEmail } from "../index";
+import { createEmails, emailTemplates, signInLinkEmail, welcomeEmail } from "../index";
 
 describe("account emails", () => {
   it("welcomes a new user by name and links to the dashboard", () => {
@@ -36,5 +36,48 @@ describe("account emails", () => {
     expect(welcome.text).toContain("Connect your first agent to start tracking spend.");
     expect(welcome.text).not.toContain("API key");
     expect(welcome.text).toContain("Open dashboard: https://d");
+  });
+
+  it("renders a sign-in link with the full url and the expiry in html and text", () => {
+    const signInUrl = "https://accounts.locusgraph.com/sign-in/verify?token=abc123&next=%2Fapp";
+    const email = signInLinkEmail({ signInUrl, expiresInMinutes: 15 });
+    expect(email.subject).toBe("Sign in to LocusGraph");
+    expect(email.html).toContain(
+      'href="https://accounts.locusgraph.com/sign-in/verify?token=abc123&amp;next=%2Fapp"'
+    );
+    expect(email.html).toContain(">Sign in</a>");
+    expect(email.html).toContain(
+      ">https://accounts.locusgraph.com/sign-in/verify?token=abc123&amp;next=%2Fapp</a>"
+    );
+    expect(email.html).toContain("This link expires in 15 minutes.");
+    expect(email.html).toContain("If you did not ask to sign in, you can ignore this email.");
+    expect(email.text).toContain(`Sign in: ${signInUrl}`);
+    expect(email.text).toContain("This link expires in 15 minutes.");
+    expect(email.text).toContain("If you did not ask to sign in, you can ignore this email.");
+    expect(email.text).not.toContain("<");
+  });
+
+  it("says one minute in the singular", () => {
+    const email = signInLinkEmail({ signInUrl: "https://s", expiresInMinutes: 1 });
+    expect(email.text).toContain("This link expires in 1 minute.");
+  });
+
+  it("escapes unsafe input in the sign-in html", () => {
+    const signInUrl = 'https://s/x?a="><script>alert(1)</script>';
+    const email = signInLinkEmail({ signInUrl, expiresInMinutes: 10 });
+    expect(email.html).not.toContain("<script>");
+    expect(email.html).toContain("&lt;script&gt;");
+    expect(email.html).toContain("&quot;&gt;");
+    expect(email.text).toContain(`Sign in: ${signInUrl}`);
+  });
+
+  it("brands the sign-in link and is reachable through createEmails", () => {
+    expect(emailTemplates.signInLink).toBe(signInLinkEmail);
+    const email = createEmails({ product: "spendgraph" }).signInLink({
+      signInUrl: "https://s",
+      expiresInMinutes: 10,
+    });
+    expect(email.subject).toBe("Sign in to SpendGraph");
+    expect(email.text).toContain("Use the button below to sign in to your SpendGraph account.");
   });
 });
